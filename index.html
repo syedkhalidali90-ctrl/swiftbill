@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#2563eb" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>SwiftBill POS</title>
+<title>Babazon Invoicing</title>
 <!-- Installable app (PWA / Android APK via PWABuilder) -->
 <script>
   /* Customers opening an e-invoice link (#inv=) must not be offered "Install app":
@@ -1379,6 +1379,189 @@
   #licRoot .lic-foot { font-size: 10.5px; color: var(--muted); opacity: .75; margin-top: 4px; }
   .lic-spin { width: 34px; height: 34px; margin: 6px auto 12px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--g3); animation: licspin .8s linear infinite; }
   @keyframes licspin { to { transform: rotate(360deg); } }
+  /* ===== 1.5.0: money per payment account (Reports) ===== */
+  .acc-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .acc-row { background: var(--sf-top, var(--card)); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; }
+  body:not(.classic) .acc-row { border-color: transparent; box-shadow: var(--raise-sm); }
+  .acc-top { display: flex; align-items: center; gap: 8px; }
+  .acc-top b { flex: 1; min-width: 0; font-size: 14px; overflow-wrap: anywhere; }
+  .acc-top em { font-style: normal; font-weight: 900; font-size: 15px; color: var(--g2); white-space: nowrap; }
+  .acc-i { flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; font-size: 15px; background: var(--sf-bg, var(--g-soft)); }
+  body:not(.classic) .acc-i { box-shadow: var(--inset); }
+  .acc-bar { height: 7px; border-radius: 9px; background: var(--sf-bg, var(--line)); margin: 8px 0 5px; overflow: hidden; }
+  .acc-bar i { display: block; height: 100%; border-radius: 9px; background: var(--ac-grad, var(--g3)); }
+  .acc-sub { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+  .acc-tot { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 4px 0; font-weight: 900; }
+  .acc-tot b { font-size: 16px; }
+  .acc-drawer { background: var(--g-soft); color: var(--g1); border-radius: 12px; padding: 9px 12px; font-size: 12.5px; font-weight: 700; }
+  body.dark .acc-drawer { color: #fff; }
+  .acc-day { background: var(--sf-top, var(--card)); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; }
+  body:not(.classic) .acc-day { border-color: transparent; box-shadow: var(--raise-sm); }
+  .acc-day b { width: 100%; }
+  .acc-day em { font-style: normal; font-weight: 800; color: var(--g2); }
+  body.dark .acc-top em, body.dark .acc-day em { color: color-mix(in srgb, var(--g3) 55%, #fff); }
+  .rep-print .acc-row, .rep-print .acc-day { border: 1px solid #000; box-shadow: none; }
+  .rep-print .acc-drawer { border: 1px solid #000; background: none; color: #000; }
+
+  /* ===== 1.5.0: vendor bill photos ===== */
+  .lnk { color: var(--ind); font-weight: 800; font-size: inherit; letter-spacing: inherit; padding: 0; background: none; }
+  .vb-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 12px; }
+  .vb-t, .vb-add { position: relative; aspect-ratio: 3 / 4; border-radius: 14px; overflow: hidden; }
+  .vb-t { background: #fff; border: 1px solid var(--line); padding: 0; }
+  body:not(.classic) .vb-t { border-color: transparent; box-shadow: var(--raise-sm); }
+  .vb-t img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .vb-t img:not([src]) { visibility: hidden; }
+  .vb-t.vb-none::before { content: '📷'; position: absolute; inset: 0; display: grid; place-items: center; font-size: 26px; opacity: .35; }
+  .vb-t span { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 6px 5px; font-size: 10.5px; font-weight: 800; color: #fff; text-align: left;
+    background: linear-gradient(transparent, rgba(0,0,0,.72)); }
+  .vb-t .vb-pin, .vb-t .vb-warn { position: absolute; top: 5px; right: 5px; font-style: normal; font-size: 10.5px; font-weight: 800; border-radius: 9px; padding: 2px 6px; background: rgba(255,255,255,.92); color: #111; }
+  .vb-t .vb-warn { background: #f59e0b; color: #fff; }
+  .vb-add { display: grid; place-content: center; text-align: center; gap: 2px; font-size: 12px; font-weight: 800; color: var(--g2);
+    background: var(--sf-bg, var(--g-soft)); border: 2px dashed var(--line); }
+  body:not(.classic) .vb-add { box-shadow: var(--inset); border-color: var(--ac-ring); }
+  .vb-add b { font-size: 26px; display: block; }
+  .vb-pick { display: flex; gap: 8px; }
+  .vb-pick label { cursor: pointer; display: flex; align-items: center; justify-content: center; height: 52px; }
+  .vb-prev { text-align: center; margin-bottom: 10px; }
+  .vb-prev img { max-height: 240px; max-width: 100%; border-radius: 12px; box-shadow: 0 6px 18px rgba(15,23,42,.18); }
+  .vb-view { position: fixed; inset: 0; z-index: 400; background: #0b1020; display: flex; flex-direction: column; color: #e2e8f0; }
+  .vb-view header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; padding-top: max(12px, env(safe-area-inset-top)); }
+  .vb-view header b { flex: 1; font-size: 15px; color: #fff; min-width: 0; }
+  .vb-view header button { flex: none; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; font-size: 18px; }
+  .vb-ph { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 6px; }
+  .vb-ph img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+  .vb-view.zoom .vb-ph { place-items: start; }
+  .vb-view.zoom .vb-ph img { max-width: none; max-height: none; width: 250%; }
+  .vb-info { background: #141c30; padding: 12px 16px; font-size: 13px; line-height: 1.6; }
+  .vb-info .vb-w { color: #fbbf24; font-weight: 700; }
+  .vb-acts { display: flex; gap: 8px; padding: 10px 14px; padding-bottom: max(14px, env(safe-area-inset-bottom)); background: #141c30; }
+  .vb-acts button { flex: 1; height: 46px; border-radius: 14px; font-weight: 800; font-size: 13px; color: #fff; background: rgba(255,255,255,.1); }
+  .vb-acts .wa { flex: 1.4; background: linear-gradient(135deg, #2bd36b, #15a050); }
+  .vb-acts #vbvDel { flex: .6; background: rgba(239,68,68,.25); }
+
+  /* ===== 1.5.0: Babazon Invoicing on the login screen ===== */
+  .bz-ico { width: 84px; height: 84px; border-radius: 26px; background: linear-gradient(135deg, var(--g3), var(--g1));
+    box-shadow: 0 8px 18px -6px color-mix(in srgb, var(--g3) 70%, transparent); display: grid; place-items: center; }
+  .bz-ico i, .bz-word { display: block; background: #fff; -webkit-mask: var(--bz-logo) center / contain no-repeat; mask: var(--bz-logo) center / contain no-repeat; }
+  .bz-ico i { width: 70px; height: 40px; }
+  .bz-word { width: 170px; height: 60px; margin: 8px auto 0; background: var(--g2); }
+  body.dark .bz-word { background: #fff; }
+  .bz-sub { display: block; margin-top: 2px; font-size: 12px; font-weight: 900; letter-spacing: .32em; color: var(--g2); }
+  body.dark .bz-sub { color: color-mix(in srgb, var(--g3) 55%, #fff); }
+  :root { --bz-logo: url("data:image/png;base64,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"); }
+  /* ===== 1.6.0: partners / owners (only visible when partners are added) ===== */
+  .pt-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; scrollbar-width: none; }
+  .pt-bar::-webkit-scrollbar { display: none; }
+  .pt-bar.hidden { display: none; }
+  .pt-lbl { flex: none; font-size: 10px; font-weight: 900; letter-spacing: .08em; color: var(--muted); }
+  .pt-chip { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    background: var(--sf-top, var(--card)); color: var(--ink); border: 1px solid var(--line); white-space: nowrap; }
+  body:not(.classic) .pt-chip { border-color: transparent; box-shadow: var(--raise-sm); }
+  .pt-chip i { width: 9px; height: 9px; border-radius: 50%; background: var(--pc); }
+  .pt-chip small { font-size: 10.5px; font-weight: 700; opacity: .75; }
+  .pt-chip.on { background: var(--pc); color: #fff; box-shadow: 0 3px 10px color-mix(in srgb, var(--pc) 45%, transparent); }
+  .pt-chip.on i { background: #fff; }
+  .pt-tag { flex: none; max-width: 92px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
+    color: var(--pc); background: color-mix(in srgb, var(--pc) 14%, transparent); border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent); }
+  .pt-tag.none { color: var(--red); background: none; border-style: dashed; border-color: var(--red); }
+  .pt-fin { margin: 12px 0 0; padding: 10px 12px; border-radius: 14px; background: var(--sf-bg, var(--g-soft)); text-align: left; }
+  body:not(.classic) .pt-fin { box-shadow: var(--inset); }
+  .pt-fin-h { font-size: 10.5px; font-weight: 900; letter-spacing: .08em; color: var(--muted); margin-bottom: 6px; }
+  .pt-fin-r { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: baseline; padding: 3px 0; font-size: 13.5px; }
+  .pt-fin-r span { display: flex; align-items: center; gap: 7px; font-weight: 700; min-width: 0; }
+  .pt-fin-r span i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+  .pt-fin-r em { font-style: normal; font-size: 11.5px; color: var(--muted); }
+  .pt-fin-r b { min-width: 80px; text-align: right; }
+  .pt-fin-r.tot { border-top: 1px dashed var(--line); margin-top: 4px; padding-top: 6px; font-weight: 900; }
+  .pt-note { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .pt-slip { margin-top: 6px; }
+  .pt-slip td { font-size: 12px; }
+  .pt-slip td:last-child { text-align: right; }
+  .pt-slip td.pt-slip-h { text-align: left; font-weight: 900; letter-spacing: .08em; border-top: 1px dashed #000; padding-top: 4px; }
+  .pt-open { cursor: pointer; }
+  .pt-le-a { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .pt-le-a b.neg { color: var(--red); }
+  .pt-le-a small { font-size: 11px; color: var(--muted); }
+  .pt-sw { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 13.5px; font-weight: 700; }
+
+  /* ===== 1.6.0: slips — discount line, phones, pay accounts, designs ===== */
+  .inv .it-dsc { display: block; font-size: .82em; font-weight: 700; margin-top: 1px; }
+  .inv-pay { border: 2px solid #000; border-radius: 6px; padding: 6px 9px 7px; margin-top: 10px; color: #000; font-size: 12.5px; }
+  .inv-pay .ip-h { background: #000; color: #fff; text-align: center; font-weight: 900; letter-spacing: .12em; font-size: 11px; border-radius: 3px; padding: 2px; margin-bottom: 5px; }
+  .inv-pay .ip-r { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .inv-pay .ip-r span { font-weight: 800; white-space: nowrap; }
+  .inv-pay .ip-n { text-align: right; font-size: 11px; margin-bottom: 2px; }
+  .inv-pay .ip-wa { text-align: center; font-size: 11px; margin-top: 5px; border-top: 1px dashed #000; padding-top: 4px; }
+  .inv.boxed.grid .inv-t th { background: #000; color: #fff; border-color: #000; }
+  .inv.boxed.grid .inv-t td.c:first-child { font-weight: 800; }
+  .inv.boxed.grid .inv-t tbody tr:nth-child(even) td { background: #f2f2f2; }
+  .inv.boxed.grid .bx-meta td { border-width: 2px; }
+  .inv.simple .sp-lr { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+  .inv.simple .sp-lr span:last-child { text-align: right; white-space: nowrap; }
+  .inv.simple .sp-rule { border-top: 1px dashed #000; margin: 6px 0; }
+  .inv.simple .sp-rule2 { border-top: 3px double #000; margin: 4px 0; }
+  .inv.simple .sp-big { font-size: 18px; font-weight: 900; }
+  .inv.simple .sp-it { padding: 2px 0; }
+  .inv.simple .sp-dsc { font-size: 11.5px; font-weight: 700; padding-left: 12px; }
+  .inv.simple .sp-sec { font-weight: 900; letter-spacing: .1em; font-size: 11px; margin-top: 6px; }
+  .inv.simple .inv-head { text-align: center; }
+  .pdf-a4 .inv.simple { font-size: 16px; }
+  .sl-contacts { width: 100%; display: flex; flex-direction: column; align-items: flex-start; margin: 4px 0 10px; text-align: left; }
+  .sl-contacts small { font-weight: 600; opacity: .7; font-size: 11.5px; }
+  .ac-ic { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #fff; font: 900 10.5px Arial, sans-serif; font-style: normal; flex: none; }
+  .sc-sw { position: relative; width: 40px; height: 24px; flex: none; }
+  .sc-sw input { opacity: 0; width: 0; height: 0; position: absolute; }
+  .sc-sw span { position: absolute; inset: 0; border-radius: 24px; background: #cbd5e1; transition: .2s; }
+  .sc-sw span:after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: .2s; }
+  .sc-sw input:checked + span { background: var(--g3, #2563eb); }
+  .sc-sw input:checked + span:after { left: 19px; }
+
+  /* ===== 1.6.0: Modern A4 PDF ===== */
+  .pdf-host.pdf-modern { padding: 0; }
+  .inv.md { font-family: Inter, Roboto, "Helvetica Neue", Arial, sans-serif; color: #0f172a; background: #fff; font-variant-numeric: tabular-nums; font-size: 14px; }
+  .md-top { background: linear-gradient(135deg, var(--g1, #1e3a8a), var(--g3, #2563eb) 65%, #38bdf8); color: #fff; padding: 34px 44px 62px; display: flex; justify-content: space-between; gap: 20px; }
+  .md-lg { display: flex; gap: 16px; align-items: center; min-width: 0; }
+  .md-lg img { width: 74px; height: 74px; object-fit: contain; background: #fff; border-radius: 16px; padding: 6px; flex: none; }
+  .md-mono { width: 74px; height: 74px; border-radius: 16px; background: #fff; color: var(--g2, #1d4ed8); display: grid; place-items: center; font: 900 28px Arial, sans-serif; flex: none; }
+  .md-lg b { font-size: 27px; display: block; line-height: 1.15; }
+  .md-lg small { display: block; font-size: 13.5px; opacity: .9; line-height: 1.5; margin-top: 4px; }
+  .md-inv { text-align: right; flex: none; }
+  .md-inv b { font-size: 38px; letter-spacing: .08em; font-weight: 900; display: block; }
+  .md-inv small { display: block; font-size: 14px; opacity: .92; }
+  .md-meta { display: flex; gap: 14px; margin: -38px 44px 0; position: relative; }
+  .md-meta > div { flex: 1; background: #fff; border-radius: 14px; padding: 13px 15px; box-shadow: 0 6px 18px rgba(15, 23, 42, .13); font-size: 15px; min-width: 0; overflow-wrap: anywhere; }
+  .md-meta span { display: block; color: #64748b; font-size: 11px; font-weight: 800; letter-spacing: .08em; margin-bottom: 3px; }
+  .md-meta small { color: #64748b; font-size: 12.5px; }
+  .md-due { font-size: 21px; }
+  .md-cont { display: flex; justify-content: space-between; padding: 30px 44px 14px; border-bottom: 3px solid var(--g3, #2563eb); font-size: 15px; }
+  .md-t { width: calc(100% - 88px); margin: 22px 44px 0; border-collapse: collapse; font-size: 15px; table-layout: fixed; }
+  .md-t th { background: #eff4ff; color: var(--g1, #1e3a8a); text-align: left; padding: 10px; font-size: 11.5px; letter-spacing: .08em; }
+  .md-t th:first-child { width: 44px; border-radius: 10px 0 0 10px; } .md-t th:last-child { border-radius: 0 10px 10px 0; width: 140px; }
+  .md-t th:nth-child(3) { width: 80px; } .md-t th:nth-child(4) { width: 120px; }
+  .md-t td { padding: 10px; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; }
+  .md-t .a { text-align: right; white-space: nowrap; }
+  .md-t .it-dsc { color: #dc2626; font-size: 12px; font-weight: 600; }
+  .md-t tr.neg td { color: #b91c1c; }
+  .md-t tr.sec td { font-weight: 900; letter-spacing: .1em; font-size: 12px; color: #b91c1c; background: #fef2f2; }
+  .md-bt { display: flex; gap: 22px; margin: 22px 44px 0; align-items: flex-start; }
+  .md-pays { flex: 1; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 15px; font-size: 14px; }
+  .md-pays.md-empty { background: none; border: 0; }
+  .md-pays .h { color: var(--g2, #1d4ed8); font-size: 12px; letter-spacing: .08em; display: block; margin-bottom: 8px; }
+  .md-pays > div { display: flex; gap: 9px; align-items: center; margin: 6px 0; }
+  .md-pays p { color: #64748b; font-size: 12.5px; margin: 8px 0 0; }
+  .md-tot { width: 300px; font-size: 15px; flex: none; }
+  .md-tot > div { display: flex; justify-content: space-between; padding: 5px 2px; gap: 10px; }
+  .md-tot .md-g { background: linear-gradient(135deg, var(--g1, #1e3a8a), var(--g3, #2563eb)); color: #fff; border-radius: 12px; padding: 11px 13px; font-size: 19px; font-weight: 900; margin: 6px 0; }
+  .md-tot .md-red { color: #dc2626; font-weight: 900; }
+  .md-tot .md-sm { font-size: 13px; color: #475569; }
+  .md-share { margin: 14px 44px 0; width: 300px; margin-left: auto; margin-right: 44px; }
+  .md-ft { margin: 26px 44px 0; padding-top: 14px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; gap: 20px; font-size: 12.5px; color: #64748b; }
+  .md-ft span:first-child { max-width: 75%; }
+  .md-pn { left: 44px; right: 44px; }
+  .inv .nw { white-space: nowrap; }
+  .md-share table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .md-share td { padding: 3px 2px; }
+  .md-share td:last-child { text-align: right; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -1455,6 +1638,7 @@
 
   <!-- ========== CALCULATOR PAD ========== -->
   <section class="pad">
+    <div class="pt-bar hidden" id="ptBar"></div>
     <div class="note-row">
       <input id="noteInput" type="text" placeholder="Item name / note (optional)" autocomplete="off" enterkeyhint="done" />
       <div class="suggest hidden" id="suggestBox" role="listbox" aria-label="Saved products"></div>
@@ -2003,7 +2187,8 @@ function defaultState() {
     payMethods: [],     // payment methods (empty = Cash, Bank, JazzCash, EasyPaisa)
     scrapAdds: [],      // breakage added by hand: { id, vendorId, name, qty, rate, date, note }
     scrapReturns: [],   // breakage returned to vendors: { id, no, vendorId, date, lines[], value, credit }
-    nextScrapReturnNo: 1 // BR-0001…
+    nextScrapReturnNo: 1, // BR-0001…
+    vendorBills: []     // vendor bill photos: { id, vendorId, date, amount, note, pinned, at, up } (images in IndexedDB)
   };
 }
 
@@ -2026,6 +2211,7 @@ function load() {
   if (!Array.isArray(S.categories)) S.categories = [];
   if (!Array.isArray(S.priceLists)) S.priceLists = [];
   if (!Array.isArray(S.scrapAdds)) S.scrapAdds = [];
+  if (!Array.isArray(S.vendorBills)) S.vendorBills = [];
   if (!Array.isArray(S.scrapReturns)) S.scrapReturns = [];
   if (!Array.isArray(S.orders)) S.orders = [];
   S.customers.forEach(c => { if (!Array.isArray(c.ledger)) c.ledger = []; c.balance = num(c.balance); });
@@ -2178,6 +2364,7 @@ function render() {
   refreshProductDatalist();
   renderStockBadge();
   renderPriceChip();
+  renderPartnerBar();
   drawPadProducts();
   renderHeld();
   renderHeader();
@@ -2253,6 +2440,7 @@ function itemCardHTML(it, n) {
     <div class="item ${scrap ? 'scrap' : ''}" data-id="${it.id}">
       <div class="item-top">
         <span class="badge">${n}</span>
+        ${ptTagHTML(it)}
         <input class="item-name" data-f="name" list="productList" autocomplete="off" value="${esc(it.name)}" placeholder="${scrap ? 'Scrap / return item' : 'Item name'}" aria-label="Item name" />
         <button class="it-disc ${discLabel(it) ? 'on' : ''}" data-act="disc" aria-label="Discount on this item">${discLabel(it) || '%'}</button>
         <button class="del" data-act="del" aria-label="Delete item">✕</button>
@@ -2399,7 +2587,7 @@ function addFromCalc() {
   const count = S.current.items.filter(it => it.type === type).length + 1;
   const known = getProduct(noteEl.value);   // use the catalog's spelling for known products
   const name = (known ? known.name : noteEl.value.trim()) || (type === 'SCRAP' ? 'Scrap item ' : 'Item ') + count;
-  const item = { id: uid(), name, rate, qty, type };
+  const item = ptStamp({ id: uid(), name, rate, qty, type });
   S.current.items.push(item);
   upsertProduct(name, rate, type);      // remember in the product catalog
   noteEl.value = '';
@@ -2504,9 +2692,15 @@ function finalizeBill() {
   let msg = settleSummary(b, t);
   if (t.cust) msg += `<br>${esc(t.cust.name)}: ${fmtBal(t.prev)} → <b>${fmtBal(t.newBal)}</b>`;
   else if (t.short < 0) msg += `<br>${t.payOut ? 'Extra paid out' : 'Return change'}: <b>${fmt(-t.short)}</b>`;
+  const recvLbl = m => t.payOut ? 'Paid out' : (m && m !== 'Cash' ? 'Received in ' + esc(m) : 'Cash received');
+  msg = msg.replace(t.payOut ? 'Paid out:' : 'Cash received:', `<span id="fzRL">${recvLbl(b.payMethod)}</span>:`);
+  msg += ptFinalizeHTML(b);
   msg += `<div class="field" style="margin:12px 0 0"><label>PAID BY</label>${methodChips('fzM', b.payMethod || 'Cash')}</div>`;
-  confirmDialog('Finalize bill?', msg, 'Finalize', completeBill, 'primary');
-  wireMethodChips('fzM', m => { if (m) b.payMethod = m; }, () => finalizeBill());
+  msg += `<div class="field" style="margin:8px 0 0"><label for="fzNote">NOTE (OPTIONAL)</label><input id="fzNote" maxlength="80" autocomplete="off" placeholder="e.g. Ali's EasyPaisa, TID 1234" value="${esc(b.payNote || '')}" /></div>`;
+  const keepNote = () => { const n = $('fzNote'); if (n) b.payNote = cleanName(n.value).slice(0, 80); };
+  setTimeout(() => { const n = $('fzNote'); if (n) n.addEventListener('input', keepNote); }, 0);   // the dialog closes before Finalize runs
+  confirmDialog('Finalize bill?', msg, 'Finalize', () => { keepNote(); completeBill(); }, 'primary');
+  wireMethodChips('fzM', m => { if (m) { b.payMethod = m; if ($('fzRL')) $('fzRL').innerHTML = recvLbl(m); } }, () => { keepNote(); finalizeBill(); });
 }
 
 /** PARTIAL — record a part payment, remainder goes to the customer's Khata. */
@@ -2559,6 +2753,7 @@ function completeBill() {
         rate: round2(num(it.rate)), qty: round2(num(it.qty)), total: lineTotal(it) };
       if (discSuffix(it)) { r.base = it.name; if (num(it.dpct) > 0) r.dpct = num(it.dpct); else r.damt = num(it.damt); }
       if (it.base != null) r.list = it.base;              // normal rate before a price list
+      if (it.owner) r.owner = it.owner;                    // partner who owns this line
       const cost = isScrap(it) ? 0 : itemCost(it);
       if (cost) r.cost = cost;                             // for profit in Reports (never printed)
       return r;
@@ -2592,6 +2787,7 @@ function completeBill() {
     recalcCustomer(cust);
   }
 
+  ptStampBill(rec);                        // each partner's share (only when lines have owners)
   rec.stock = applyBillStock(rec.items);   // [[productId, qty]] taken out of stock (undefined = none)
   S.history.unshift(rec);
   S.current = newBill();
@@ -2630,7 +2826,7 @@ function reopenBill(rec) {
         mode: 'SALES',
         customerId: c ? c.id : null,
         items: rec.items.map(it => Object.assign({ id: uid(), name: it.base || it.name, rate: it.rate, qty: it.qty, type: it.type === 'SCRAP' ? 'SCRAP' : 'SALE' },
-          it.dpct ? { dpct: it.dpct } : {}, it.damt ? { damt: it.damt } : {}, it.list != null ? { base: it.list } : {}, it.cost ? { cost: it.cost } : {})),
+          it.dpct ? { dpct: it.dpct } : {}, it.damt ? { damt: it.damt } : {}, it.list != null ? { base: it.list } : {}, it.cost ? { cost: it.cost } : {}, it.owner ? { owner: it.owner } : {})),
         charges: rec.charges || 0,
         discount: rec.discount || 0,
         discountPct: rec.discountPct || undefined,
@@ -3138,7 +3334,7 @@ function invoiceParts(rec) {
   const qtyTotal = round2(rec.items.reduce((s, it) => s + num(it.qty), 0));
   const head = `<thead><tr><th class="c">#</th><th>Description</th><th class="c">Qty</th><th class="n">Rate</th><th class="n">Total</th></tr></thead>`;
   const row = (it, i, neg) => `
-        <tr${neg ? ' class="neg"' : ''}><td class="c">${i + 1}</td><td class="d">${esc(it.name)}</td><td class="c">${neg ? '-' : ''}${it.qty}</td><td class="n">${amt(it.rate)}</td><td class="n">${amt(neg ? -it.total : it.total)}</td></tr>`;
+        <tr${neg ? ' class="neg"' : ''}><td class="c">${i + 1}</td><td class="d">${itNameHTML(it)}</td><td class="c">${neg ? '-' : ''}${it.qty}</td><td class="n">${amt(it.rate)}</td><td class="n">${amt(neg ? -it.total : it.total)}</td></tr>`;
 
   const saleRows = sales.length ? sales.map((it, i) => row(it, i, false))
     : [`<tr><td colspan="5" class="inv-none">No sale items</td></tr>`];
@@ -3152,7 +3348,7 @@ function invoiceParts(rec) {
     head, saleRows, scrapRows,
     header: `
     <div class="inv-head">
-      ${!CLIENT_MODE && S.logo ? `<img class="inv-logo" src="${S.logo}" alt=""/>` : ''}<div class="inv-shop">${esc(S.shopName || 'SWIFTBILL POS')}</div>${!CLIENT_MODE && S.shopLine ? `<div class="inv-line">${esc(S.shopLine)}</div>` : ''}
+      ${!CLIENT_MODE && S.logo ? `<img class="inv-logo" src="${S.logo}" alt=""/>` : ''}<div class="inv-shop">${esc(S.shopName || 'SWIFTBILL POS')}</div>${!CLIENT_MODE && S.shopLine ? `<div class="inv-line">${esc(S.shopLine)}</div>` : ''}${slipPhonesHTML()}
       <div class="inv-title">CUSTOMER INVOICE</div>
     </div>
     <table class="bx-meta">
@@ -3171,7 +3367,7 @@ function invoiceParts(rec) {
       ${rec.change ? line('Change Returned', money(rec.change)) : ''}
       ${line('BALANCE DUE', money(rec.due), 'due')}
       ${rec.prevBalance != null ? line('Previous Balance', money(rec.prevBalance), 'sm sm-first') + line('<b>Total Khata Balance</b>', `<b>${money(rec.newBalance)}</b>`, 'sm') : ''}
-    </table>`,
+    </table>` + ptSlipHTML(rec) + slipPayHTML(),
     foot: `<div class="inv-foot">
       <div class="inv-count"><span>Total Items / Qty</span><b>${rec.items.length} items / ${qtyTotal} pcs</b></div>
       <p class="inv-policy">${esc(CLIENT_MODE ? DEFAULT_FOOTER : receiptFooter())}</p>
@@ -3181,6 +3377,7 @@ function invoiceParts(rec) {
 }
 
 function invoiceHTML(rec) {
+  if (slipTpl() === 'simple') return simpleInvoiceHTML(rec);   // Settings → Slip design
   const p = invoiceParts(rec);
   const scrapTable = p.scrapRows.length ? `
     <div class="inv-sec scrap">SCRAP / DEDUCTION</div>
@@ -3191,7 +3388,7 @@ function invoiceHTML(rec) {
     </table>` : '';
 
   return `
-  <div class="inv boxed">${p.header}
+  <div class="inv boxed${slipTpl() === 'boxed' ? ' grid' : ''}">${p.header}
 
     <div class="inv-sec">SALE ITEMS</div>
     <table class="inv-t bx-t">
@@ -3230,7 +3427,7 @@ function showBillDetail(rec, onBack) {
         startNewBill();
         const b = S.current;
         b.customerId = getCustomer(rec.customerId) ? rec.customerId : null;
-        b.items = rec.items.map(it => ({ id: uid(), name: it.name, rate: it.rate, qty: it.qty, type: it.type === 'SCRAP' ? 'SCRAP' : 'SALE' }));
+        b.items = rec.items.map(it => ({ id: uid(), name: it.name, rate: it.rate, qty: it.qty, type: it.type === 'SCRAP' ? 'SCRAP' : 'SALE', ...(it.owner ? { owner: it.owner } : {}) }));
         save(); render(); closeModal();
         toast(`Items from Bill #${rec.no} copied to Bill #${b.no}`);
       };
@@ -3290,6 +3487,8 @@ function receiptText(rec) {
   if (rec.change) L.push(`Change: ${fmt(rec.change)}`);
   L.push(`*BALANCE DUE: ${fmt(rec.due)}*`);
   if (rec.newBalance != null) L.push(`Khata Balance: ${fmtBal(rec.newBalance)}`);
+  ptSlipText(rec, L);
+  slipPayText(L);
   L.push('Thank you!');
   return L.join('\n');
 }
@@ -3451,7 +3650,7 @@ function openMenu() {
       </div>
       ${themeSettingsHTML()}
       ${receiptSettingsHTML()}
-      <div class="btn-row" style="margin-top:4px"><button type="button" class="btn grow" id="sPl">💲 Price lists</button><button type="button" class="btn grow" id="sRep">📊 Reports</button><button type="button" class="btn grow" id="sPm">💳 Payment methods</button></div>
+      <div class="btn-row" style="margin-top:4px"><button type="button" class="btn grow" id="sPl">💲 Price lists</button><button type="button" class="btn grow" id="sRep">📊 Reports</button><button type="button" class="btn grow" id="sPm">💳 Payment methods</button><button type="button" class="btn grow" id="sPt">🤝 Partners</button></div>
       <div class="sec-title">ONLINE BACKUP (MOBILE NUMBER + PIN)</div>
       <p class="muted" id="sCloud" style="font-size:12.5px;line-height:1.5;margin:0 0 8px"></p>
       <div class="btn-row drv-row" id="sCloudBtns"></div>
@@ -3506,6 +3705,7 @@ function openMenu() {
       $('sPl').onclick = () => openPriceLists(openMenu);
       $('sRep').onclick = openReports;
       $('sPm').onclick = () => openPayMethods(openMenu);
+      $('sPt').onclick = () => openPartners(openMenu);
       driveSettingsUI();
       licSettingsLine().then(t => { if ($('sLic')) $('sLic').textContent = t; });
       if ($('sLicNow')) $('sLicNow').onclick = e => licCheckNow(e.currentTarget);
@@ -4038,9 +4238,10 @@ function addProductToBill(p) {
   const type = S.current.mode === 'SCRAP' ? 'SCRAP' : 'SALE';
   const base = round2(num(p.rate));
   const rate = plRate(base, plById(S.current.priceListId));   // price list of this bill (Retail = normal rate)
-  const line = S.current.items.find(it => it.type === type && sameText(it.name, p.name) && round2(num(it.rate)) === rate);
+  const owner = typeof ptCur === 'function' ? ptCur() : '';   // partner of new lines ('' = partners off)
+  const line = S.current.items.find(it => it.type === type && sameText(it.name, p.name) && round2(num(it.rate)) === rate && (it.owner || '') === owner);
   if (line) line.qty = round2(num(line.qty) + 1);
-  else S.current.items.push({ id: uid(), name: p.name, rate, qty: 1, type, base });
+  else S.current.items.push(Object.assign({ id: uid(), name: p.name, rate, qty: 1, type, base }, owner ? { owner } : {}));
   p.uses = (p.uses || 0) + 1;
   save();
   render();
@@ -4602,6 +4803,7 @@ function openVendor(id) {
         <button class="btn sm indigo" id="vdKhata">Khata</button>
         <button class="btn sm" id="vdEdit">Edit</button>
       </div>
+      ${typeof vbSectionHTML === 'function' ? vbSectionHTML(id) : ''}
       <div class="sec-title">PRODUCTS (${prods.length})${nLow ? ` · <span class="recv">${nLow} LOW</span>` : ''}</div>
       ${prods.length ? prods.map(p => `
         <div class="row" data-pk="${esc(p.key)}" role="button" tabindex="0">
@@ -4623,6 +4825,7 @@ function openVendor(id) {
       $('vdAddP').onclick = () => openProductForm(null, { vendorId: id, back: self });
       $('vdAll').onclick = () => openOrders(self, id);
       $('vdOrder').onclick = () => prods.length ? openOrderForm(id, self) : toast('Add products for this vendor first');
+      if (typeof vbWire === 'function') vbWire(id, self);
       $('mBody').addEventListener('click', e => {
         const pr = e.target.closest('[data-pk]');
         const p = pr && S.products.find(x => x.key === pr.dataset.pk);
@@ -5888,7 +6091,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '1.4.0';
+const APP_VERSION = '1.6.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -6071,7 +6274,7 @@ function licShow(state, lic) {
       </form>`;
   const view = {
     CHECKING: ['Checking licence…', 'One moment please.', '<div class="lic-spin"></div>'],
-    REGISTER: [google ? 'Welcome to SwiftBill' : 'Activate SwiftBill POS', google ? 'Sign in to continue' : 'Register this phone once. Your bills and Khata stay safe.', `
+    REGISTER: [google ? 'Welcome to' : 'Activate', google ? 'Sign in to continue' : 'Register this phone once. Your bills and Khata stay safe.', `
       ${google ? `
       <div class="lic-gwrap"><div id="gBtn" class="lic-gbtn"></div><div class="lic-gmsg" id="gMsg"></div></div>
       <p class="lic-small">New shop? Your account is made automatically — no form.<br>Old shop? Same Gmail brings back your licence and data.</p>
@@ -6094,13 +6297,14 @@ function licShow(state, lic) {
     <div class="lic-bg" aria-hidden="true"><i></i><i></i><i></i></div>
     <button type="button" class="lic-moon" id="licMoon" aria-label="Dark mode">${S.dark ? LIC_ICO.sun : LIC_ICO.moon}</button>
     <div class="lic-card" role="dialog" aria-modal="true" aria-label="${esc(view[0])}">
-      <div class="lic-logo">${SB_LOGO}${badge ? `<b class="lic-badge">${badge}</b>` : ''}</div>
+      <div class="lic-logo"><div class="bz-ico"><i></i></div>${badge ? `<b class="lic-badge">${badge}</b>` : ''}</div>
       <h1>${esc(view[0])}</h1>
+      ${state === 'REGISTER' ? '<div class="bz-word" role="img" aria-label="Babazon"></div><span class="bz-sub">INVOICING</span>' : ''}
       <p class="lic-sub">${view[1]}</p>
       ${lic && lic.note && state !== 'REGISTER' ? `<p class="lic-note">${esc(lic.note)}</p>` : ''}
       ${view[2]}
       <div class="lic-tag">BILL <i></i> KHATA <i></i> STOCK <i></i> GROW</div>
-      <div class="lic-foot">SwiftBill POS ${APP_VERSION}</div>
+      <div class="lic-foot">Babazon Invoicing ${APP_VERSION}</div>
     </div>`;
   $('licMoon').onclick = () => { S.dark = !S.dark; save(); if (typeof applyTheme === 'function') applyTheme(); licShow(state, lic); };
   if ($('licPhoneBtn')) $('licPhoneBtn').onclick = () => {
@@ -6638,6 +6842,7 @@ async function cloudBackupNow({ manual = false, btn } = {}) {
     const r = await cloudCall('cloud_backup', { data }, 90000);
     const s2 = cloudLoad();
     Object.assign(s2, { dirty: false, lastAt: Date.now(), serverAt: r.at || s2.serverAt || 0, lastKb: Math.round(data.length / 1024), err: '' });
+    if (typeof vbUploadPending === 'function') setTimeout(vbUploadPending, 1500);   // vendor bill photos waiting to go online
     cloudStore(s2);
     if (manual) toast(`☁ Saved online (${s2.lastKb} KB)`);
   } catch (e) {
@@ -7163,7 +7368,8 @@ function receiptSettingsHTML() {
       <input id="sShopLine" maxlength="90" value="${esc(S.shopLine || '')}" placeholder="e.g. Shop 12, Main Bazar · 0300-1234567" autocomplete="off"/></div>
     <div class="field"><label>MESSAGE AT THE BOTTOM</label>
       <textarea id="sFooter" rows="3" maxlength="300" placeholder="${esc(DEFAULT_FOOTER)}">${esc(S.receiptFooter || '')}</textarea>
-      <div class="hint">Leave empty for the standard exchange policy. Printed on every receipt.</div></div>`;
+      <div class="hint">Leave empty for the standard exchange policy. Printed on every receipt.</div></div>
+    ${typeof slipSettingsHTML === 'function' ? slipSettingsHTML() : ''}`;
 }
 function wireReceiptSettings() {
   if (!$('sLogoFile')) return;
@@ -7180,6 +7386,7 @@ function wireReceiptSettings() {
   if ($('sLogoDel')) $('sLogoDel').onclick = () => { delete S.logo; delete S.logoRaster; save(); $('sLogoPrev').innerHTML = '<span>No logo</span>'; toast('Logo removed'); };
   $('sShopLine').onchange = e => { S.shopLine = cleanName(e.target.value).slice(0, 90); save(); };
   $('sFooter').onchange = e => { S.receiptFooter = String(e.target.value).trim().slice(0, 300); save(); };
+  if (typeof wireSlipSettings === 'function') wireSlipSettings();
 }
 
 /* ---------------------------------------------------------------- reports */
@@ -7235,9 +7442,32 @@ function reportData(from, to) {
     if (e.type === 'PAYMENT OUT' && isVendor(c)) R.vendorPaid += num(e.paid);
   }));
   ['sale', 'scrap', 'billDisc', 'lineDisc', 'charges', 'net', 'cashIn', 'cashOut', 'credit', 'qty', 'profit', 'costedSale', 'khataIn', 'vendorPaid'].forEach(k => { R[k] = round2(R[k]); });
+  // Money in / out per payment account (Cash, EasyPaisa – Ali, Meezan Bank …). Credit is not money received.
+  const acc = new Map(), accDay = new Map();
+  const accOf = m => { m = String(m || 'Cash').trim() || 'Cash'; let a = acc.get(m); if (!a) { a = { m, bills: 0, khata: 0, out: 0, n: 0 }; acc.set(m, a); } return a; };
+  const dayAcc = (t, m, v) => { const k = new Date(t).toDateString(); let d = accDay.get(k); if (!d) { d = { t: new Date(t).setHours(0, 0, 0, 0), m: new Map() }; accDay.set(k, d); } m = String(m || 'Cash').trim() || 'Cash'; d.m.set(m, round2((d.m.get(m) || 0) + v)); };
+  bills.forEach(r => {
+    const c = num(r.cash);
+    if (c > 0) { const a = accOf(r.method); a.bills += c; a.n++; dayAcc(r.date, r.method, c); }
+    else if (c < 0) accOf(r.method).out += -c;
+  });
+  S.customers.forEach(c => (c.ledger || []).forEach(e => {
+    if (e.date < from || e.date >= to || !(num(e.paid) > 0)) return;
+    if (e.type === 'PAYMENT IN') { const a = accOf(e.method); a.khata += num(e.paid); a.n++; dayAcc(e.date, e.method, num(e.paid)); }
+    else if (e.type === 'PAYMENT OUT') accOf(e.method).out += num(e.paid);
+  }));
+  (S.partnerPays || []).forEach(p => { if (p.date >= from && p.date < to && num(p.amount) > 0) accOf(p.method).out += num(p.amount); });   // money given to partners
+  R.accounts = [...acc.values()].map(a => ({ ...a, bills: round2(a.bills), khata: round2(a.khata), out: round2(a.out), in: round2(a.bills + a.khata) }))
+    .filter(a => a.in || a.out)
+    .sort((a, b) => (a.m === 'Cash' ? -1 : b.m === 'Cash' ? 1 : b.in - a.in));
+  R.recvAll = round2(R.accounts.reduce((t, a) => t + a.in, 0));
+  const cashAcc = R.accounts.find(a => a.m === 'Cash') || { in: 0, out: 0 };
+  R.recvCash = cashAcc.in; R.recvOnline = round2(R.recvAll - cashAcc.in); R.drawer = round2(cashAcc.in - cashAcc.out);
+  R.accDays = [...accDay.values()].sort((a, b) => b.t - a.t);
   R.top = [...R.items.values()].sort((a, b) => b.amt - a.amt);
   R.dayList = [...R.days.values()].sort((a, b) => b.t - a.t);
   R.margin = R.costedSale ? round2(R.profit / R.costedSale * 100) : 0;
+  R.partners = typeof ptReport === 'function' ? ptReport(bills, from, to) : null;   // only when partners are used
   return R;
 }
 
@@ -7257,6 +7487,7 @@ function openReports() {
         R = reportData(a, b);
         label = repView.id === 'custom' && repView.from ? `${fmtDate(a, false)} – ${fmtDate(b - DAY, false)}` : (RANGES.find(x => x[0] === repView.id) || RANGES[0])[1] + ' · ' + (b - a > DAY ? `${fmtDate(a, false)} – ${fmtDate(b - DAY, false)}` : fmtDate(a, false));
         $('repBody').innerHTML = reportHTML(R, label);
+        $('repBody').querySelectorAll('[data-ptl]').forEach(x => x.onclick = () => openPartnerLedger(x.dataset.ptl, openReports));
       };
       draw();
       $('repR').addEventListener('click', e => {
@@ -7290,11 +7521,21 @@ function reportHTML(R, label, forPrint) {
     <div class="rep-cards">
       ${card('NET SALES', fmt(R.net), 'big', `${R.bills} bill${R.bills === 1 ? '' : 's'} · ${R.qty} pcs`)}
       ${card('PROFIT', R.costedSale ? fmt(R.profit) : '—', R.profit < 0 ? 'neg' : 'pos', R.costedSale ? `${R.margin}% margin` : 'Add cost prices in products')}
-      ${card('CASH RECEIVED', fmt(R.cashIn), '', R.cashOut ? `Paid out ${fmt(R.cashOut)}` : 'From bills')}
+      ${card('TOTAL RECEIVED', fmt(R.recvAll), '', `Cash ${fmt(R.recvCash)} · Online ${fmt(R.recvOnline)}`)}
       ${card('ON CREDIT (KHATA)', fmt(R.credit), R.credit ? 'warn' : '')}
       ${card('KHATA COLLECTED', fmt(R.khataIn), '', 'Payments from customers')}
       ${card('PAID TO VENDORS', fmt(R.vendorPaid))}
     </div>
+    ${R.accounts.length ? `<div class="sec-title">MONEY RECEIVED — BY ACCOUNT</div>
+    <div class="acc-list">${R.accounts.map(a => `
+      <div class="acc-row"><div class="acc-top"><span class="acc-i">${accIcon(a.m)}</span><b>${esc(a.m)}</b><em>${fmt(a.in)}</em></div>
+        ${forPrint ? '' : `<div class="acc-bar"><i style="width:${Math.round(a.in / Math.max(1, ...R.accounts.map(x => x.in)) * 100)}%"></i></div>`}
+        <div class="acc-sub">${[a.bills ? 'Bills ' + fmt(a.bills) : '', a.khata ? 'Khata ' + fmt(a.khata) : '', a.out ? 'Paid out ' + fmt(a.out) : '', a.n ? a.n + ' payment' + (a.n === 1 ? '' : 's') : ''].filter(Boolean).join(' · ')}</div></div>`).join('')}
+      <div class="acc-tot"><span>Total received</span><b>${fmt(R.recvAll)}</b></div>
+      <div class="acc-drawer">💵 Cash that should be in the drawer: <b>${fmt(R.drawer)}</b></div></div>` : ''}
+    ${R.accDays.length > 1 ? `<div class="sec-title">DAY BY DAY — BY ACCOUNT</div>${R.accDays.map(d => `
+      <div class="acc-day"><b>${fmtDate(d.t, false)}</b>${[...d.m].map(([m, v]) => `<span>${accIcon(m)} ${esc(m)} <em>${fmt(v)}</em></span>`).join('')}</div>`).join('')}` : ''}
+    ${typeof ptReportHTML === 'function' ? ptReportHTML(R, forPrint) : ''}
     <table class="rep-t">
       <tr><td>Gross sale</td><td>${fmt(R.sale)}</td></tr>
       <tr><td>Scrap / returns</td><td>${fmt(-R.scrap)}</td></tr>
@@ -7312,12 +7553,21 @@ function reportHTML(R, label, forPrint) {
       ${R.dayList.map(d => `<tr><td>${fmtDate(d.t, false)}</td><td>${d.bills}</td><td>${fmt(round2(d.net))}</td><td>${fmt(round2(d.cash))}</td><td>${fmt(round2(d.credit))}</td></tr>`).join('')}</table>` : ''}`;
 }
 
+/** Small icon for a payment account name. */
+function accIcon(m) {
+  m = String(m || '');
+  return /easy\s*paisa/i.test(m) ? '🟢' : /jazz/i.test(m) ? '🔴' : /cash/i.test(m) ? '💵' : /bank|meezan|hbl|ubl|mcb|allied|alfalah|faysal|askari|habib|js |sadapay|nayapay/i.test(m) ? '🏦' : '💳';
+}
+
 function reportText(R, label) {
   const L = [`*${S.shopName || 'SWIFTBILL POS'} — Sales report*`, label, '',
     `Net sales: ${fmt(R.net)} (${R.bills} bills, ${R.qty} pcs)`,
-    `Cash received: ${fmt(R.cashIn)}`, `On credit: ${fmt(R.credit)}`, `Khata collected: ${fmt(R.khataIn)}`,
+    `Total received: ${fmt(R.recvAll)} (Cash ${fmt(R.recvCash)} · Online ${fmt(R.recvOnline)})`,
+    ...R.accounts.map(a => `  • ${a.m}: ${fmt(a.in)}`),
+    `Cash in drawer: ${fmt(R.drawer)}`, `On credit: ${fmt(R.credit)}`, `Khata collected: ${fmt(R.khataIn)}`,
     `Discounts: ${fmt(round2(R.billDisc + R.lineDisc))}`];
   if (R.costedSale) L.push(`Profit: ${fmt(R.profit)} (${R.margin}%)`);
+  if (typeof ptReportText === 'function') ptReportText(R, L);
   if (R.top.length) { L.push('', '*Top items*'); R.top.slice(0, 10).forEach((x, i) => L.push(`${i + 1}. ${x.name} — ${round2(x.qty)} pcs — ${fmt(round2(x.amt))}`)); }
   return L.join('\n');
 }
@@ -7331,9 +7581,12 @@ function reportEscPos(R, label, opts) {
   sum('Bills', String(R.bills)); sum('Items sold', R.qty + ' pcs');
   sum('Gross sale', fmt(R.sale)); sum('Scrap / returns', fmt(-R.scrap)); sum('Discounts', fmt(-round2(R.billDisc + R.lineDisc))); sum('Charges', fmt(R.charges));
   d.rule(); d.bold(true); sum('NET SALES', fmt(R.net)); d.bold(false); d.rule();
-  sum('Cash received', fmt(R.cashIn)); if (R.cashOut) sum('Cash paid out', fmt(R.cashOut));
+  sum('Total received', fmt(R.recvAll));
+  R.accounts.forEach(a => sum(' ' + a.m, fmt(a.in)));
+  sum('Cash in drawer', fmt(R.drawer)); if (R.cashOut) sum('Cash paid out', fmt(R.cashOut));
   sum('On credit', fmt(R.credit)); sum('Khata collected', fmt(R.khataIn)); sum('Paid to vendors', fmt(R.vendorPaid));
   if (R.costedSale) { d.rule(); d.bold(true); sum('PROFIT', fmt(R.profit) + ` (${R.margin}%)`); d.bold(false); }
+  if (typeof ptReportEsc === 'function') ptReportEsc(R, d);
   if (R.top.length) {
     d.rule('='); d.bold(true); d.line('TOP ITEMS'); d.bold(false);
     R.top.slice(0, 10).forEach((x, i) => { d.wrap(`${i + 1}. ${x.name}`); sum(`   ${round2(x.qty)} pcs`, fmt(round2(x.amt))); });
@@ -7569,7 +7822,7 @@ function openPayDialog() {
       <div id="pyMBox"><div class="field"><label>PAID BY</label>${methodChips('pyM', method)}</div>
         <div class="field"><label for="pyNote">NOTE (OPTIONAL)</label>
           <input id="pyNote" maxlength="80" autocomplete="off" placeholder="e.g. sent to Ali's EasyPaisa, TID 1234" value="${esc(b.payNote || '')}" /></div></div>
-      <div class="pay-res" id="pyRes"></div>`,
+      <div class="pay-res" id="pyRes"></div>${typeof ptFinalizeHTML === 'function' ? ptFinalizeHTML(b) : ''}`,
     footer: `<button class="btn grow" id="pyCancel">Back</button><button class="btn grow primary" id="pySave">Save bill</button>`,
     onMount: () => {
       const amtEl = $('pyAmt');
@@ -7947,6 +8200,943 @@ function openBreakageAll(onBack) {
       });
     }
   });
+}
+/* =========================================================================
+   VENDOR BILL PHOTOS (1.5.0)
+   · Photo of a vendor's bill, kept in the vendor's account
+   · Compressed on the phone (≈150–250 KB, still readable), stored in IndexedDB —
+     NOT in the main data, so bills/Khata stay fast and the online backup stays small
+   · Uploaded once to the shop's online backup (owner's Drive) when online backup is on;
+     a cleared / new phone downloads a photo only when it is opened
+   · Auto-delete after 1 year (bill date) on the phone and on the server,
+     unless 📌 Keep forever. 30 days before, the photo shows "⏳ n days left"
+   ========================================================================= */
+const VB_KEEP_DAYS = 365, VB_WARN_DAYS = 30, VB_MAX_SIDE = 1400;
+let vbDbP = null;
+const vbDb = () => vbDbP || (vbDbP = new Promise((ok, fail) => {
+  if (!window.indexedDB) return fail(new Error('This phone cannot store photos'));
+  const r = indexedDB.open('swiftbill_photos', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('p');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => { vbDbP = null; fail(r.error || new Error('Photo storage error')); };
+}));
+async function vbStore(mode, fn) {
+  const db = await vbDb();
+  return new Promise((ok, fail) => {
+    const tx = db.transaction('p', mode), st = tx.objectStore('p');
+    const req = fn(st);
+    tx.oncomplete = () => ok(req && req.result);
+    tx.onerror = tx.onabort = () => fail(tx.error || new Error('Photo storage error'));
+  });
+}
+const vbPut = (id, blob) => vbStore('readwrite', st => st.put(blob, id));
+const vbGet = id => vbStore('readonly', st => st.get(id));
+const vbDel = id => vbStore('readwrite', st => st.delete(id));
+
+const vbList = vendorId => (S.vendorBills || []).filter(b => b.vendorId === vendorId).sort((a, b) => b.date - a.date || b.at - a.at);
+const vbById = id => (S.vendorBills || []).find(b => b.id === id);
+const vbDaysLeft = b => Math.ceil((b.date + VB_KEEP_DAYS * DAY - Date.now()) / DAY);
+
+/** Phone photo → JPEG, long side ≤ 1400 px, ~150–250 KB. */
+function vbCompress(file) {
+  return new Promise((ok, fail) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const enc = (side, q) => new Promise(res => {
+        const sc = Math.min(1, side / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
+        const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(img, 0, 0, cv.width, cv.height);
+        cv.toBlob(b => res(b), 'image/jpeg', q);
+      });
+      (async () => {
+        let b = await enc(VB_MAX_SIDE, 0.72);
+        if (b && b.size > 320 * 1024) b = await enc(1200, 0.62);
+        if (b && b.size > 420 * 1024) b = await enc(1000, 0.55);
+        b ? ok(b) : fail(new Error('This picture could not be read'));
+      })();
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fail(new Error('This picture could not be read')); };
+    img.src = url;
+  });
+}
+const vbToB64 = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => fail(r.error); r.readAsDataURL(blob); });
+const vbFromB64 = b64 => { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: 'image/jpeg' }); };
+
+/** Local blob, or download it once from the online backup (cleared / new phone). */
+async function vbBlob(b) {
+  let blob = null;
+  try { blob = await vbGet(b.id); } catch (e) { /* storage unavailable */ }
+  if (blob) return blob;
+  if (!b.up || typeof cloudCall !== 'function') return null;
+  const r = await cloudCall('photo_get', { id: b.id }, 60000);
+  if (!r.data) return null;
+  blob = vbFromB64(r.data);
+  try { await vbPut(b.id, blob); } catch (e) { /* show it anyway */ }
+  return blob;
+}
+
+/* ---------------------------------------------------------------- upload queue */
+let vbUploading = false;
+async function vbUploadPending() {
+  if (vbUploading || typeof cloudLoad !== 'function' || !cloudLoad().on || !navigator.onLine) return;
+  const todo = (S.vendorBills || []).filter(b => !b.up && !b.gone);
+  if (!todo.length) return;
+  vbUploading = true;
+  try {
+    for (const b of todo) {
+      let blob = null;
+      try { blob = await vbGet(b.id); } catch (e) { /* skip */ }
+      if (!blob) continue;
+      const v = getVendor(b.vendorId);
+      await cloudCall('photo_put', { id: b.id, data: await vbToB64(blob),
+        meta: { vendor: v ? v.name : '', date: b.date, amount: b.amount || 0, note: b.note || '', pinned: !!b.pinned } }, 90000);
+      b.up = 1; save();
+    }
+  } catch (e) { /* try again later */ } finally { vbUploading = false; }
+}
+function vbSync(b, action, extra) {
+  if (!b.up || typeof cloudCall !== 'function' || !cloudLoad().on) return;
+  cloudCall(action, Object.assign({ id: b.id }, extra || {}), 30000).catch(() => {});
+}
+
+/** Photos older than one year go (unless 📌). The server does the same every night. */
+async function vbExpire() {
+  const old = (S.vendorBills || []).filter(b => !b.pinned && vbDaysLeft(b) <= 0);
+  if (!old.length) return;
+  for (const b of old) { try { await vbDel(b.id); } catch (e) { /* ignore */ } }
+  S.vendorBills = S.vendorBills.filter(b => !old.includes(b));
+  save();
+}
+
+/* ---------------------------------------------------------------- UI */
+const vbThumbHTML = b => {
+  const left = vbDaysLeft(b);
+  return `<button type="button" class="vb-t" data-vb="${b.id}">
+    <img alt="" data-vbimg="${b.id}" />
+    ${b.pinned ? '<i class="vb-pin">📌</i>' : left <= VB_WARN_DAYS ? `<i class="vb-warn">⏳ ${Math.max(0, left)}d</i>` : ''}
+    <span>${esc(fmtDate(b.date, false))}${b.amount ? ' · ' + fmt(b.amount) : ''}</span></button>`;
+};
+async function vbFillThumbs(root) {
+  for (const el of (root || document).querySelectorAll('img[data-vbimg]')) {
+    const b = vbById(el.dataset.vbimg);
+    if (!b) continue;
+    try {
+      const blob = await vbBlob(b);
+      if (blob && el.isConnected) { el.src = URL.createObjectURL(blob); el.onload = () => URL.revokeObjectURL(el.src); }
+      else if (el.isConnected) el.closest('.vb-t').classList.add('vb-none');
+    } catch (e) { if (el.isConnected) el.closest('.vb-t').classList.add('vb-none'); }
+  }
+}
+
+/** Section shown inside a vendor's page. */
+function vbSectionHTML(vendorId, max = 5) {
+  const list = vbList(vendorId);
+  return `<div class="sec-title">📷 BILL PHOTOS (${list.length})${list.length > max ? ' · <button type="button" class="lnk" id="vbAll">See all</button>' : ''}</div>
+    <div class="vb-grid">
+      <button type="button" class="vb-add" id="vbAdd"><b>📷</b>Add bill photo</button>
+      ${list.slice(0, max).map(vbThumbHTML).join('')}
+    </div>`;
+}
+function vbWire(vendorId, back) {
+  if ($('vbAdd')) $('vbAdd').onclick = () => vbAddPhoto(vendorId, back);
+  if ($('vbAll')) $('vbAll').onclick = () => vbOpenAll(vendorId, back);
+  document.querySelectorAll('[data-vb]').forEach(el => { el.onclick = () => vbView(el.dataset.vb, back); });
+  vbFillThumbs($('mBody'));
+}
+
+function vbOpenAll(vendorId, back) {
+  const v = getVendor(vendorId);
+  const self = () => vbOpenAll(vendorId, back);
+  const list = vbList(vendorId);
+  openModal({
+    title: `📷 ${v ? v.name : 'Vendor'} · bill photos`,
+    back,
+    body: `<p class="hint" style="margin:0 0 8px">Photos are kept for 1 year from the bill date, then removed by themselves. 📌 Keep forever on a photo to keep it.</p>
+      <div class="vb-grid">
+        <button type="button" class="vb-add" id="vbAdd"><b>📷</b>Add bill photo</button>
+        ${list.map(vbThumbHTML).join('')}
+      </div>`,
+    onMount: () => {
+      $('vbAdd').onclick = () => vbAddPhoto(vendorId, self);
+      document.querySelectorAll('[data-vb]').forEach(el => { el.onclick = () => vbView(el.dataset.vb, self); });
+      vbFillThumbs($('mBody'));
+    }
+  });
+}
+
+/** Pick a photo (camera or gallery), then the details sheet. */
+function vbAddPhoto(vendorId, back) {
+  openModal({
+    title: '📷 Add vendor bill',
+    back,
+    body: `<p class="muted" style="margin:0 0 12px;font-size:13.5px">Take a clear photo of the whole bill, or pick one from the gallery.</p>
+      <div class="vb-pick">
+        <label class="btn primary grow">📷 Take photo<input type="file" accept="image/*" capture="environment" id="vbCam" hidden /></label>
+        <label class="btn grow">🖼 Gallery<input type="file" accept="image/*" id="vbGal" hidden /></label>
+      </div>`,
+    onMount: () => {
+      const go = async e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        try { vbDetails(vendorId, await vbCompress(f), back); } catch (err) { toast(err.message); }
+      };
+      $('vbCam').onchange = go; $('vbGal').onchange = go;
+    }
+  });
+}
+
+function vbDetails(vendorId, blob, back) {
+  const v = getVendor(vendorId);
+  const url = URL.createObjectURL(blob);
+  const today = new Date(); const iso = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  openModal({
+    title: '📷 Add vendor bill',
+    back: () => { URL.revokeObjectURL(url); vbAddPhoto(vendorId, back); },
+    body: `<div class="vb-prev"><img src="${url}" alt="Bill photo" /></div>
+      <div class="field"><label for="vbDate">BILL DATE</label><input type="date" id="vbDate" value="${iso}" max="${iso}" /></div>
+      <div class="field"><label for="vbAmt">BILL AMOUNT (OPTIONAL)</label><input id="vbAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 25400" /></div>
+      <div class="field"><label for="vbNote">NOTE (OPTIONAL)</label><input id="vbNote" maxlength="80" autocomplete="off" placeholder="e.g. Invoice #4410, driver Aslam" /></div>
+      <label class="sw-row hidden" id="vbKhRow"><input type="checkbox" id="vbKh" /> <span id="vbKhT"></span></label>
+      <p class="hint" style="margin:6px 0 0">${Math.round(blob.size / 1024)} KB · kept for 1 year${cloudLoad && cloudLoad().on ? ' · saved online too' : ' · on this phone only (turn on Online backup in Settings to keep it safe)'}</p>`,
+    footer: `<button class="btn grow" id="vbCancel">Cancel</button><button class="btn grow primary" id="vbSave">Save photo</button>`,
+    onMount: () => {
+      const amtEl = $('vbAmt');
+      const upd = () => {
+        const a = round2(Math.abs(num(amtEl.value)));
+        $('vbKhRow').classList.toggle('hidden', !(a > 0));
+        $('vbKhT').innerHTML = `Also add <b>${fmt(a)}</b> to ${esc(v ? v.name : 'this vendor')}'s Khata (you owe)`;
+      };
+      amtEl.addEventListener('input', upd);
+      $('vbCancel').onclick = () => { URL.revokeObjectURL(url); back ? back() : closeModal(); };
+      $('vbSave').onclick = async () => {
+        const raw = amtEl.value.trim();
+        if (raw && (isNaN(parseFloat(raw.replace(/,/g, ''))) || num(raw) < 0)) { amtEl.focus(); return toast('Please enter a valid amount'); }
+        const d = $('vbDate').value ? new Date($('vbDate').value + 'T12:00:00').getTime() : Date.now();
+        const b = { id: 'vb' + uid(), vendorId, date: Math.min(d, Date.now()), amount: round2(Math.abs(num(raw))), note: cleanName($('vbNote').value).slice(0, 80), pinned: false, at: Date.now(), up: 0 };
+        $('vbSave').disabled = true;
+        try { await vbPut(b.id, blob); } catch (err) { $('vbSave').disabled = false; return toast('Could not save the photo: ' + err.message); }
+        if (!Array.isArray(S.vendorBills)) S.vendorBills = [];
+        S.vendorBills.push(b);
+        if (b.amount > 0 && $('vbKh').checked && v) {
+          addPurchaseEntry(v, b.amount, 'Vendor bill' + (b.note ? ' · ' + b.note : '') + ' · ' + fmtDate(b.date, false) + ' 📷');
+          b.ledger = v.ledger[v.ledger.length - 1].id;
+        }
+        save();
+        URL.revokeObjectURL(url);
+        toast('📷 Bill photo saved');
+        vbUploadPending();
+        back ? back() : closeModal();
+      };
+      upd();
+    }
+  });
+}
+
+/** Full-screen photo: zoom, WhatsApp, save, keep forever, delete. */
+async function vbView(id, back) {
+  const b = vbById(id);
+  if (!b) return;
+  const v = getVendor(b.vendorId);
+  let blob = null;
+  try { blob = await vbBlob(b); } catch (e) { return toast('Could not load the photo: ' + e.message); }
+  if (!blob) return toast('This photo is not on this phone and was not saved online');
+  const url = URL.createObjectURL(blob);
+  const left = vbDaysLeft(b);
+  const old = $('vbView'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.id = 'vbView'; el.className = 'vb-view';
+  el.innerHTML = `
+    <header><button type="button" id="vbvBack" aria-label="Back">←</button><b>${esc(v ? v.name : 'Vendor')} · ${esc(fmtDate(b.date, false))}</b>
+      <button type="button" id="vbvZoom" aria-label="Zoom">🔍</button></header>
+    <div class="vb-ph" id="vbvPh"><img src="${url}" alt="Bill photo" id="vbvImg" /></div>
+    <div class="vb-info">${b.amount ? `Amount: <b>${fmt(b.amount)}</b>${b.ledger ? ' · added to Khata' : ''}<br>` : ''}${b.note ? `Note: ${esc(b.note)}<br>` : ''}
+      ${b.pinned ? '📌 Kept forever' : left <= VB_WARN_DAYS ? `<span class="vb-w">⏳ Will be removed in ${Math.max(0, left)} day${left === 1 ? '' : 's'} — tap 📌 to keep it</span>` : `Kept until ${esc(fmtDate(b.date + VB_KEEP_DAYS * DAY, false))}`}</div>
+    <div class="vb-acts">
+      <button type="button" class="wa" id="vbvShare">💬 WhatsApp</button>
+      <button type="button" id="vbvSave">⬇ Save</button>
+      <button type="button" id="vbvPin">${b.pinned ? '📌 Unpin' : '📌 Keep'}</button>
+      <button type="button" id="vbvDel">🗑</button>
+    </div>`;
+  document.body.appendChild(el);
+  const close = () => { el.remove(); URL.revokeObjectURL(url); };
+  const fileName = `Bill-${(v ? v.name : 'vendor').replace(/[^\w]+/g, '-')}-${new Date(b.date).toISOString().slice(0, 10)}.jpg`;
+  $('vbvBack').onclick = close;
+  const zoom = () => el.classList.toggle('zoom');
+  $('vbvZoom').onclick = zoom; $('vbvImg').ondblclick = zoom;
+  $('vbvSave').onclick = () => { const a = document.createElement('a'); a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove(); };
+  $('vbvShare').onclick = async () => {
+    const file = new File([blob], fileName, { type: 'image/jpeg' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) return await navigator.share({ files: [file], text: `${v ? v.name : ''} bill · ${fmtDate(b.date, false)}${b.amount ? ' · ' + fmt(b.amount) : ''}` });
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    $('vbvSave').click(); toast('Photo saved — attach it in WhatsApp');
+  };
+  $('vbvPin').onclick = () => {
+    b.pinned = !b.pinned; save(); vbSync(b, 'photo_pin', { pinned: b.pinned });
+    toast(b.pinned ? '📌 This photo will be kept forever' : 'Photo will be removed 1 year after the bill date');
+    close(); vbView(id, back);
+  };
+  $('vbvDel').onclick = () => {
+    close();
+    confirmDialog('Delete this bill photo?', 'The photo is removed from this phone and from the online backup. The Khata entry (if any) stays.', 'Delete', async () => {
+      try { await vbDel(b.id); } catch (e) { /* ignore */ }
+      vbSync(b, 'photo_del');
+      S.vendorBills = S.vendorBills.filter(x => x !== b); save();
+      toast('Photo deleted');
+      if (back) back();
+    }, 'danger');
+    $('cNo').onclick = () => { if (back) back(); else closeModal(); vbView(id, back); };   // Cancel: back to the photo
+  };
+}
+
+function vbBoot() {
+  if (!Array.isArray(S.vendorBills)) S.vendorBills = [];
+  setTimeout(() => { vbExpire().then(vbUploadPending).catch(() => {}); }, 4000);
+  window.addEventListener('online', () => setTimeout(vbUploadPending, 3000));
+}
+
+/* =====================================================================
+   1.6.0 PARTNERS (owners / brothers) — optional
+   Nothing shows anywhere until at least one partner is added in
+   Settings → 🤝 Partners. Each bill line belongs to a partner (chosen with
+   the chips above the keypad); the bill keeps every partner's share.
+   Bill-level charges − discount are split by each partner's share of the
+   sale (largest-remainder rounding, so the shares always add up to NET).
+   Shares count on the day of sale (credit included). Money handed to a
+   partner is recorded as a payout from his account.
+   ===================================================================== */
+function ptList() { return (S.partners || []).filter(p => !p.gone); }
+function partnersOn() { return ptList().length > 0; }
+function ptById(id) { return (S.partners || []).find(p => p.id === id) || null; }
+function ptName(id, fallback) { const p = ptById(id); return p ? p.name : (fallback || (id ? 'Partner' : 'Unassigned')); }
+const PT_COLORS = ['#2563eb', '#16a34a', '#ea580c', '#9333ea', '#db2777', '#0891b2', '#ca8a04', '#4f46e5'];
+function ptColor(id) { const i = (S.partners || []).findIndex(p => p.id === id); return i < 0 ? '#94a3b8' : PT_COLORS[i % PT_COLORS.length]; }
+
+/** Partner that new lines on the current bill go to. */
+function ptCur() {
+  if (!partnersOn()) return '';
+  const ok = id => id && ptList().some(p => p.id === id);
+  if (ok(S.current.owner)) return S.current.owner;
+  if (ok(S.ptLast)) return S.ptLast;
+  return ptList()[0].id;
+}
+/** Stamp a new bill line with the current partner (no-op when partners are off). */
+function ptStamp(item) { const o = ptCur(); if (o) item.owner = o; return item; }
+
+/**
+ * Shares of one bill. lines: [{ type, total, owner }] (total = line amount after its own discount).
+ * Returns [{ id, name, sale, scrap, adj, share }] or [] when no line has a partner.
+ */
+function ptSplit(lines, charges, discount) {
+  if (!lines.some(l => l.owner)) return [];
+  const map = new Map();
+  lines.forEach(l => {
+    const k = l.owner || '';
+    const r = map.get(k) || { id: k, sale: 0, scrap: 0 };
+    if (l.type === 'SCRAP') r.scrap += num(l.total); else r.sale += num(l.total);
+    map.set(k, r);
+  });
+  const rows = [...map.values()];
+  const adjR = round2(num(charges) - num(discount));
+  const unit = Number.isInteger(adjR) && lines.every(l => Number.isInteger(round2(num(l.total)))) ? 100 : 1;   // whole rupees when the bill has no paisa
+  const adjC = Math.round(adjR * 100 / unit);   // units to share out
+  const weights = rows.map(r => Math.max(0, r.sale));
+  let W = weights.reduce((a, b) => a + b, 0);
+  const wts = W > 0 ? weights : rows.map(r => Math.abs(r.sale - r.scrap) || 1);
+  W = wts.reduce((a, b) => a + b, 0);
+  const raw = wts.map(w => adjC * w / W);
+  const base = raw.map(x => (adjC >= 0 ? Math.floor(x) : Math.ceil(x)));
+  let left = adjC - base.reduce((a, b) => a + b, 0);
+  const order = raw.map((x, i) => [Math.abs(x - base[i]), i]).sort((a, b) => b[0] - a[0]);
+  for (let k = 0; left !== 0 && k < order.length * 2; k++) { const i = order[k % order.length][1]; const s = Math.sign(left); base[i] += s; left -= s; }
+  return rows.map((r, i) => {
+    const adj = base[i] * unit / 100;
+    return { id: r.id, name: ptName(r.id), sale: round2(r.sale), scrap: round2(r.scrap), adj: round2(adj), share: round2(r.sale - r.scrap + adj) };
+  }).sort((a, b) => b.share - a.share);
+}
+function ptSharesOfBill(b) {
+  const t = calcTotals(b);
+  return ptSplit(b.items.map(it => ({ type: isScrap(it) ? 'SCRAP' : 'SALE', total: lineTotal(it), owner: it.owner })), t.charges, t.discount);
+}
+/** Called by completeBill(): keeps the shares on the saved bill. */
+function ptStampBill(rec) {
+  const sh = ptSplit(rec.items, rec.charges, rec.discount);
+  if (sh.length) rec.shares = sh.map(s => ({ id: s.id, name: s.name, share: s.share, adj: s.adj }));
+}
+
+/* ---------------------------------------------------------------- bill screen */
+function renderPartnerBar() {
+  const bar = $('ptBar');
+  if (!bar) return;
+  if (!partnersOn()) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+  const cur = ptCur(), b = S.current;
+  const tot = new Map();
+  b.items.forEach(it => { if (it.owner) tot.set(it.owner, round2((tot.get(it.owner) || 0) + signedTotal(it))); });
+  bar.classList.remove('hidden');
+  bar.innerHTML = `<span class="pt-lbl">OWNER</span>` + ptList().map(p => `
+    <button type="button" class="pt-chip ${p.id === cur ? 'on' : ''}" data-pt="${esc(p.id)}" style="--pc:${ptColor(p.id)}">
+      <i></i>${esc(p.name)}${tot.get(p.id) ? `<small>${plain(tot.get(p.id))}</small>` : ''}</button>`).join('');
+}
+function ptTagHTML(it) {
+  if (!partnersOn()) return '';
+  return `<button type="button" class="pt-tag ${it.owner ? '' : 'none'}" data-act="owner" style="--pc:${ptColor(it.owner)}" aria-label="Owner of this item">${esc(it.owner ? ptName(it.owner) : '? Owner')}</button>`;
+}
+function ptPickOwner(it) {
+  openModal({
+    title: 'Whose item is this?',
+    body: `<p class="muted" style="margin:0 0 10px;font-size:13px">${esc(it.name)} · ${fmt(signedTotal(it))}</p>
+      <div class="chips pt-pick">${ptList().map(p => `<button type="button" class="chip ${p.id === it.owner ? 'on' : ''}" data-po="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`,
+    footer: `<button class="btn grow" id="ptPkNo">Cancel</button>`,
+    onMount: () => {
+      $('ptPkNo').onclick = closeModal;
+      document.querySelector('.pt-pick').onclick = e => {
+        const c = e.target.closest('[data-po]'); if (!c) return;
+        it.owner = c.dataset.po; save(); closeModal(); render();
+      };
+    }
+  });
+}
+
+/** Share table for FINALIZE / payment screens. '' when partners are off. */
+function ptFinalizeHTML(b) {
+  if (!partnersOn()) return '';
+  const sh = ptSharesOfBill(b);
+  if (!sh.length) return '';
+  const t = calcTotals(b);
+  const adjTxt = t.charges || t.discount ? `<div class="pt-note">${t.discount ? `Discount ${fmt(t.discount)}` : ''}${t.charges && t.discount ? ' · ' : ''}${t.charges ? `Charges ${fmt(t.charges)}` : ''} shared by each one's sale</div>` : '';
+  return `<div class="pt-fin"><div class="pt-fin-h">SHARE ON THIS BILL</div>
+    ${sh.map(s => `<div class="pt-fin-r"><span><i style="background:${ptColor(s.id)}"></i>${esc(s.name)}</span>
+      ${s.adj ? `<em>${s.adj > 0 ? '+' : '−'}${plain(Math.abs(s.adj))}</em>` : '<em></em>'}<b>${fmt(s.share)}</b></div>`).join('')}
+    <div class="pt-fin-r tot"><span>Total</span><em></em><b>${fmt(t.net)}</b></div>${adjTxt}</div>`;
+}
+
+/* ---------------------------------------------------------------- slip */
+function ptSlipShow(rec) { return S.partnerSlip !== false && rec && Array.isArray(rec.shares) && rec.shares.length > 0; }
+function ptSlipHTML(rec) {
+  if (!ptSlipShow(rec)) return '';
+  return `<table class="bx-sum pt-slip"><tr><td class="pt-slip-h">SHARE</td><td class="pt-slip-h"></td></tr>
+    ${rec.shares.map(s => `<tr><td>${esc(ptName(s.id, s.name))}</td><td>${fmt(s.share)}</td></tr>`).join('')}</table>`;
+}
+function ptSlipText(rec, L) {
+  if (!ptSlipShow(rec)) return;
+  L.push('------------------------', '*SHARE*');
+  rec.shares.forEach(s => L.push(`${ptName(s.id, s.name)}: ${fmt(s.share)}`));
+}
+function ptSlipEsc(rec, sum, line, bold, rule) {
+  if (!ptSlipShow(rec)) return;
+  bold(true); line('SHARE'); bold(false);
+  rec.shares.forEach(s => sum(ptName(s.id, s.name), fmt(s.share)));
+  rule();
+}
+
+/* ---------------------------------------------------------------- accounts + reports */
+/** Everything about one partner up to `to` (all time when omitted). */
+function ptEntries(pid) {
+  const E = [];
+  S.history.forEach(r => (r.shares || []).forEach(s => {
+    if (s.id === pid) E.push({ t: r.date, kind: 'BILL', billNo: r.no, cust: r.customerName, amt: num(s.share), status: r.status });
+  }));
+  (S.partnerPays || []).forEach(p => { if (p.pid === pid) E.push({ t: p.date, kind: 'PAY', id: p.id, amt: -num(p.amount), method: p.method, note: p.note }); });
+  return E.sort((a, b) => a.t - b.t);
+}
+function ptBalance(pid) { return round2(ptEntries(pid).reduce((a, e) => a + e.amt, 0)); }
+
+/** For reportData(): shares in the period, payouts in the period, balance now. null when off. */
+function ptReport(bills, from, to) {
+  const ids = new Set(ptList().map(p => p.id));
+  bills.forEach(r => (r.shares || []).forEach(s => ids.add(s.id)));
+  if (!ids.size || !bills.some(r => r.shares) && !partnersOn()) return null;
+  const rows = [...ids].map(id => {
+    let sale = 0, bills_ = 0, credit = 0;
+    bills.forEach(r => (r.shares || []).forEach(s => {
+      if (s.id !== id) return;
+      sale += num(s.share); bills_++;
+      if (num(r.due) > 0 && num(r.net) > 0) credit += num(s.share) * num(r.due) / num(r.net);
+    }));
+    const paid = (S.partnerPays || []).filter(p => p.pid === id && p.date >= from && p.date < to).reduce((a, p) => a + num(p.amount), 0);
+    return { id, name: ptName(id), sale: round2(sale), bills: bills_, credit: round2(credit), paid: round2(paid), bal: id ? ptBalance(id) : 0 };
+  }).filter(r => r.sale || r.paid || ptById(r.id) && !ptById(r.id).gone);
+  rows.sort((a, b) => b.sale - a.sale);
+  return rows.length ? rows : null;
+}
+function ptReportHTML(R, forPrint) {
+  if (!R.partners) return '';
+  const max = Math.max(1, ...R.partners.map(p => Math.abs(p.sale)));
+  return `<div class="sec-title">PARTNERS' ACCOUNT</div><div class="acc-list">${R.partners.map(p => `
+    <div class="acc-row ${forPrint || !p.id ? '' : 'pt-open'}" ${p.id ? `data-ptl="${esc(p.id)}"` : ''}>
+      <div class="acc-top"><span class="acc-i" style="color:${ptColor(p.id)}">●</span><b>${esc(p.name)}</b><em>${fmt(p.sale)}</em></div>
+      ${forPrint ? '' : `<div class="acc-bar"><i style="width:${Math.round(Math.abs(p.sale) / max * 100)}%;background:${ptColor(p.id)}"></i></div>`}
+      <div class="acc-sub">${[p.bills ? p.bills + ' bill' + (p.bills === 1 ? '' : 's') : '', p.credit ? 'On credit ' + fmt(p.credit) : '', p.paid ? 'Given ' + fmt(p.paid) : '', p.id ? 'Balance ' + fmt(p.bal) : ''].filter(Boolean).join(' · ')}</div></div>`).join('')}
+    <div class="acc-tot"><span>Total of partner bills</span><b>${fmt(round2(R.partners.reduce((a, p) => a + p.sale, 0)))}</b></div></div>`;
+}
+function ptReportText(R, L) {
+  if (!R.partners) return;
+  L.push('', "*Partners' account*");
+  R.partners.forEach(p => L.push(`  • ${p.name}: ${fmt(p.sale)}${p.paid ? ` (given ${fmt(p.paid)})` : ''}${p.id ? ` · balance ${fmt(p.bal)}` : ''}`));
+}
+function ptReportEsc(R, d) {
+  if (!R.partners) return;
+  d.rule('='); d.bold(true); d.line("PARTNERS' ACCOUNT"); d.bold(false);
+  R.partners.forEach(p => { d.sum(p.name, fmt(p.sale)); if (p.paid) d.sum('   Given', fmt(-p.paid)); if (p.id) d.sum('   Balance', fmt(p.bal)); });
+}
+
+/** One partner's account: every bill share and every payout. */
+function openPartnerLedger(pid, onBack) {
+  const p = ptById(pid); if (!p) return;
+  const E = ptEntries(pid);
+  let run = 0;
+  const rows = E.map(e => { run = round2(run + e.amt); return { ...e, run }; }).reverse();
+  const again = () => openPartnerLedger(pid, onBack);
+  openModal({
+    title: '🤝 ' + p.name,
+    back: onBack,
+    body: `<div class="pay-sum"><div><span>BALANCE (TO GIVE)</span><b>${fmt(ptBalance(pid))}</b></div>
+        <div><span>TOTAL SHARE</span><b>${fmt(round2(E.filter(e => e.kind === 'BILL').reduce((a, e) => a + e.amt, 0)))}</b></div></div>
+      <div class="sec-title">ENTRIES</div>
+      ${rows.length ? rows.slice(0, 300).map(e => `<div class="row pt-le">
+        <div class="avatar" style="background:${e.kind === 'PAY' ? 'var(--g-soft)' : ''}">${e.kind === 'PAY' ? '💸' : '🧾'}</div>
+        <div class="row-main"><div class="row-t">${e.kind === 'PAY' ? `Given to ${esc(p.name)}${e.method ? ' · ' + esc(e.method) : ''}` : `Bill #${e.billNo} · ${esc(e.cust || '')}`}</div>
+          <div class="row-s">${fmtDate(e.t)}${e.note ? ' · ' + esc(e.note) : ''}${e.kind === 'BILL' && e.status !== 'PAID' ? ' · ' + e.status.toLowerCase() : ''}</div></div>
+        <div class="pt-le-a"><b class="${e.amt < 0 ? 'neg' : ''}">${e.amt < 0 ? '−' : '+'}${plain(Math.abs(e.amt))}</b><small>${plain(e.run)}</small>
+          ${e.kind === 'PAY' ? `<button type="button" class="btn sm danger" data-pdel="${esc(e.id)}">✕</button>` : ''}</div></div>`).join('')
+        : '<div class="empty">No entries yet. Bills with his items appear here.</div>'}`,
+    footer: `<button class="btn grow primary" id="ptPay">💸 Give money to ${esc(p.name)}</button>`,
+    onMount: () => {
+      $('ptPay').onclick = () => ptPayDialog(pid, again);
+      document.querySelectorAll('[data-pdel]').forEach(bt => bt.onclick = () =>
+        confirmDialog('Delete this payment?', 'It is removed from his account.', 'Delete', () => {
+          S.partnerPays = (S.partnerPays || []).filter(x => x.id !== bt.dataset.pdel); save(); again();
+        }, 'danger'));
+    }
+  });
+}
+function ptPayDialog(pid, onBack) {
+  const p = ptById(pid); if (!p) return;
+  let method = 'Cash';
+  openModal({
+    title: `💸 Give money to ${p.name}`,
+    back: onBack,
+    body: `<div class="pay-sum"><div><span>BALANCE NOW</span><b>${fmt(ptBalance(pid))}</b></div></div>
+      <div class="field"><label for="ptAmt">AMOUNT (Rs.)</label><input id="ptAmt" class="big-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /></div>
+      <div class="field"><label>GIVEN FROM</label>${methodChips('ptM', method)}</div>
+      <div class="field"><label for="ptNote">NOTE (OPTIONAL)</label><input id="ptNote" maxlength="80" autocomplete="off" placeholder="e.g. weekly settlement" /></div>`,
+    footer: `<button class="btn grow" id="ptPNo">Back</button><button class="btn grow primary" id="ptPOk">Save</button>`,
+    onMount: () => {
+      wireMethodChips('ptM', m => { if (m) method = m; }, () => ptPayDialog(pid, onBack));
+      $('ptPNo').onclick = onBack;
+      $('ptPOk').onclick = () => {
+        const a = round2(Math.abs(num($('ptAmt').value)));
+        if (!(a > 0)) return toast('Enter the amount');
+        S.partnerPays = S.partnerPays || [];
+        S.partnerPays.push({ id: 'pp' + uid(), pid, date: Date.now(), amount: a, method, note: cleanName($('ptNote').value).slice(0, 80) || undefined });
+        save(); toast(`${fmt(a)} given to ${p.name}`); onBack();
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- settings */
+function openPartners(onBack) {
+  const again = () => openPartners(onBack);
+  const list = ptList();
+  openModal({
+    title: '🤝 Partners',
+    back: onBack,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">Optional. For shops owned by brothers or partners who each own their items.
+        Add the partners here; then pick the owner above the keypad while billing. Each bill keeps every partner's share,
+        and Reports show each partner's account. <b>With no partners, nothing changes.</b></p>
+      <div id="ptRows">${list.length ? list.map(p => `
+        <div class="row"><div class="avatar" style="background:${ptColor(p.id)};color:#fff">${esc(p.name.slice(0, 1).toUpperCase())}</div>
+          <div class="row-main pt-open" data-pacc="${esc(p.id)}"><div class="row-t">${esc(p.name)}</div><div class="row-s">Balance ${fmt(ptBalance(p.id))} · <span class="lnk">Account ›</span></div></div>
+          <button type="button" class="btn sm" data-pren="${esc(p.id)}">Rename</button>
+          <button type="button" class="btn sm danger" data-prm="${esc(p.id)}">✕</button></div>`).join('')
+        : '<div class="empty" style="margin:10px 0">No partners — feature is off.</div>'}</div>
+      ${list.length ? `<label class="pt-sw"><input type="checkbox" id="ptSlip" ${S.partnerSlip !== false ? 'checked' : ''}/> Show each partner's share on the printed slip</label>` : ''}`,
+    footer: `<button class="btn grow primary" id="ptAdd">+ Add partner</button>`,
+    onMount: () => {
+      $('ptAdd').onclick = () => textPrompt('Partner name', '', 'e.g. Ali', raw => {
+        const name = cleanName(raw).slice(0, 24);
+        if (!name) return toast('Enter a name');
+        if (ptList().some(p => sameText(p.name, name))) return toast('Already added');
+        S.partners = S.partners || [];
+        const old = S.partners.find(p => p.gone && sameText(p.name, name));   // brought back: keeps his old account
+        if (old) delete old.gone; else S.partners.push({ id: 'pt' + uid(), name });
+        save(); render(); again();
+      }, again);
+      if ($('ptSlip')) $('ptSlip').onchange = e => { S.partnerSlip = e.target.checked; save(); };
+      $('ptRows').addEventListener('click', e => {
+        const a = e.target.closest('[data-pacc]'), r = e.target.closest('[data-pren]'), d = e.target.closest('[data-prm]');
+        if (a) return openPartnerLedger(a.dataset.pacc, again);
+        if (r) { const p = ptById(r.dataset.pren); return textPrompt('Rename', p.name, 'Old bills show the new name too.', raw => {
+          const name = cleanName(raw).slice(0, 24); if (!name) return toast('Enter a name');
+          p.name = name; save(); render(); again(); }, again); }
+        if (d) { const p = ptById(d.dataset.prm); confirmDialog(`Remove ${esc(p.name)}?`,
+          'He is hidden from billing. His old bills and account stay saved. Add the same name again to bring him back.' +
+          (ptList().length === 1 ? '<br><br>This is the last partner — the feature turns off.' : ''), 'Remove', () => {
+            p.gone = true;
+            if (S.current.owner === p.id) delete S.current.owner;
+            save(); render(); again();
+          }, 'danger'); }
+      });
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- boot */
+function ptBoot() {
+  if (!Array.isArray(S.partners)) S.partners = [];
+  if (!Array.isArray(S.partnerPays)) S.partnerPays = [];
+  const bar = $('ptBar');
+  if (bar) bar.addEventListener('click', e => {
+    const c = e.target.closest('[data-pt]'); if (!c) return;
+    vibrate();
+    S.current.owner = S.ptLast = c.dataset.pt; save(); renderPartnerBar();
+  });
+  $('itemsList').addEventListener('click', e => {
+    const b = e.target.closest('[data-act="owner"]');
+    const card = b && b.closest('[data-id]');
+    if (!card) return;
+    e.stopPropagation();
+    const it = S.current.items.find(x => x.id === card.dataset.id);
+    if (it) ptPickOwner(it);
+  }, true);
+  renderPartnerBar();
+}
+
+/* =====================================================================
+   1.6.0 SHOP CONTACTS, "PAY US HERE" ACCOUNTS, SLIP DESIGNS, MODERN A4 PDF
+   Everything here is opt-in: with no phones / accounts saved and the
+   designs left on "Current", slips and PDFs print exactly as before
+   (except the item discount, which now also shows the Rs. amount).
+   ===================================================================== */
+const SLIP_TPLS = [['current', 'Current'], ['boxed', 'Boxed grid'], ['simple', 'Simple']];
+const PDF_TPLS = [['current', 'Current'], ['modern', 'Modern A4']];
+const ACCT_KINDS = ['EasyPaisa', 'JazzCash', 'Bank', 'IBAN', 'Other'];
+
+function slipTpl() { return typeof CLIENT_MODE !== 'undefined' && CLIENT_MODE ? 'current' : (S.slipTpl === 'boxed' || S.slipTpl === 'simple' ? S.slipTpl : 'current'); }
+function pdfModern() { return !(typeof CLIENT_MODE !== 'undefined' && CLIENT_MODE) && S.pdfTpl === 'modern'; }
+function shopPhones() { return CLIENT_MODE ? [] : (S.shopPhones || []).filter(p => p && p.n); }
+function payAccts() { return CLIENT_MODE ? [] : (S.payAccts || []).filter(a => a && a.on !== false && a.number); }
+function waPhone() { const p = shopPhones().find(x => x.wa); return p ? p.n : ''; }
+function phonesLine() { return shopPhones().map(p => p.n).join(' · '); }
+function acctLabel(a) { return a.kind === 'Bank' ? (a.bank || 'Bank') : a.kind === 'Other' ? (a.bank || 'Account') : a.kind === 'IBAN' ? 'IBAN' + (a.bank ? ' ' + a.bank : '') : a.kind; }
+function acctIcon(a) {
+  const k = a.kind === 'EasyPaisa' ? ['EP', '#16a34a'] : a.kind === 'JazzCash' ? ['JC', '#dc2626'] : a.kind === 'IBAN' ? ['IB', '#1d4ed8'] : a.kind === 'Bank' ? ['BK', '#0f766e'] : ['AC', '#6b7280'];
+  return `<i class="ac-ic" style="background:${k[1]}">${k[0]}</i>`;
+}
+
+/* ---------------------------------------------------------------- item discount wording */
+/** "Disc 10% -200" or "Disc Rs 50" for a saved bill line; '' when the line has no discount. */
+function itDisc(it) {
+  if (!it || !(num(it.dpct) > 0 || num(it.damt) > 0)) return '';
+  const off = round2(num(it.rate) * num(it.qty) - num(it.total));
+  return num(it.dpct) > 0 ? `Disc ${round2(num(it.dpct))}% -${plain(off > 0 ? off : 0)}` : `Disc Rs ${plain(num(it.damt))}`;
+}
+/** Item name without the "(Disc …)" suffix when the discount is shown on its own line. */
+function itName(it) { return itDisc(it) && it.base ? it.base : it.name; }
+function itNameHTML(it) { const d = itDisc(it); return d ? `${esc(itName(it))}<small class="it-dsc">${esc(d)}</small>` : esc(it.name); }
+
+/* ---------------------------------------------------------------- pieces shared by all designs */
+function slipPhonesHTML() { return phonesLine() ? `<div class="inv-line inv-ph">Ph: ${esc(phonesLine())}</div>` : ''; }
+function slipPayHTML() {
+  const A = payAccts();
+  if (!A.length) return '';
+  const wa = waPhone();
+  return `<div class="inv-pay"><div class="ip-h">PAY US HERE</div>${A.map(a => `
+    <div class="ip-r"><b>${esc(acctLabel(a))}</b><span>${esc(a.number)}</span></div>${a.holder ? `<div class="ip-n">${esc(a.holder)}</div>` : ''}`).join('')}
+    ${wa ? `<div class="ip-wa">Send the payment screenshot on WhatsApp <span class="nw">${esc(wa)}</span></div>` : ''}</div>`;
+}
+function slipPayText(L) {
+  const A = payAccts();
+  if (!A.length) return;
+  L.push('------------------------', '*PAY US HERE*');
+  A.forEach(a => L.push(`${acctLabel(a)}: ${a.number}${a.holder ? ' (' + a.holder + ')' : ''}`));
+  if (waPhone()) L.push(`Send the payment screenshot on WhatsApp ${waPhone()}`);
+}
+function slipPhonesEsc(line, W) { const P = shopPhones().map(p => p.n); if (P.length) escposWrap('Ph: ' + P.join(' / '), W).forEach(l => line(l)); }
+function slipPayEsc(sum, line, bold, rule, W, align) {
+  const A = payAccts();
+  if (!A.length) return;
+  align(1); bold(true); line('PAY US HERE'); bold(false); align(0);
+  A.forEach(a => {
+    bold(true); sum(acctLabel(a), a.number); bold(false);
+    if (a.holder) line(escposPad(a.holder, W, true));
+  });
+  if (waPhone()) { align(1); escposWrap('Send the payment screenshot on WhatsApp ' + waPhone(), W).forEach(l => line(l)); align(0); }
+  rule('=');
+}
+
+/* ---------------------------------------------------------------- thermal (ESC/POS) item tables */
+/** Boxed grid / Simple item tables. Returns false to let the current design print the table. */
+function slipEscTable(title, list, neg, line, bold, rule, W, amt) {
+  const tpl = slipTpl();
+  if (tpl === 'current') return false;
+  const rows = list.map((it, i) => ({ n: String(i + 1), name: itName(it), dt: itDisc(it), q: (neg ? '-' : '') + it.qty, r: amt(it.rate), t: amt(neg ? -it.total : it.total) }));
+  line(); bold(true); line(title); bold(false);
+  if (!rows.length) { line('No sale items'); rule(); return true; }
+  if (tpl === 'simple') {
+    rows.forEach(x => {
+      escposWrap(x.n + '. ' + x.name, W).forEach(l => line(l));
+      escposLR(`   ${x.q} x ${x.r}`, x.t, W).forEach(l => line(l));
+      if (x.dt) line('   ' + x.dt);
+    });
+    rule();
+    return true;
+  }
+  // boxed grid: | # | ITEM | QTY | RATE | AMOUNT |
+  const wN = Math.max(2, ...rows.map(x => x.n.length));
+  const wQ = Math.max(3, ...rows.map(x => x.q.length));
+  const wR = Math.max(4, ...rows.map(x => x.r.length));
+  const wT = Math.max(6, ...rows.map(x => x.t.length));
+  const wD = W - 6 - wN - wQ - wR - wT;
+  if (wD < 8) return false;                       // too narrow for boxes: current design prints it
+  const sep = '+' + '-'.repeat(wN) + '+' + '-'.repeat(wD) + '+' + '-'.repeat(wQ) + '+' + '-'.repeat(wR) + '+' + '-'.repeat(wT) + '+';
+  const r = (a, b, c, e, f) => '|' + escposPad(a, wN) + '|' + escposPad(b, wD) + '|' + escposPad(c, wQ, true) + '|' + escposPad(e, wR, true) + '|' + escposPad(f, wT, true) + '|';
+  line(sep); bold(true); line(r('#', 'ITEM', 'QTY', 'RATE', 'AMOUNT')); bold(false); line(sep.replace(/-/g, '='));
+  rows.forEach(x => {
+    const nm = escposWrap(x.name, wD);
+    line(r(x.n, nm[0], x.q, x.r, x.t));
+    nm.slice(1).forEach(n => line(r('', n, '', '', '')));
+    if (x.dt) escposWrap(x.dt, wD).forEach(n => line(r('', n, '', '', '')));
+    line(sep);
+  });
+  return true;
+}
+
+/* ---------------------------------------------------------------- "Simple" slip (HTML) */
+function simpleInvoiceHTML(rec) {
+  const d = new Date(rec.date);
+  const amt = n => round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const lr = (l, r, cls = '') => `<div class="sp-lr ${cls}"><span>${l}</span><span>${r}</span></div>`;
+  const items = (list, neg) => list.map((it, i) => `<div class="sp-it"><div>${i + 1}. ${esc(itName(it))}</div>
+      ${lr(`&nbsp;&nbsp;${neg ? '-' : ''}${it.qty} x ${amt(it.rate)}`, amt(neg ? -it.total : it.total))}
+      ${itDisc(it) ? `<div class="sp-dsc">${esc(itDisc(it))}</div>` : ''}</div>`).join('');
+  const sales = rec.items.filter(it => it.type !== 'SCRAP'), scraps = rec.items.filter(it => it.type === 'SCRAP');
+  const cashLabel = (rec.cash < 0 ? 'Cash Paid Out' : 'Paid') + (rec.method && rec.method !== 'Cash' && rec.cash ? ' (' + rec.method + ')' : '');
+  const cashShown = rec.cash < 0 ? -(rec.tendered != null ? rec.tendered : -rec.cash) : (rec.tendered != null ? rec.tendered : rec.cash);
+  const qtyTotal = round2(rec.items.reduce((s, it) => s + num(it.qty), 0));
+  return `<div class="inv boxed simple">
+    <div class="inv-head">${S.logo ? `<img class="inv-logo" src="${S.logo}" alt=""/>` : ''}<div class="inv-shop">${esc(S.shopName || 'SWIFTBILL POS')}</div>
+      ${S.shopLine ? `<div class="inv-line">${esc(S.shopLine)}</div>` : ''}${slipPhonesHTML()}</div>
+    <div class="sp-rule"></div>
+    ${lr(`<b>Bill #${rec.no}${rec.edited ? ' (edited)' : ''}</b>`, d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: '2-digit' }) + ' ' + d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' }))}
+    ${lr('Customer', `<b>${esc(rec.customerName)}</b>`)}
+    <div class="sp-rule"></div>
+    ${sales.length ? items(sales, false) : '<div class="sp-dsc">No sale items</div>'}
+    ${scraps.length ? `<div class="sp-sec">SCRAP / DEDUCTION</div>${items(scraps, true)}` : ''}
+    <div class="sp-rule"></div>
+    ${lr('Sale Amount', fmt(rec.saleAmt))}
+    ${rec.scrapAmt ? lr('Scrap Deduction', fmt(-rec.scrapAmt)) : ''}
+    ${rec.discount ? lr('Discount' + (rec.discountPct ? ` (${rec.discountPct}%)` : ' (Rs)'), fmt(-rec.discount)) : ''}
+    ${rec.charges ? lr('Charges', '+ ' + fmt(rec.charges)) : ''}
+    <div class="sp-rule2"></div>${lr('TOTAL', fmt(rec.net), 'sp-big')}<div class="sp-rule2"></div>
+    ${lr(esc(cashLabel), fmt(cashShown))}
+    ${rec.change ? lr('Change Returned', fmt(rec.change)) : ''}
+    ${lr('<b>BALANCE DUE</b>', `<b>${fmt(rec.due)}</b>`)}
+    ${rec.prevBalance != null ? lr('Previous Balance', fmt(rec.prevBalance)) + lr('<b>Total Khata Balance</b>', `<b>${fmt(rec.newBalance)}</b>`) : ''}
+    ${typeof ptSlipHTML === 'function' ? ptSlipHTML(rec) : ''}
+    ${slipPayHTML()}
+    <div class="sp-rule"></div>
+    ${lr('Total Items / Qty', `${rec.items.length} items / ${qtyTotal} pcs`)}
+    <p class="inv-policy">${esc(receiptFooter())}</p>
+  </div>`;
+}
+
+/* ---------------------------------------------------------------- Modern A4 PDF */
+function modernParts(rec) {
+  const d = new Date(rec.date);
+  const amt = n => round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const shop = esc(S.shopName || 'SWIFTBILL POS');
+  const status = rec.status === 'PAID' ? ['Paid', '#16a34a'] : rec.status === 'PARTIAL' ? ['Partly paid', '#d97706'] : ['On credit', '#dc2626'];
+  const cashShown = rec.cash < 0 ? -(rec.tendered != null ? rec.tendered : -rec.cash) : (rec.tendered != null ? rec.tendered : rec.cash);
+  const sales = rec.items.filter(it => it.type !== 'SCRAP'), scraps = rec.items.filter(it => it.type === 'SCRAP');
+  const row = (it, i, neg) => `<tr${neg ? ' class="neg"' : ''}><td>${i + 1}</td><td>${itNameHTML(it)}</td><td class="a">${neg ? '-' : ''}${it.qty}</td><td class="a">${amt(it.rate)}</td><td class="a"><b>${amt(neg ? -it.total : it.total)}</b></td></tr>`;
+  const rows = sales.map((it, i) => row(it, i, false));
+  if (scraps.length) rows.push(`<tr class="sec"><td colspan="5">SCRAP / DEDUCTION</td></tr>`, ...scraps.map((it, i) => row(it, i, true)));
+  const head = `<thead><tr><th>#</th><th>ITEM</th><th class="a">QTY</th><th class="a">RATE</th><th class="a">AMOUNT</th></tr></thead>`;
+  const tline = (l, v, cls = '') => `<div class="${cls}"><span>${l}</span><b>${v}</b></div>`;
+  const A = payAccts(), wa = waPhone();
+  return {
+    head, rows, shop,
+    header: `<div class="md-top"><div class="md-lg">${S.logo ? `<img src="${S.logo}" alt=""/>` : `<div class="md-mono">${esc((S.shopName || 'SB').trim().slice(0, 2).toUpperCase())}</div>`}
+        <div><b>${shop}</b><small>${S.shopLine ? esc(S.shopLine) + '<br>' : ''}${phonesLine() ? 'Ph: ' + esc(phonesLine()) : ''}</small></div></div>
+        <div class="md-inv"><b>INVOICE</b><small>No. ${rec.no}${rec.edited ? ' (edited)' : ''}</small><small>${d.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })}, ${d.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' })}</small></div></div>
+      <div class="md-meta"><div><span>BILL TO</span><b>${esc(rec.customerName)}</b></div>
+        <div><span>STATUS</span><b style="color:${status[1]}">${status[0]}</b>${rec.method && rec.cash ? `<br><small>Paid by ${esc(rec.method)}</small>` : ''}</div>
+        <div><span>${rec.newBalance != null ? 'KHATA BALANCE' : 'AMOUNT DUE'}</span><b class="md-due">${fmt(rec.newBalance != null ? rec.newBalance : rec.due)}</b></div></div>`,
+    cont: `<div class="md-cont"><b>${shop}</b><span>Invoice #${rec.no} (continued)</span></div>`,
+    final: `<div class="md-bt">${A.length ? `<div class="md-pays"><b class="h">PAY US HERE</b>${A.map(a => `<div>${acctIcon(a)}<span><b>${esc(acctLabel(a))}</b> <span class="nw">${esc(a.number)}</span>${a.holder ? ' · ' + esc(a.holder) : ''}</span></div>`).join('')}
+          ${wa ? `<p>Send the payment screenshot on WhatsApp <span class="nw">${esc(wa)}</span></p>` : ''}</div>` : '<div class="md-pays md-empty"></div>'}
+        <div class="md-tot">${tline('Sale amount', fmt(rec.saleAmt))}${rec.scrapAmt ? tline('Scrap deduction', fmt(-rec.scrapAmt)) : ''}
+          ${rec.discount ? tline('Discount' + (rec.discountPct ? ` (${rec.discountPct}%)` : ' (Rs)'), fmt(-rec.discount)) : ''}${rec.charges ? tline('Charges', '+ ' + fmt(rec.charges)) : ''}
+          ${tline('TOTAL', fmt(rec.net), 'md-g')}
+          ${tline((rec.cash < 0 ? 'Paid out' : 'Paid') + (rec.method && rec.cash ? ' (' + esc(rec.method) + ')' : ''), fmt(cashShown))}
+          ${rec.change ? tline('Change returned', fmt(rec.change)) : ''}
+          ${tline('Balance due', fmt(rec.due), rec.due > 0 ? 'md-red' : '')}
+          ${rec.prevBalance != null ? tline('Previous balance', fmt(rec.prevBalance), 'md-sm') + tline('Total khata balance', fmt(rec.newBalance), 'md-sm') : ''}</div></div>
+      ${typeof ptSlipHTML === 'function' && ptSlipShow(rec) ? `<div class="md-share">${ptSlipHTML(rec)}</div>` : ''}
+      <div class="md-ft"><span>${esc(receiptFooter())}</span><span>Thank you!</span></div>`
+  };
+}
+async function modernPDFPages(rec) {
+  const p = modernParts(rec);
+  const table = rows => `<table class="md-t">${p.head}<tbody>${rows.join('')}</tbody></table>`;
+  const m = document.createElement('div');
+  m.className = 'pdf-host pdf-a4 pdf-modern pdf-measure';
+  m.innerHTML = `<div class="inv md"><div class="pdf-blk">${p.header}</div><div class="pdf-blk">${p.cont}</div><div class="pdf-blk">${p.final}</div><div class="pdf-blk">${table(p.rows)}</div></div>`;
+  document.body.appendChild(m);
+  let H;
+  try {
+    if (document.fonts && document.fonts.ready) await document.fonts.ready;
+    const b = m.querySelectorAll('.inv > .pdf-blk'), h = el => el.getBoundingClientRect().height;
+    const rows = [...b[3].querySelector('tbody').rows].map(h);
+    H = { header: h(b[0]), cont: h(b[1]), final: h(b[2]), head: h(b[3]) - rows.reduce((t, x) => t + x, 0), rows };
+  } finally { m.remove(); }
+  const CAP = A4_H - 64 - A4_SAFETY;              // bottom space for "Page x of y"
+  const pages = [];
+  let cur, i = 0;
+  const newPage = first => { cur = { html: first ? p.header : p.cont, used: (first ? H.header : H.cont) + 18, rows: [] }; pages.push(cur); };
+  newPage(true);
+  while (i < p.rows.length) {
+    const need = (cur.rows.length ? 0 : H.head) + H.rows[i];
+    if (cur.used + need > CAP && cur.rows.length) { cur.html += table(cur.rows); newPage(false); continue; }
+    cur.used += need; cur.rows.push(p.rows[i]); i++;
+  }
+  if (cur.rows.length) cur.html += table(cur.rows);
+  if (cur.used + H.final > CAP) newPage(false);
+  cur.html += p.final;
+  return pages.map((pg, k) => `<div class="inv md">${pg.html}</div>
+    <div class="pdf-pageno md-pn"><span>${p.shop} · Invoice #${rec.no}</span><span>Page ${k + 1} of ${pages.length}</span></div>`);
+}
+
+/* ---------------------------------------------------------------- settings */
+function slipSettingsHTML() {
+  const nP = (S.shopPhones || []).filter(p => p && p.n).length, nA = (S.payAccts || []).filter(a => a && a.number).length;
+  const chips = (id, list, cur) => `<div class="chips" id="${id}">${list.map(([v, l]) => `<button type="button" class="chip ${cur === v ? 'on' : ''}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  return `<button type="button" class="btn grow sl-contacts" id="sContacts">📞 Phone numbers & payment accounts <small>${nP} number${nP === 1 ? '' : 's'} · ${nA} account${nA === 1 ? '' : 's'}</small></button>
+    <div class="field"><label>SLIP DESIGN (print)</label>${chips('sSlipT', SLIP_TPLS, S.slipTpl || 'current')}</div>
+    <div class="field"><label>PDF DESIGN (Download / Share PDF)</label>${chips('sPdfT', PDF_TPLS, S.pdfTpl || 'current')}</div>
+    <button type="button" class="btn sm" id="sSlipPrev">👁 See sample slip</button>`;
+}
+function wireSlipSettings() {
+  if (!$('sContacts')) return;
+  $('sContacts').onclick = () => openShopContacts(openMenu);
+  const pick = (id, key) => $(id).addEventListener('click', e => {
+    const c = e.target.closest('[data-v]'); if (!c) return;
+    S[key] = c.dataset.v; save();
+    $(id).querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === c));
+    toast(c.textContent + ' design selected');
+  });
+  pick('sSlipT', 'slipTpl'); pick('sPdfT', 'pdfTpl');
+  $('sSlipPrev').onclick = () => slipSample(openMenu);
+}
+function sampleRec() {
+  const t = Date.now();
+  return { no: 1001, date: t, createdAt: t, customerName: 'Walking Customer', saleAmt: 3150, scrapAmt: 0, charges: 0, discount: 150, discountPct: undefined,
+    net: 2895, cash: 2895, tendered: 2895, change: 0, due: 0, prevBalance: null, newBalance: null, status: 'PAID', method: 'Cash',
+    items: [{ name: 'Tea 950g', rate: 1000, qty: 2, total: 2000, type: 'SALE' },
+      { name: 'Soap (Disc 10%)', base: 'Soap', dpct: 10, rate: 100, qty: 5, total: 450, type: 'SALE' },
+      { name: 'Sugar 1kg (Disc Rs 5)', base: 'Sugar 1kg', damt: 5, rate: 160, qty: 4, total: 635, type: 'SALE' }] };
+}
+function slipSample(onBack) {
+  const rec = S.history[0] || sampleRec();
+  openModal({
+    title: '👁 Sample slip',
+    back: onBack,
+    body: `<p class="muted" style="font-size:12.5px;margin:0 0 8px">${S.history[0] ? `Your last bill #${rec.no}` : 'Sample bill'} in the selected design.</p>${invoiceHTML(rec)}`,
+    footer: `<button class="btn grow" id="spPdf">📄 PDF sample</button><button class="btn grow primary" id="spOk">OK</button>`,
+    onMount: () => {
+      $('spOk').onclick = onBack;
+      $('spPdf').onclick = e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Creating PDF…';
+        buildInvoicePDF(rec).then(({ doc }) => doc.save(`Sample-${rec.no}.pdf`)).catch(err => toast('PDF: ' + err.message)).finally(() => { b.disabled = false; b.textContent = '📄 PDF sample'; }); };
+    }
+  });
+}
+
+/** Phones and payment accounts printed on slips. */
+function openShopContacts(onBack) {
+  const again = () => openShopContacts(onBack);
+  const P = S.shopPhones = (S.shopPhones || []).filter(p => p && p.n);
+  const A = S.payAccts = (S.payAccts || []).filter(a => a && a.number);
+  openModal({
+    title: '📞 Numbers & accounts',
+    back: onBack,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">Printed on every slip and PDF, so customers can call you or pay without asking for a QR code. Nothing is printed while these lists are empty.</p>
+      <div class="sec-title">PHONE / WHATSAPP NUMBERS</div>
+      <div id="scP">${P.length ? P.map((p, i) => `<div class="row"><div class="avatar">📞</div>
+        <div class="row-main"><div class="row-t">${esc(p.n)}</div><div class="row-s">${p.wa ? '<b style="color:#16a34a">WhatsApp</b> — payment screenshots come here' : 'Call only'}</div></div>
+        <button type="button" class="btn sm ${p.wa ? 'primary' : ''}" data-wa="${i}">WhatsApp</button><button type="button" class="btn sm danger" data-pdel="${i}">✕</button></div>`).join('')
+        : '<div class="empty" style="margin:6px 0">No numbers yet.</div>'}</div>
+      <button type="button" class="btn sm" id="scPAdd">+ Add number</button>
+      <div class="sec-title" style="margin-top:16px">PAY US HERE (printed on slip)</div>
+      <div id="scA">${A.length ? A.map((a, i) => `<div class="row"><div class="avatar">${acctIcon(a)}</div>
+        <div class="row-main" data-aed="${i}"><div class="row-t">${esc(acctLabel(a))}</div><div class="row-s">${esc(a.number)}${a.holder ? ' · ' + esc(a.holder) : ''}</div></div>
+        <label class="sc-sw" title="Print on slip"><input type="checkbox" data-aon="${i}" ${a.on !== false ? 'checked' : ''}/><span></span></label>
+        <button type="button" class="btn sm danger" data-adel="${i}">✕</button></div>`).join('')
+        : '<div class="empty" style="margin:6px 0">No accounts yet.</div>'}</div>
+      <button type="button" class="btn sm" id="scAAdd">+ Add account</button>`,
+    footer: `<button class="btn grow primary" id="scDone">Done</button>`,
+    onMount: () => {
+      $('scDone').onclick = onBack;
+      $('scPAdd').onclick = () => textPrompt('Phone number', '', 'e.g. 0300-1234567', raw => {
+        const n = String(raw).replace(/[^\d+\- ]/g, '').trim().slice(0, 20);
+        if (n.replace(/\D/g, '').length < 7) return toast('Enter a phone number');
+        P.push({ n, wa: !P.some(p => p.wa) }); save(); again();
+      }, again);
+      $('scP').addEventListener('click', e => {
+        const w = e.target.closest('[data-wa]'), d = e.target.closest('[data-pdel]');
+        if (w) { const p = P[+w.dataset.wa]; const on = !p.wa; P.forEach(x => { x.wa = false; }); p.wa = on; save(); again(); }
+        if (d) { P.splice(+d.dataset.pdel, 1); save(); again(); }
+      });
+      $('scAAdd').onclick = () => editAcct(null, again);
+      $('scA').addEventListener('click', e => {
+        const ed = e.target.closest('[data-aed]'), d = e.target.closest('[data-adel]');
+        if (ed) editAcct(A[+ed.dataset.aed], again);
+        if (d) confirmDialog('Delete this account?', esc(acctLabel(A[+d.dataset.adel])) + ' ' + esc(A[+d.dataset.adel].number), 'Delete', () => { A.splice(+d.dataset.adel, 1); save(); again(); }, 'danger');
+      });
+      $('scA').addEventListener('change', e => { const c = e.target.closest('[data-aon]'); if (!c) return; A[+c.dataset.aon].on = c.checked; save(); });
+    }
+  });
+}
+function editAcct(a, onBack) {
+  let kind = a ? a.kind : 'EasyPaisa';
+  const draw = () => {
+    const needBank = kind === 'Bank' || kind === 'Other' || kind === 'IBAN';
+    $('eaBankBox').style.display = needBank ? '' : 'none';
+    $('eaBankL').textContent = kind === 'Other' ? 'NAME (e.g. SadaPay, NayaPay)' : 'BANK NAME (e.g. Meezan Bank)';
+    $('eaNumL').textContent = kind === 'IBAN' ? 'IBAN' : kind === 'Bank' ? 'ACCOUNT NUMBER' : 'NUMBER';
+  };
+  openModal({
+    title: a ? 'Edit account' : 'Add account',
+    back: onBack,
+    body: `<div class="field"><label>TYPE</label><div class="chips" id="eaK">${ACCT_KINDS.map(k => `<button type="button" class="chip ${k === kind ? 'on' : ''}" data-k="${k}">${k}</button>`).join('')}</div></div>
+      <div class="field" id="eaBankBox"><label id="eaBankL">BANK NAME</label><input id="eaBank" maxlength="30" autocomplete="off" value="${esc(a && a.bank || '')}"/></div>
+      <div class="field"><label id="eaNumL">NUMBER</label><input id="eaNum" maxlength="40" autocomplete="off" value="${esc(a && a.number || '')}" placeholder="0300-1234567"/></div>
+      <div class="field"><label>ACCOUNT HOLDER NAME (OPTIONAL)</label><input id="eaHold" maxlength="40" autocomplete="off" value="${esc(a && a.holder || '')}" placeholder="e.g. Ali Raza"/></div>`,
+    footer: `<button class="btn grow" id="eaNo">Back</button><button class="btn grow primary" id="eaOk">Save</button>`,
+    onMount: () => {
+      draw();
+      $('eaK').onclick = e => { const c = e.target.closest('[data-k]'); if (!c) return; kind = c.dataset.k; $('eaK').querySelectorAll('[data-k]').forEach(x => x.classList.toggle('on', x === c)); draw(); };
+      $('eaNo').onclick = onBack;
+      $('eaOk').onclick = () => {
+        const number = cleanName($('eaNum').value).slice(0, 40);
+        if (!number) return toast('Enter the number');
+        const v = { id: a ? a.id : 'ac' + uid(), kind, number, holder: cleanName($('eaHold').value).slice(0, 40) || undefined,
+          bank: (kind === 'Bank' || kind === 'Other' || kind === 'IBAN') ? cleanName($('eaBank').value).slice(0, 30) || undefined : undefined, on: a ? a.on : true };
+        S.payAccts = S.payAccts || [];
+        if (a) Object.assign(a, v); else S.payAccts.push(v);
+        save(); onBack();
+      };
+    }
+  });
+}
+
+function slipBoot() {
+  if (!Array.isArray(S.shopPhones)) S.shopPhones = [];
+  if (!Array.isArray(S.payAccts)) S.payAccts = [];
 }
 
 /* =====================================================================
@@ -8513,6 +9703,7 @@ function pdfTable(title, head, rows) {
 
 /** Splits the invoice into A4 pages; returns an array of page HTML strings. */
 async function invoicePDFPages(rec) {
+  if (pdfModern()) return modernPDFPages(rec);   // Settings → PDF design: Modern A4
   const p = invoiceParts(rec);
   const shop = esc(S.shopName || 'SWIFTBILL POS');
   const contHTML = pdfBlock(`<div class="pdf-cont"><b>${shop}</b><span>Invoice #${rec.no} (continued)</span></div>`);
@@ -8580,7 +9771,7 @@ async function buildInvoicePDF(rec) {
   const overflow = [];
   for (let k = 0; k < pages.length; k++) {
     const host = document.createElement('div');
-    host.className = 'pdf-host pdf-a4 pdf-page';
+    host.className = 'pdf-host pdf-a4 pdf-page' + (pdfModern() ? ' pdf-modern' : '');
     host.innerHTML = pages[k];
     document.body.appendChild(host);
     try {
@@ -9128,6 +10319,7 @@ function receiptEscPos(rec, opts) {
   escposWrap(S.shopName || 'SWIFTBILL POS', Math.floor(W / 2)).forEach(l => line(l));
   size(1, 1); bold(false);
   if (S.shopLine) escposWrap(S.shopLine, W).forEach(l => line(l));
+  slipPhonesEsc(line, W);
   line(W >= 31 ? 'C U S T O M E R   I N V O I C E' : 'CUSTOMER INVOICE');
   align(0);
   rule('=');
@@ -9146,9 +10338,10 @@ function receiptEscPos(rec, opts) {
 
   // ---- Item tables: # DESCRIPTION QTY RATE TOTAL, no borders, rule under every item ----
   const table = (title, list, neg) => {
+    if (slipEscTable(title, list, neg, line, bold, rule, W, amt)) return;   // Boxed grid / Simple designs
     line(); bold(true); line(title); bold(false);
     if (!list.length) { line(centre('No sale items', W)); rule(); return; }
-    const rows = list.map((it, i) => ({ n: String(i + 1), name: it.name, q: (neg ? '-' : '') + it.qty, r: amt(it.rate), t: amt(neg ? -it.total : it.total) }));
+    const rows = list.map((it, i) => ({ n: String(i + 1), name: itName(it), dt: itDisc(it), q: (neg ? '-' : '') + it.qty, r: amt(it.rate), t: amt(neg ? -it.total : it.total) }));
     const wN = Math.max(2, ...rows.map(x => x.n.length));
     const wQ = Math.max(3, ...rows.map(x => x.q.length));
     const wR = Math.max(4, ...rows.map(x => x.r.length));
@@ -9162,6 +10355,7 @@ function receiptEscPos(rec, opts) {
         const name = escposWrap(x.name, wD);
         line(fmtRow(x.n, name[0], x.q, x.r, x.t));
         name.slice(1).forEach(n => line(fmtRow('', n, '', '', '')));   // wrapped text stays in its column
+        if (x.dt) line(fmtRow('', ' ' + x.dt, '', '', ''));              // e.g. Disc 10% -200
         rule();                                                        // thin rule under every item
       });
     } else {
@@ -9170,6 +10364,7 @@ function receiptEscPos(rec, opts) {
       rule('=');
       rows.forEach(x => {
         escposWrap(x.n + '. ' + x.name, W).forEach(l => line(l));
+        if (x.dt) line('   ' + x.dt);
         escposWrap(`${x.q} x ${x.r} = ${x.t}`, W).forEach(l => line(escposPad(l, W, true)));
         rule();
       });
@@ -9201,6 +10396,8 @@ function receiptEscPos(rec, opts) {
     bold(true); sum('Total Khata Balance', fmt(rec.newBalance)); bold(false);
   }
   rule();
+  ptSlipEsc(rec, sum, line, bold, rule);
+  slipPayEsc(sum, line, bold, rule, W, align);
 
   // ---- Footer (unchanged wording) ----
   sum('Total Items / Qty', `${rec.items.length} items / ${qtyTotal} pcs`);
@@ -9499,6 +10696,9 @@ if (location.hash.startsWith('#inv=')) {
   licenseGate();                       // activation / licence check (off until a licence server is set)
   driveAfterBoot();                    // Google Drive: finish a pending backup/restore or the daily backup
   proBoot();                           // theme, products grid on the pad, bottom navigation, expiry alert
+  vbBoot();                            // vendor bill photos: 1-year clean-up, upload waiting photos
+  ptBoot();                            // partners (optional): owner chips above the keypad
+  slipBoot();                          // shop phones + payment accounts for slips
   // Bills live only on this device: ask the browser not to clear them when storage runs low
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
