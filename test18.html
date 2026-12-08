@@ -2058,7 +2058,13 @@
   .v18-ck { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 8px 0; }
   .v18-ck input { width: 18px; height: 18px; }
   /* vendor document bar on the bill */
-  .v18-doc { margin: 0 0 10px; padding: 10px; border-radius: 16px; background: var(--card, #fff); border: 1px solid var(--line); }
+  .v18-doc { position: sticky; top: 0; z-index: 3; margin: 0 0 10px; padding: 10px; border-radius: 16px; background: var(--card, #fff); border: 1px solid var(--line); box-shadow: 0 4px 12px rgba(15,23,42,.08); }
+  .v18-doc.sm { padding: 6px; }
+  .v18-doc.sm .v18-doc-seg button { min-height: 34px; }
+  .v18-ask { display: grid; gap: 8px; }
+  .v18-ask button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card, #fff); text-align: left; color: var(--ink); }
+  .v18-ask button b { font-size: 16px; }
+  .v18-ask button small { font-size: 12px; color: var(--muted); }
   .v18-doc-h { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
   .v18-doc-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
   .v18-doc-seg button { min-height: 40px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); font-size: 12px; font-weight: 800; color: var(--ink2); line-height: 1.15; }
@@ -2072,6 +2078,65 @@
   .inv-t tr.v18-gh td { border-bottom: 0; }
   .inv-t tr.v18-gr td { padding-top: 1px; padding-bottom: 1px; font-size: .92em; }
   .inv-t tr.v18-gr td.d { padding-left: 14px; }
+  /* vendor screen */
+  .v18-vh { margin: -4px 0 10px; }
+  .v18-vh-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .v18-vh-btns { display: flex; gap: 6px; }
+  .v18-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+  .v18-stats > div { background: var(--card, #fff); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .v18-stats span { display: block; font-size: 11px; color: var(--muted); }
+  .v18-stats b { font-size: 15px; }
+  .v18-stats b.bad { color: var(--red, #dc2626); } .v18-stats b.ok, .v18-aamt.ok { color: #15803d; }
+  .v18-vtabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); }
+  .v18-vtabs button { height: 42px; font-size: 14px; font-weight: 700; color: var(--muted); border-bottom: 3px solid transparent; }
+  .v18-vtabs button.on { color: var(--ind); border-bottom-color: var(--ind); }
+  .v18-vf { margin: 0 0 8px; }
+  .v18-act .v18-aic { width: 36px; height: 36px; border-radius: 10px; background: var(--g-soft, #eef2f6); display: flex; align-items: center; justify-content: center; font-size: 17px; flex: none; }
+  .v18-aamt { font-weight: 800; font-size: 14px; white-space: nowrap; }
+  .v18-act .row-r .tag, .row .row-r .tag { margin-top: 4px; display: inline-block; }
+  .v18-selbar { display: flex; align-items: center; gap: 10px; padding: 8px 10px; margin: 8px 0; border-radius: 12px; background: var(--card, #fff); border: 1px solid var(--line); font-size: 13px; }
+  .v18-selbar b { flex: 1; }
+  .v18-selbar.on { background: var(--ind); border-color: var(--ind); color: #fff; }
+  .v18-selbar.on .v18-lnk { color: #fff; }
+  .v18-ck { width: 26px; height: 26px; border-radius: 8px; border: 2px solid #b6c0d1; flex: none; font-weight: 900; color: #fff; display: flex; align-items: center; justify-content: center; background: var(--card, #fff); }
+  .v18-ck.on { background: var(--ind); border-color: var(--ind); }
+  .v18-selbar.on .v18-ck { background: #fff; color: var(--ind); border-color: #fff; }
+  .v18-prow.sel { border-color: var(--ind); background: var(--ind-soft, #eef2ff); }
+  .v18-cprow { display: flex; gap: 8px; align-items: center; }
+  .v18-cprow .big-input { flex: 1; min-width: 0; }
+  .v18-cprow .np-seg { width: 120px; flex: none; }
+  .v18-cpt td { font-size: 13px; padding: 6px 4px; border-top: 1px solid var(--line); }
+  .v18-cpt td.old { color: var(--muted); text-decoration: line-through; white-space: nowrap; }
+  .v18-cpt td.new { font-weight: 800; color: #0f766e; white-space: nowrap; }
+  /* reports drill-down, accounts, profit, stock */
+  .v18-rep { margin: 4px 0 12px; }
+  .v18-rep-h { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .04em; margin: 10px 0 6px; }
+  .v18-rep-g { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .v18-rc { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--card, #fff); text-align: left; color: var(--ink); }
+  .v18-rc.big { grid-column: 1 / -1; }
+  .v18-rc span { font-size: 11px; font-weight: 800; color: var(--muted); width: 100%; display: flex; justify-content: space-between; }
+  .v18-rc b { font-size: 18px; } .v18-rc.big b { font-size: 22px; }
+  .v18-rc i { font-style: normal; font-size: 11px; color: var(--muted); }
+  .v18-rc.bad b { color: var(--red, #dc2626); } .v18-rc.warn b { color: #b45309; } .v18-rc.ok b { color: #15803d; }
+  .v18-chev { font-style: normal; font-size: 16px; line-height: 1; color: var(--muted); }
+  .v18-acc { display: flex; align-items: center; gap: 8px; width: 100%; padding: 10px 12px; margin-bottom: 6px; border-radius: 12px; border: 1px solid var(--line); background: var(--card, #fff); color: var(--ink); text-align: left; }
+  .v18-acc b { flex: 1; font-size: 14px; } .v18-acc em { font-style: normal; font-size: 12px; color: var(--muted); }
+  .v18-rep-btns { display: flex; gap: 8px; margin-top: 4px; }
+  .v18-pl { border: 1px solid var(--line); border-radius: 14px; background: var(--card, #fff); padding: 10px 12px; display: grid; gap: 6px; margin-bottom: 10px; }
+  .v18-pl > div { display: flex; justify-content: space-between; font-size: 14px; }
+  .v18-pl .sep { border-top: 1px solid var(--line); padding-top: 6px; }
+  .v18-pl .tot { border-top: 2px solid var(--ind); padding-top: 8px; font-size: 16px; font-weight: 800; }
+  .v18-pl b.ok { color: #15803d; } .v18-pl b.bad { color: var(--red, #dc2626); }
+  .v18-warn { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: #fff6e5; color: #7a4700; font-size: 12px; }
+  .v18-pft td.pos { color: #15803d; font-weight: 700; } .v18-pft td.neg { color: var(--red, #dc2626); font-weight: 700; }
+  .v18-sp { border: 1px solid var(--line); border-radius: 14px; background: var(--card, #fff); margin-bottom: 8px; overflow: hidden; cursor: pointer; }
+  .v18-sph { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
+  .v18-sv { display: flex; align-items: center; gap: 8px; padding: 6px 12px 6px 22px; border-top: 1px solid var(--line); font-size: 13px; }
+  .v18-sv span { flex: 1; } .v18-sv b { min-width: 40px; text-align: right; }
+  .v18-sv em { font-style: normal; font-size: 10px; font-weight: 800; color: #fff; background: #b45309; border-radius: 6px; padding: 1px 6px; }
+  .v18-sv.out em { background: var(--red, #dc2626); } .v18-sv.out b { color: var(--red, #dc2626); } .v18-sv.low b { color: #b45309; }
+  .v18-sv.low { background: #fff7e6; } .v18-sv.out { background: #fdecec; }
+  .v18-t input.v18-lowin { background: #fdecec; border-color: #e08a8a; color: #b42318; }
 </style>
 </head>
 <body>
@@ -14847,7 +14912,8 @@ function v18PFState(p) {
   const st = { vt: vtOf(p), baseUnit: (p && p.baseUnit) || 'Piece', packs: [], sizes: [], colors: [], mstock: {}, qd: { on: false, type: 'rs', who: 'all', tiers: [] } };
   if (!p) return st;
   if (Array.isArray(p.packs)) st.packs = p.packs.map(u => ({ n: u.n, q: u.q, r: u.r }));
-  if (Array.isArray(p.sizes)) st.sizes = p.sizes.map(s => ({ n: s.n, r: s.r, c: s.c, s: s.s }));
+  if (Array.isArray(p.sizes)) st.sizes = p.sizes.map(s => ({ n: s.n, r: s.r, c: s.c, s: s.s, a: s.a }));
+  if (p.malert != null) st.malert = p.malert;
   if (Array.isArray(p.colors)) st.colors = p.colors.map(c => ({ n: c.n, h: c.h }));
   if (p.mstock) st.mstock = Object.assign({}, p.mstock);
   if (p.qd) st.qd = { on: true, type: p.qd.type || 'rs', who: p.qd.who || 'all', tiers: (p.qd.tiers || []).map(t => ({ min: t.min, v: t.v })) };
@@ -14873,13 +14939,15 @@ function v18VarHTML(st) {
   } else if (st.vt === 'sizes') {
     ed = `<div class="chips">${V18_SIZES.map(n => `<button type="button" class="chip ${st.sizes.some(s => sameText(s.n, n)) ? 'on' : ''}" data-tsz="${esc(n)}">${esc(n)}</button>`).join('')}</div>
       <div class="v18-addrow"><input id="v18NewSz" maxlength="20" placeholder="Other size, e.g. 10 litre" /><button type="button" class="btn sm" data-addsz="1">Add</button></div>
-      ${st.sizes.length ? `<table class="v18-t"><thead><tr><th>Size</th><th>Price</th><th>Cost</th><th>Stock</th><th></th></tr></thead><tbody>
+      ${st.sizes.length ? `<table class="v18-t"><thead><tr><th>Size</th><th>Price</th><th>Cost</th><th>Stock</th><th>Alert at</th><th></th></tr></thead><tbody>
       ${st.sizes.map((s, i) => `<tr><td><b>${esc(s.n)}</b></td>
         <td><input data-sz="${i}" data-sf="r" inputmode="decimal" value="${v18Val(s.r)}" placeholder="rate" /></td>
         <td><input data-sz="${i}" data-sf="c" inputmode="decimal" value="${v18Val(s.c)}" placeholder="—" /></td>
-        <td><input data-sz="${i}" data-sf="s" inputmode="decimal" value="${v18Val(s.s)}" placeholder="—" /></td>
-        <td><button type="button" class="v18-x" data-rm="sz:${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</tbody></table>` : ''}
-      <div class="hint">Price empty = sale rate. Stock empty = not counted for that size.</div>`;
+        <td><input data-sz="${i}" data-sf="s" inputmode="decimal" value="${v18Val(s.s)}" placeholder="—" class="${s.s != null && ((s.a != null && num(s.s) <= num(s.a)) || num(s.s) <= 0) ? 'v18-lowin' : ''}" /></td>
+        <td><input data-sz="${i}" data-sf="a" inputmode="decimal" value="${v18Val(s.a)}" placeholder="—" /></td>
+        <td><button type="button" class="v18-x" data-rm="sz:${i}" aria-label="Remove">✕</button></td></tr>`).join('')}</tbody></table>
+      <div class="v18-addrow"><span class="v18-row2" style="margin:0;flex:1">Same alert for every size</span><input id="v18AllA" inputmode="decimal" placeholder="e.g. 5" style="flex:none;width:80px" /><button type="button" class="btn sm" data-alla="1">Apply</button></div>` : ''}
+      <div class="hint">Price empty = sale rate. Stock empty = not counted for that size. "Alert at": that size shows as LOW at or below this number.</div>`;
   } else if (st.vt === 'matrix') {
     const sz = st.sizes;
     ed = `<div class="v18-lbl">1 · Colours <small>${st.colors.length} selected</small></div>
@@ -14899,7 +14967,8 @@ function v18VarHTML(st) {
       <div class="v18-scroll"><table class="v18-t v18-mx"><thead><tr><th></th>${sz.map(s => `<th>${esc(s.n)}</th>`).join('')}</tr></thead><tbody>
       ${st.colors.map(c => `<tr><td><span class="v18-dot" style="background:${esc(c.h || v18Colour(c.n))}"></span>${esc(c.n)}</td>${sz.map(s => {
         const k = v18Key(c.n, s.n); return `<td><input data-ms="${esc(k)}" inputmode="decimal" value="${v18Val(st.mstock[k])}" placeholder="—" /></td>`; }).join('')}</tr>`).join('')}
-      </tbody></table></div><div class="hint">Empty box = not counted. ${st.colors.length * sz.length} variants.</div>` : ''}`;
+      </tbody></table></div><div class="hint">Empty box = not counted. ${st.colors.length * sz.length} variants.</div>
+      <div class="v18-addrow"><span class="v18-row2" style="margin:0;flex:1">Low alert at (each colour / size)</span><input data-malert="1" inputmode="decimal" value="${v18Val(st.malert)}" placeholder="—" style="flex:none;width:80px" /></div>` : ''}`;
   }
   return `<div class="field v18-pf"><label>VARIANTS (HOW CUSTOMERS BUY IT)</label><div class="chips" id="v18Vt">${chips}</div>
     ${ed ? `<div class="v18-ed">${ed}</div>` : ''}</div>`;
@@ -14970,6 +15039,7 @@ function v18MountPF(p) {
     if (d.pk != null) { const u = st.packs[+d.pk]; if (u) u[d.pf] = d.pf === 'n' ? cleanName(e.target.value).slice(0, 20) : v18Num(e.target.value); }
     if (d.sz != null) { const s = st.sizes[+d.sz]; if (s) s[d.sf] = v18Num(e.target.value); }
     if (d.ms != null) { const v = v18Num(e.target.value); if (v == null) delete st.mstock[d.ms]; else st.mstock[d.ms] = v; mxSum(); }
+    if (d.malert != null) st.malert = v18Num(e.target.value);
     if (d.qd != null) { const t = st.qd.tiers[+d.qd]; if (t) t[d.qf] = v18Num(e.target.value); exQD(); }
   });
   host.addEventListener('click', e => {
@@ -14994,6 +15064,11 @@ function v18MountPF(p) {
       if (i >= 0) { const s = st.sizes.splice(i, 1)[0]; Object.keys(st.mstock).forEach(k => { if (k.endsWith('|' + s.n)) delete st.mstock[k]; }); }
       else st.sizes.push({ n: d.tsz });
       return paint();
+    }
+    if (d.alla) {
+      const v = v18Num($('v18AllA').value);
+      if (v == null) return toast('Type the alert number first');
+      st.sizes.forEach(s => { s.a = v; }); return paint();
     }
     if (d.addsz) {
       const n = cleanName($('v18NewSz').value).slice(0, 20).replace(/[|]/g, '');
@@ -15057,7 +15132,8 @@ function v18PFCheck(st) {
 }
 
 function v18ApplyPF(prod, st, rate) {
-  ['vt', 'baseUnit', 'packs', 'sizes', 'colors', 'mstock', 'qd'].forEach(k => delete prod[k]);
+  const vbc = prod.vbc;
+  ['vt', 'baseUnit', 'packs', 'sizes', 'colors', 'mstock', 'qd', 'malert', 'vbc'].forEach(k => delete prod[k]);
   if (st.vt === 'units') {
     prod.vt = 'units';
     prod.baseUnit = cleanName(st.baseUnit) || 'Piece';
@@ -15065,12 +15141,15 @@ function v18ApplyPF(prod, st, rate) {
   } else if (st.vt === 'sizes' || st.vt === 'matrix') {
     prod.vt = st.vt;
     prod.sizes = st.sizes.map(s => Object.assign({ n: s.n, r: round2(s.r != null ? num(s.r) : rate) },
-      s.c != null && num(s.c) > 0 ? { c: round2(num(s.c)) } : {}, st.vt === 'sizes' && s.s != null ? { s: round2(num(s.s)) } : {}));
+      s.c != null && num(s.c) > 0 ? { c: round2(num(s.c)) } : {}, st.vt === 'sizes' && s.s != null ? { s: round2(num(s.s)) } : {},
+      st.vt === 'sizes' && s.a != null ? { a: round2(num(s.a)) } : {}));
     if (st.vt === 'matrix') {
       prod.colors = st.colors.map(c => ({ n: c.n, h: c.h || v18Colour(c.n) }));
       prod.mstock = {};
       prod.colors.forEach(c => prod.sizes.forEach(s => { const k = v18Key(c.n, s.n); if (typeof st.mstock[k] === 'number') prod.mstock[k] = round2(st.mstock[k]); }));
+      if (st.malert != null) prod.malert = round2(num(st.malert));
     }
+    if (vbc) { const keep = {}; v18Opts(prod).forEach(o => { if (vbc[o.k]) keep[o.k] = vbc[o.k]; }); if (Object.keys(keep).length) prod.vbc = keep; }   // barcodes of variants that still exist
   }
   if (prod.vt) delete prod.unit;
   if (st.qd.on && st.qd.tiers.length) prod.qd = { type: st.qd.type, who: st.qd.who, tiers: st.qd.tiers.map(t => ({ min: round2(num(t.min)), v: round2(num(t.v)) })).sort((a, b) => a.min - b.min) };
@@ -15178,8 +15257,8 @@ function v18DocBarHTML(b, v) {
   const src = b.poId ? S.orders.find(o => o.id === b.poId) : b.fromQuote ? S.orders.find(o => o.id === b.fromQuote) : null;
   const hint = { SALE: 'Normal sale to this vendor — works exactly as before.', QUOTE: 'Ask the vendor for rates. Nothing changes in stock or Khata.',
     PO: 'Order goods at cost price. Nothing changes in stock or Khata until you receive.', RECV: 'Goods arrived: FINALIZE adds them to stock and the amount to the vendor\'s Khata.' }[doc];
-  return `<div class="v18-doc" id="v18Doc">
-    <div class="v18-doc-h">Document for <b>${esc(v.name)}</b></div>
+  return `<div class="v18-doc ${b.items.length ? 'sm' : ''}" id="v18Doc">
+    ${b.items.length ? '' : `<div class="v18-doc-h">Document for <b>${esc(v.name)}</b></div>`}
     <div class="v18-doc-seg" role="group" aria-label="Document type">${Object.keys(V18_DOCS).map(k =>
       `<button type="button" class="${doc === k ? 'on' : ''}" data-doc="${k}">${V18_DOCS[k]}</button>`).join('')}</div>
     ${src ? `<div class="v18-doc-src">From <b>${esc(src.no)}</b> · <button type="button" class="v18-lnk" data-unlink="1">unlink</button></div>` : ''}
@@ -15218,7 +15297,7 @@ function v18DocClick(e) {
   if (d.doc) {
     const wasV = v18DocOn(b);
     b.docType = d.doc;
-    if (d.doc === 'SALE') { delete b.docType; delete b.poId; delete b.fromQuote; }
+    if (d.doc === 'SALE') { delete b.poId; delete b.fromQuote; }
     const isV = v18DocOn(b);
     if (wasV !== isV && b.items.length) { v18Rerate(b, isV); toast(isV ? 'Rates changed to cost prices' : 'Rates changed to sale prices'); }
     if (isV) b.mode = 'SALES';
@@ -15256,9 +15335,45 @@ function v18OpenOnBill(o, doc) {
 
 /* ---------------------------------------------------------------- FINALIZE for vendor documents */
 const v18Finalize0 = finalizeBill;
-finalizeBill = function () { return v18DocOn(S.current) ? v18FinalizeDoc() : v18Finalize0.apply(this, arguments); };
+finalizeBill = function () {
+  if (v18DocOn(S.current)) return v18FinalizeDoc();
+  if (v18AskDoc(() => v18Finalize0())) return;
+  return v18Finalize0.apply(this, arguments);
+};
 const v18Partial0 = partialBill;
-partialBill = function () { return v18DocOn(S.current) ? v18FinalizeDoc() : v18Partial0.apply(this, arguments); };
+partialBill = function () {
+  if (v18DocOn(S.current)) return v18FinalizeDoc();
+  if (v18AskDoc(() => v18Partial0())) return;
+  return v18Partial0.apply(this, arguments);
+};
+
+/** Vendor on the bill and no document type chosen yet: ask once what this bill is. Returns true when it asked. */
+function v18AskDoc(saleGo) {
+  const b = S.current, v = getVendor(b.customerId);
+  if (!v || b.docType || !b.items.length) return false;
+  openModal({
+    title: 'What is this bill?',
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">You picked a vendor: <b>${esc(v.name)}</b></p>
+      <div class="v18-ask">
+        <button type="button" data-ask="PO"><b>📋 Purchase order</b><small>Order goods from this vendor (cost prices)</small></button>
+        <button type="button" data-ask="RECV"><b>📦 Receive stock</b><small>Goods arrived: add to stock and to the vendor's Khata</small></button>
+        <button type="button" data-ask="QUOTE"><b>📝 Quotation</b><small>Ask the vendor for rates</small></button>
+        <button type="button" data-ask="SALE"><b>🧾 Sale bill</b><small>I am selling to this vendor (as before)</small></button>
+      </div>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const t = e.target.closest('[data-ask]'); if (!t) return;
+        const d = t.dataset.ask;
+        b.docType = d;
+        if (d === 'SALE') { save(); closeModal(); render(); return saleGo(); }
+        v18Rerate(b, true); b.mode = 'SALES';
+        save(); render();
+        v18FinalizeDoc();
+      });
+    }
+  });
+  return true;
+}
 const v18Complete0 = completeBill;
 completeBill = function () { return v18DocOn(S.current) ? v18FinalizeDoc() : v18Complete0.apply(this, arguments); };
 
@@ -15683,8 +15798,777 @@ function v18Boot() {
   const pb = $('partialBtn');
   if (pb) pb.onclick = () => partialBill();          // the button held the old function
   $('itemsList').addEventListener('click', v18DocClick);
+  document.addEventListener('click', v18RepClick);
+  window.addEventListener('keydown', v18KeyScan, true);              // before the app's own scanner handler
   render();
 }
+
+/* ---------------------------------------------------------------- VENDOR SCREEN: activity, products, orders, payments in one place
+   Same data as before (Khata ledger, orders, products); nothing is moved or copied.
+   The old Khata screen, bill photos, scrap and the WhatsApp quick order are all still reachable from here. */
+let v18VTab = 'act', v18VFilt = 'all';
+const v18Sel = new Set();
+let v18SelVendor = null;
+
+function v18VendorActs(v) {
+  const orders = S.orders.filter(o => o.vendorId === v.id);
+  const nos = new Set(orders.map(o => o.no));
+  const out = [];
+  orders.forEach(o => {
+    const qty = round2(o.items.reduce((s, it) => s + num(it.qty), 0));
+    const amt = o.v2 ? round2(o.items.reduce((s, it) => s + num(it.qty) * num(it.rate), 0)) : num(o.billAmount);
+    const kind = o.v2 ? o.kind : (o.status === 'RECEIVED' ? 'OLDRECV' : 'PO');
+    const f = kind === 'RECV' || kind === 'OLDRECV' ? 'buy' : 'ord';
+    const title = { QUOTE: 'Quotation', PO: 'Purchase order', RECV: 'Goods received', OLDRECV: 'Purchase order · received' }[kind];
+    out.push({ d: o.receivedAt && kind !== 'PO' ? o.receivedAt : o.createdAt, f, ic: { QUOTE: '📝', PO: '📋', RECV: '📦', OLDRECV: '📦' }[kind],
+      t: `${o.no} · ${title}`, s: `${fmtDate(o.createdAt, false)} · ${fmtQty(qty)} pcs${o.fromNo ? ' · from ' + o.fromNo : ''}${o.billNo ? ' · bill ' + o.billNo : ''}`,
+      a: amt ? fmt(amt) : '—', tag: o.v2 ? v18Tag(o) : (o.status === 'RECEIVED' ? '<span class="tag pay">RECEIVED</span>' : '<span class="tag partial">SENT</span>'), ord: o.id });
+  });
+  (v.ledger || []).forEach(e => {
+    if (e.type === 'PURCHASE' && e.orderNo && nos.has(e.orderNo)) return;      // shown on its order line
+    const pay = isPayment(e), amt = Math.abs(num(e.delta)) || num(e.paid) || num(e.total);
+    let f = 'other', ic = '•', t = esc(e.note || e.type), tag = '';
+    if (e.type === 'PURCHASE') { f = 'buy'; ic = '🧾'; t = 'Purchase · ' + esc(e.note || 'Goods purchased'); tag = '<span class="tag credit">ON CREDIT</span>'; }
+    else if (e.type === 'PAYMENT OUT') { f = 'pay'; ic = '💸'; t = 'Payment out' + (e.method ? ' · ' + esc(e.method) : ''); tag = '<span class="tag pay">PAID</span>'; }
+    else if (e.type === 'PAYMENT IN') { f = 'pay'; ic = '💰'; t = 'Payment received' + (e.method ? ' · ' + esc(e.method) : ''); tag = '<span class="tag pay">RECEIVED</span>'; }
+    else if (e.type === 'BILL') {
+      f = 'sale'; ic = '🧾'; t = `Bill #${e.billNo} · sold to vendor`;
+      const st = Math.abs(num(e.paid)) >= Math.abs(num(e.total)) - 0.005 ? ['PAID', ''] : num(e.paid) ? ['PARTIAL', 'partial'] : ['CREDIT', 'credit'];
+      tag = `<span class="tag ${st[1]}">${st[0]}</span>`;
+    }
+    out.push({ d: e.date, f, ic, t, s: `${fmtDate(e.date, false)}${e.billNo ? ' · total ' + fmt(e.total) + ' · paid ' + fmt(e.paid) : ''}${pay && e.receiptNo ? ' · slip ' + receiptLabel(e) : ''}`,
+      a: (e.type === 'PAYMENT OUT' ? '− ' : e.type === 'PURCHASE' ? '+ ' : '') + fmt(e.type === 'BILL' ? num(e.total) : amt), tag, pay: pay ? e.id : '', bill: e.billNo || '' });
+  });
+  return out.sort((a, b) => b.d - a.d);
+}
+
+function v18ActRow(x) {
+  return `<div class="row v18-act" ${x.ord ? `data-ord="${esc(x.ord)}"` : x.pay ? `data-pay="${esc(x.pay)}"` : x.bill ? `data-bill="${esc(x.bill)}"` : ''} role="button" tabindex="0">
+    <div class="v18-aic">${x.ic}</div>
+    <div class="row-main"><div class="row-t">${x.t}</div><div class="row-s">${x.s}</div></div>
+    <div class="row-r"><div class="v18-aamt">${x.a}</div>${x.tag}</div></div>`;
+}
+
+openVendor = function (id, tab) {
+  const v = getVendor(id);
+  if (!v) return openVendors();
+  if (tab) v18VTab = tab;
+  if (v18SelVendor !== id) { v18Sel.clear(); v18SelVendor = id; }
+  const self = () => openVendor(id);
+  const prods = vendorProducts(id).sort((a, b) => (isLow(b) - isLow(a)) || a.name.localeCompare(b.name));
+  const orders = S.orders.filter(o => o.vendorId === id);
+  const open = orders.filter(o => o.status === 'SENT').length;
+  const owe = v.balance < 0 ? -v.balance : 0;
+  const T = v18VTab;
+  let body = '';
+  if (T === 'act') {
+    const acts = v18VendorActs(v).filter(x => v18VFilt === 'all' || x.f === v18VFilt);
+    body = `<div class="chips v18-vf">${[['all', 'All'], ['buy', 'Purchases'], ['ord', 'Orders'], ['pay', 'Payments'], ['sale', 'Sales']].map(([k, l]) =>
+      `<button type="button" class="chip ${v18VFilt === k ? 'on' : ''}" data-vf="${k}">${l}</button>`).join('')}</div>
+      ${acts.length ? acts.slice(0, 150).map(v18ActRow).join('') : '<div class="empty">Nothing here yet.</div>'}`;
+  } else if (T === 'prod') {
+    const nSel = prods.filter(p => v18Sel.has(productId(p))).length;
+    body = `<input class="search" id="v18PSearch" type="search" placeholder="Search this vendor's products…" autocomplete="off" />
+      ${prods.length ? `<div class="v18-selbar ${nSel ? 'on' : ''}"><button type="button" class="v18-ck ${nSel && nSel === prods.length ? 'on' : ''}" data-selall="1" aria-label="Select all">${nSel && nSel === prods.length ? '✓' : ''}</button>
+        <b>${nSel ? nSel + ' selected' : 'Tap ☐ to select products'}</b>
+        <button type="button" class="v18-lnk" data-selall="1">Select all ${prods.length}</button>${nSel ? '<button type="button" class="v18-lnk" data-selnone="1">Clear</button>' : ''}</div>` : ''}
+      <div id="v18PList">${prods.length ? prods.map(p => {
+        const on = v18Sel.has(productId(p)), vt = vtOf(p), o = v18Opts(p);
+        const rates = o.map(x => num(x.rate)).filter(x => x > 0), lo = Math.min(...rates), hi = Math.max(...rates);
+        const rate = !rates.length ? 'No rate' : lo === hi ? fmt(lo) : `${fmt(lo)}–${fmtQty(hi)}`;
+        const sub = vt === 'matrix' ? `${(p.colors || []).length} colours × ${(p.sizes || []).length} sizes` : vt === 'sizes' ? `Sizes · ${(p.sizes || []).length}` : vt === 'units' ? `Packs · ${(p.packs || []).length}` : '';
+        return `<div class="row v18-prow ${on ? 'sel' : ''}" data-pid="${esc(productId(p))}" data-name="${esc(p.key)}">
+          <button type="button" class="v18-ck ${on ? 'on' : ''}" data-ck="${esc(productId(p))}" aria-label="Select ${esc(p.name)}">${on ? '✓' : ''}</button>
+          <div class="row-main"><div class="row-t">${esc(p.name)}</div><div class="row-s">${sub ? sub + ' · ' : ''}${num(p.cost) ? 'cost ' + fmt(p.cost) : 'no cost'}</div></div>
+          <div class="row-r"><div class="v18-aamt">${rate}</div>${stockLabel(p) || '<div class="row-s">not counted</div>'}</div></div>`;
+      }).join('') : '<div class="empty">No products from this vendor yet.<br>Tap <b>+ Product</b>, or pick this vendor in a product (✎).</div>'}</div>`;
+  } else if (T === 'ord') {
+    const g = (l, list) => list.length ? `<div class="sec-title">${l}</div>` + list.map(orderRowHTML).join('') : '';
+    body = orders.length ? g('QUOTATIONS', orders.filter(o => o.kind === 'QUOTE' && o.status === 'QUOTE')) + g('NOT RECEIVED YET', orders.filter(o => o.status === 'SENT')) +
+      g('RECEIVED / DONE', orders.filter(o => o.status === 'RECEIVED' || o.status === 'DONE').slice(0, 100))
+      : '<div class="empty">No orders yet.<br>Tap <b>+ Purchase order</b> below.</div>';
+  } else {
+    const L = v.ledger || [];
+    const bought = round2(L.filter(e => e.type === 'PURCHASE').reduce((s, e) => s + Math.abs(num(e.delta)), 0));
+    const paid = round2(L.filter(e => e.type === 'PAYMENT OUT').reduce((s, e) => s + Math.abs(num(e.delta)), 0));
+    const buys = L.filter(e => e.type === 'PURCHASE').slice().reverse();
+    const pays = L.filter(isPayment).slice().reverse();
+    body = `<div class="v18-stats"><div><span>Bought</span><b>${fmt(bought)}</b></div><div><span>Paid</span><b class="ok">${fmt(paid)}</b></div><div><span>${v.balance > 0 ? 'Advance' : 'You owe'}</span><b class="${owe ? 'bad' : ''}">${fmt(Math.abs(v.balance))}</b></div></div>
+      <div class="sec-title">PURCHASE BILLS (${buys.length})</div>
+      ${buys.length ? buys.slice(0, 60).map(e => {
+        const o = e.orderNo && orders.find(x => x.no === e.orderNo);
+        return `<div class="row" ${o ? `data-ord="${esc(o.id)}" role="button"` : ''}><div class="row-main"><div class="row-t">${esc(e.orderNo || 'Purchase')}</div><div class="row-s">${fmtDate(e.date, false)} · ${esc(e.note || '')}</div></div><div class="row-r"><div class="v18-aamt">${fmt(Math.abs(num(e.delta)))}</div></div></div>`;
+      }).join('') : '<div class="empty" style="margin:6px 0">No purchases yet.</div>'}
+      <div class="sec-title">PAYMENTS &amp; SLIPS (${pays.length})</div>
+      ${pays.length ? pays.slice(0, 60).map(e => `<div class="row" data-pay="${esc(e.id)}" role="button"><div class="row-main"><div class="row-t">${e.type === 'PAYMENT OUT' ? 'Paid to vendor' : 'Received from vendor'}${e.method ? ' · ' + esc(e.method) : ''}</div>
+        <div class="row-s">${fmtDate(e.date, false)}${e.receiptNo ? ' · ' + receiptLabel(e) : ''} · balance after ${fmt(e.balance)}</div></div>
+        <div class="row-r"><div class="v18-aamt ${e.type === 'PAYMENT OUT' ? 'ok' : ''}">${fmt(Math.abs(num(e.delta)))}</div><span class="tag pay">🧾 SLIP</span></div></div>`).join('') : '<div class="empty" style="margin:6px 0">No payments yet.</div>'}
+      <div class="btn-row" style="margin-top:10px"><button class="btn sm indigo" id="v18Stmt">📄 Statement</button><button class="btn sm" id="v18Buy">+ Purchase (credit)</button></div>
+      ${typeof vbSectionHTML === 'function' ? vbSectionHTML(id) : ''}`;
+  }
+  const nSel = vendorProducts(id).filter(p => v18Sel.has(productId(p))).length;
+  const foot = T === 'prod' && nSel
+    ? `<button class="btn grow" id="v18Bc">🏷 Barcodes (${nSel})</button><button class="btn grow primary" id="v18Pr">% Change price (${nSel})</button>`
+    : T === 'pay' ? `<button class="btn primary full" id="v18Pay">💸 Pay vendor (full or part)</button>`
+    : T === 'prod' ? `<button class="btn grow" id="v18AddP">+ Product</button><button class="btn grow" id="v18Lbl">🏷 Labels</button>`
+    : `<button class="btn grow" id="v18Quick">🛒 Quick order</button><button class="btn grow primary" id="v18NewPO">+ Purchase order</button>`;
+  openModal({
+    title: v.name,
+    back: openVendors,
+    body: `<div class="v18-vh">
+        <div class="v18-vh-top"><div class="row-s">${esc(v.phone || 'No WhatsApp number')}</div>
+          <div class="v18-vh-btns">${v.phone ? '<button class="btn sm wa" id="v18Wa">WhatsApp</button>' : ''}<button class="btn sm indigo" id="vdKhata">Khata</button><button class="btn sm" id="vdEdit">Edit</button></div></div>
+        <div class="v18-stats"><div><span>${v.balance > 0 ? 'Advance' : 'You owe'}</span><b class="${owe ? 'bad' : ''}">${fmt(Math.abs(v.balance))}</b></div><div><span>Open orders</span><b>${open}</b></div><div><span>Products</span><b>${prods.length}</b></div></div>
+        <div class="v18-vtabs" role="tablist">${[['act', 'Activity'], ['prod', 'Products'], ['ord', 'Orders'], ['pay', 'Payments']].map(([k, l]) =>
+          `<button type="button" role="tab" aria-selected="${T === k}" class="${T === k ? 'on' : ''}" data-vt2="${k}">${l}</button>`).join('')}</div>
+      </div>${body}`,
+    footerClass: 'wrap',
+    footer: foot,
+    onMount: () => {
+      $('vdEdit').onclick = () => openVendorForm(v, () => (getVendor(id) ? self() : openVendors()), self);
+      $('vdKhata').onclick = () => openKhata(id, self);
+      if ($('v18Wa')) $('v18Wa').onclick = () => openWhatsApp(normalizePhone(v.phone), `Assalam o Alaikum ${v.name},\n`);
+      if ($('v18Stmt')) $('v18Stmt').onclick = () => openStatement(id, self);
+      if ($('v18Buy')) $('v18Buy').onclick = () => openPurchaseEntry(id, self);
+      if ($('v18Pay')) $('v18Pay').onclick = () => openDeposit(id, 'OUT', self);
+      if ($('v18AddP')) $('v18AddP').onclick = () => openProductForm(null, { vendorId: id, back: self });
+      if ($('v18Lbl')) $('v18Lbl').onclick = () => openLabels(self, vendorProducts(id).map(p => ({ key: p.key, copies: 0 })));
+      if ($('v18Quick')) $('v18Quick').onclick = () => vendorProducts(id).length ? openOrderForm(id, self) : toast('Add products for this vendor first');
+      if ($('v18NewPO')) $('v18NewPO').onclick = () => {
+        startNewBill();
+        S.current.customerId = id; S.current.docType = 'PO'; S.current.mode = 'SALES';
+        save(); render(); closeModal();
+        toast('Purchase order for ' + v.name + ': add items, then tap FINALIZE');
+      };
+      const selected = () => vendorProducts(id).filter(p => v18Sel.has(productId(p)));
+      if ($('v18Bc')) $('v18Bc').onclick = () => v18Labels(selected(), self);
+      if ($('v18Pr')) $('v18Pr').onclick = () => v18PriceChange(selected(), self);
+      if (typeof vbWire === 'function' && T === 'pay') vbWire(id, self);
+      if ($('v18PSearch')) $('v18PSearch').addEventListener('input', e => {
+        const q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('#v18PList [data-pid]').forEach(r => { r.style.display = !q || r.dataset.name.includes(q) ? '' : 'none'; });
+      });
+      $('mBody').addEventListener('click', e => {
+        const tb = e.target.closest('[data-vt2]'); if (tb) { v18VTab = tb.dataset.vt2; return self(); }
+        const vf = e.target.closest('[data-vf]'); if (vf) { v18VFilt = vf.dataset.vf; return self(); }
+        if (e.target.closest('[data-selall]')) { const all = vendorProducts(id), full = all.every(p => v18Sel.has(productId(p))); all.forEach(p => full ? v18Sel.delete(productId(p)) : v18Sel.add(productId(p))); return self(); }
+        if (e.target.closest('[data-selnone]')) { v18Sel.clear(); return self(); }
+        const ck = e.target.closest('[data-ck]'); if (ck) { const k = ck.dataset.ck; v18Sel.has(k) ? v18Sel.delete(k) : v18Sel.add(k); const keep = $('mBody').scrollTop; self(); $('mBody').scrollTop = keep; return; }
+        const pr = e.target.closest('[data-pid]'); if (pr) { const p = productById(pr.dataset.pid); if (p) return openProductForm(p, { back: self }); }
+        const or = e.target.closest('[data-ord]'); if (or) return openOrder(or.dataset.ord, self);
+        const pay = e.target.closest('[data-pay]'); if (pay) return showDepositSlip(id, pay.dataset.pay, self);
+        const bl = e.target.closest('[data-bill]'); if (bl) { const rec = S.history.find(h => String(h.no) === bl.dataset.bill); if (rec) return showBillDetail(rec, self); toast('Bill not found in history'); }
+      });
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- change price of selected products (Rs or %) */
+function v18PriceChange(list, onBack) {
+  if (!list.length) return toast('Select products first');
+  let which = 'sale', up = true, pct = true, step = 1, val = '';
+  const fx = x => {
+    const v = num(val);
+    let r = pct ? x * (1 + (up ? v : -v) / 100) : x + (up ? v : -v);
+    r = step > 0 ? Math.round(r / step) * step : round2(r);
+    return round2(Math.max(0, r));
+  };
+  const range = arr => { arr = arr.filter(x => x > 0); if (!arr.length) return '—'; const lo = Math.min(...arr), hi = Math.max(...arr); return lo === hi ? fmt(lo) : `${fmt(lo)}–${fmtQty(hi)}`; };
+  const rates = p => (which === 'cost' ? [num(p.cost)].concat((p.sizes || []).map(s => num(s.c))) : v18Opts(p).map(o => num(o.rate)));
+  openModal({
+    title: `Change price · ${list.length} product${list.length === 1 ? '' : 's'}`,
+    back: onBack,
+    body: `<div class="v18-lbl">Which price?</div><div class="np-seg v18-seg" id="cpW" style="grid-template-columns:repeat(3,1fr)"><button type="button" data-w="sale">Sale price</button><button type="button" data-w="cost">Cost price</button><button type="button" data-w="both">Both</button></div>
+      <div class="v18-lbl">Increase or decrease?</div><div class="np-seg v18-seg" id="cpU"><button type="button" data-u="1">▲ Increase</button><button type="button" data-u="0">▼ Decrease</button></div>
+      <div class="v18-lbl">By how much?</div>
+      <div class="v18-cprow"><input id="cpV" class="big-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /><div class="np-seg v18-seg" id="cpP" style="margin:0"><button type="button" data-p="1">%</button><button type="button" data-p="0">Rs</button></div></div>
+      <div class="v18-lbl">Round new price</div><div class="chips" id="cpR">${[[0, 'No'], [1, 'To 1'], [5, 'To 5'], [10, 'To 10']].map(([s, l]) => `<button type="button" class="chip" data-r="${s}">${l}</button>`).join('')}</div>
+      <table class="v18-t v18-cpt"><thead><tr><th>Product</th><th>Now</th><th>New</th></tr></thead><tbody id="cpPrev"></tbody></table>
+      <div class="hint">Every size, colour and pack price of these products changes too. Bills already made never change.</div>`,
+    footer: `<button class="btn grow" id="cpNo">Cancel</button><button class="btn grow primary" id="cpOk">Update ${list.length} price${list.length === 1 ? '' : 's'}</button>`,
+    onMount: () => {
+      const paint = () => {
+        $('cpW').querySelectorAll('[data-w]').forEach(b => b.classList.toggle('on', b.dataset.w === which));
+        $('cpU').querySelectorAll('[data-u]').forEach(b => b.classList.toggle('on', (b.dataset.u === '1') === up));
+        $('cpP').querySelectorAll('[data-p]').forEach(b => b.classList.toggle('on', (b.dataset.p === '1') === pct));
+        $('cpR').querySelectorAll('[data-r]').forEach(b => b.classList.toggle('on', num(b.dataset.r) === step));
+        $('cpPrev').innerHTML = list.map(p => { const r = rates(p); return `<tr><td>${esc(p.name)}</td><td class="old">${range(r)}</td><td class="new">${num(val) ? range(r.map(x => (x > 0 ? fx(x) : 0))) : '—'}</td></tr>`; }).join('');
+      };
+      paint();
+      $('mBody').addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.w) which = b.dataset.w; else if (b.dataset.u) up = b.dataset.u === '1'; else if (b.dataset.p) pct = b.dataset.p === '1'; else if (b.dataset.r != null) step = num(b.dataset.r); else return;
+        paint();
+      });
+      $('cpV').addEventListener('input', e => { val = e.target.value; paint(); });
+      setTimeout(() => $('cpV').focus(), 60);
+      $('cpNo').onclick = onBack;
+      $('cpOk').onclick = () => {
+        const raw = $('cpV').value.trim();
+        if (!raw || isNaN(parseFloat(raw.replace(/,/g, ''))) || !(num(raw) > 0)) { $('cpV').focus(); return toast('Enter the amount to change'); }
+        if (pct && !up && num(raw) >= 100) return toast('Decrease must be below 100%');
+        const sale = which !== 'cost', cost = which !== 'sale';
+        list.forEach(p => {
+          if (sale) {
+            if (num(p.rate) > 0) p.rate = fx(num(p.rate));
+            (p.sizes || []).forEach(s => { if (num(s.r) > 0) s.r = fx(num(s.r)); });
+            (p.packs || []).forEach(u => { if (u.r != null && num(u.r) > 0) u.r = fx(num(u.r)); });
+          }
+          if (cost) {
+            if (num(p.cost) > 0) p.cost = fx(num(p.cost));
+            (p.sizes || []).forEach(s => { if (num(s.c) > 0) s.c = fx(num(s.c)); });
+          }
+          p.updatedAt = Date.now();
+        });
+        save(); refreshProductDatalist(); render();
+        toast(`${list.length} product price${list.length === 1 ? '' : 's'} updated`);
+        onBack();
+      };
+    }
+  });
+}
+
+/* =====================================================================
+   1.8.0 (part 2) REPORTS DRILL-DOWN · ACCOUNTS (opening balance, move money) · EXPENSES · NET PROFIT
+                  STOCK SCREEN · LOW ALERT PER SIZE / COLOUR · BARCODE PER COLOUR / SIZE
+   New data (all optional): S.expenses[{id,date,amt,cat,method,note}], S.transfers[{id,date,from,to,amt,note}],
+   S.accOpen{account:{amt,date}}, size.a / product.malert (alert levels), product.vbc{variantKey: barcode}.
+   ===================================================================== */
+const V18_EXP_CATS = ['Rent', 'Electricity', 'Salary', 'Tea / food', 'Transport', 'Repair', 'Other'];
+const v18Exps = () => (Array.isArray(S.expenses) ? S.expenses : (S.expenses = []));
+const v18Trs = () => (Array.isArray(S.transfers) ? S.transfers : (S.transfers = []));
+const v18M = m => String(m || 'Cash').trim() || 'Cash';
+const v18RangeLabel = () => (RANGES.find(x => x[0] === repView.id) || RANGES[0])[1];
+
+/* ---------------------------------------------------------------- report numbers: expenses, net profit, drawer */
+const v18ReportData0 = reportData;
+reportData = function (from, to) {
+  const R = v18ReportData0.apply(this, arguments);
+  const ex = v18Exps().filter(e => e.date >= from && e.date < to);
+  R.expList = ex.slice().sort((a, b) => b.date - a.date);
+  R.expenses = round2(ex.reduce((s, e) => s + num(e.amt), 0));
+  R.netProfit = round2(R.profit - R.expenses);
+  ex.forEach(e => {
+    const m = v18M(e.method);
+    let a = R.accounts.find(x => x.m === m);
+    if (!a) { a = { m, bills: 0, khata: 0, out: 0, n: 0, in: 0 }; R.accounts.push(a); }
+    a.out = round2(a.out + num(e.amt));
+  });
+  const tr = v18Trs().filter(t => t.date >= from && t.date < to);
+  const cashEx = round2(ex.filter(e => v18M(e.method) === 'Cash').reduce((s, e) => s + num(e.amt), 0));
+  const cashTr = round2(tr.reduce((s, t) => s + (t.from === 'Cash' ? -num(t.amt) : 0) + (t.to === 'Cash' ? num(t.amt) : 0), 0));
+  R.drawer = round2(R.drawer - cashEx + cashTr);
+  return R;
+};
+
+const v18ReportHTML0 = reportHTML;
+reportHTML = function (R, label, forPrint) {
+  let h = v18ReportHTML0.apply(this, arguments);
+  if (forPrint) {
+    if (R.expenses) h += `<table class="rep-t"><tr><td>Gross profit</td><td>${fmt(R.profit)}</td></tr><tr><td>Shop expenses</td><td>${fmt(-R.expenses)}</td></tr><tr class="tot"><td>Net profit</td><td>${fmt(R.netProfit)}</td></tr></table>`;
+    return h;
+  }
+  const B = (a, b) => S.history.filter(r => r.date >= a && r.date < b);
+  const [a, b] = rangeOf(repView.id, repView.from, repView.to);
+  const bills = B(a, b), sum = (l, f) => round2(l.reduce((s, r) => s + num(f(r)), 0));
+  const paid = bills.filter(r => r.status === 'PAID'), cr = bills.filter(r => r.status === 'CREDIT'), pa = bills.filter(r => r.status === 'PARTIAL');
+  const accs = [...new Set(payMethods().concat(R.accounts.map(x => x.m)))];
+  const ch = '<i class="v18-chev">›</i>';
+  const blk = `<div class="v18-rep">
+    <div class="v18-rep-h">TAP TO SEE THE BILLS</div>
+    <div class="v18-rep-g">
+      <button type="button" class="v18-rc big" data-v18r="bills:ALL"><span>NET SALES${ch}</span><b>${fmt(R.net)}</b><i>${bills.length} bills</i></button>
+      <button type="button" class="v18-rc" data-v18r="bills:PAID"><span>PAID IN FULL${ch}</span><b>${fmt(sum(paid, r => r.net))}</b><i>${paid.length} bills · cash &amp; online</i></button>
+      <button type="button" class="v18-rc bad" data-v18r="bills:CREDIT"><span>CREDIT SALE${ch}</span><b>${fmt(sum(cr, r => r.net))}</b><i>${cr.length} bills on Khata</i></button>
+      <button type="button" class="v18-rc warn" data-v18r="bills:PARTIAL"><span>PARTIAL${ch}</span><b>${fmt(sum(pa, r => r.net))}</b><i>${pa.length} bills · ${fmt(sum(pa, r => r.due))} due</i></button>
+      <button type="button" class="v18-rc ok" data-v18r="profit"><span>NET PROFIT${ch}</span><b>${R.costedSale ? fmt(R.netProfit) : '—'}</b><i>${R.costedSale ? 'gross ' + fmt(R.profit) + (R.expenses ? ' − exp. ' + fmtQty(R.expenses) : '') : 'add cost prices'}</i></button>
+    </div>
+    <div class="v18-rep-h">ACCOUNTS — TAP TO OPEN</div>
+    ${accs.map(m => { const x = R.accounts.find(y => y.m === m) || { in: 0, out: 0 };
+      return `<button type="button" class="v18-acc" data-v18r="acc:${esc(m)}"><span>${accIcon(m)}</span><b>${esc(m)}</b><em>in ${fmt(x.in)}${x.out ? ' · out ' + fmtQty(x.out) : ''}</em>${ch}</button>`; }).join('')}
+    <div class="v18-rep-btns"><button type="button" class="btn sm" data-v18r="exp">+ Expense</button><button type="button" class="btn sm" data-v18r="stock">📦 Stock</button></div>
+  </div>`;
+  const i = h.indexOf('<div class="rep-cards">');
+  return i < 0 ? blk + h : h.slice(0, i) + blk + h.slice(i);
+};
+
+function v18RepClick(e) {
+  const t = e.target.closest('[data-v18r]');
+  if (!t || !t.closest('#repBody')) return;
+  const [a, b] = rangeOf(repView.id, repView.from, repView.to);
+  const [k, v] = t.dataset.v18r.split(/:(.*)/s);
+  vibrate();
+  if (k === 'bills') return v18RepBills({ from: a, to: b, status: v, acc: '' }, openReports);
+  if (k === 'acc') return v18Account(v, openReports);
+  if (k === 'profit') return v18Profit(openReports);
+  if (k === 'exp') return v18ExpenseForm(openReports);
+  if (k === 'stock') return v18Stock(openReports);
+}
+
+/* ---------------------------------------------------------------- bills behind a number */
+function v18RepBills(st, back) {
+  const self = () => v18RepBills(st, back);
+  const all = S.history.filter(r => r.date >= st.from && r.date < st.to);
+  const accs = [...new Set(all.filter(r => num(r.cash)).map(r => v18M(r.method)))];
+  const q = (st.q || '').toLowerCase();
+  const list = all.filter(r => (st.status === 'ALL' || r.status === st.status) && (!st.acc || (num(r.cash) && v18M(r.method) === st.acc)) &&
+    (!q || String(r.no).includes(q) || String(r.customerName || '').toLowerCase().includes(q)));
+  const tot = round2(list.reduce((s, r) => s + num(r.net), 0)), due = round2(list.reduce((s, r) => s + Math.max(0, num(r.due)), 0));
+  const tagOf = r => r.status === 'PAID' ? `<span class="tag pay">${esc(num(r.cash) ? v18M(r.method) : 'PAID')}</span>` : r.status === 'PARTIAL' ? `<span class="tag partial">PARTIAL · ${fmtQty(r.due)} due</span>` : '<span class="tag credit">CREDIT</span>';
+  const n = s => all.filter(r => s === 'ALL' || r.status === s).length;
+  openModal({
+    title: `Bills · ${v18RangeLabel()}`,
+    back,
+    body: `<div class="chips v18-vf">${[['ALL', 'All'], ['PAID', 'Paid in full'], ['CREDIT', 'Credit'], ['PARTIAL', 'Partial']].map(([k, l]) =>
+        `<button type="button" class="chip ${st.status === k ? 'on' : ''}" data-st="${k}">${l} ${n(k)}</button>`).join('')}</div>
+      ${accs.length ? `<div class="chips v18-vf"><button type="button" class="chip ${st.acc ? '' : 'on'}" data-ac="">All accounts</button>${accs.map(m => `<button type="button" class="chip ${st.acc === m ? 'on' : ''}" data-ac="${esc(m)}">${accIcon(m)} ${esc(m)}</button>`).join('')}</div>` : ''}
+      <input class="search" id="v18BQ" type="search" placeholder="Search bill no. or customer…" autocomplete="off" value="${esc(st.q || '')}" />
+      <div class="v18-stats"><div><span>Bills</span><b>${list.length}</b></div><div><span>Total</span><b>${fmt(tot)}</b></div><div><span>Due</span><b class="${due ? 'bad' : ''}">${fmt(due)}</b></div></div>
+      <div id="v18BL">${list.length ? list.slice(0, 300).map(r => `<div class="row" data-no="${r.no}" role="button" tabindex="0">
+        <div class="row-main"><div class="row-t">Bill #${r.no} · ${esc(r.customerName || 'Walking Customer')}</div><div class="row-s">${esc(fmtDate(r.date))}${r.items ? ' · ' + r.items.length + ' item' + (r.items.length === 1 ? '' : 's') : ''}</div></div>
+        <div class="row-r"><div class="v18-aamt">${fmt(r.net)}</div>${tagOf(r)}</div></div>`).join('') : '<div class="empty">No bills here.</div>'}</div>`,
+    footer: `<button class="btn grow" id="v18BPr">🖨 Print list</button><button class="btn grow wa" id="v18BSh">💬 Share list</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const s = e.target.closest('[data-st]'); if (s) { st.status = s.dataset.st; return self(); }
+        const ac = e.target.closest('[data-ac]'); if (ac) { st.acc = ac.dataset.ac; return self(); }
+        const r = e.target.closest('[data-no]'); if (r) { const rec = S.history.find(h => String(h.no) === r.dataset.no); if (rec) showBillDetail(rec, self); }
+      });
+      let tm;
+      $('v18BQ').addEventListener('input', e => { st.q = e.target.value; clearTimeout(tm); tm = setTimeout(() => { self(); const f = $('v18BQ'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 350); });
+      const head = `${esc(S.shopName || 'SWIFTBILL POS')} — Bills · ${v18RangeLabel()}${st.status !== 'ALL' ? ' · ' + st.status : ''}${st.acc ? ' · ' + esc(st.acc) : ''}`;
+      $('v18BPr').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${head}</b></div><table class="rep-t items"><tr><th>Bill</th><th>Customer</th><th>Net</th><th>Due</th></tr>${list.map(r =>
+        `<tr><td>#${r.no}</td><td>${esc(r.customerName || '')}</td><td>${fmt(r.net)}</td><td>${fmt(Math.max(0, num(r.due)))}</td></tr>`).join('')}<tr class="tot"><td colspan="2">${list.length} bills</td><td>${fmt(tot)}</td><td>${fmt(due)}</td></tr></table></div>`);
+      $('v18BSh').onclick = () => {
+        const txt = [`*${head.replace(/&amp;/g, '&')}*`, ...list.map(r => `#${r.no} ${r.customerName || ''} — ${fmt(r.net)}${r.status !== 'PAID' ? ' (' + r.status.toLowerCase() + ')' : ''}`), `Total: ${fmt(tot)} · Due: ${fmt(due)}`].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- account ledger */
+function v18AccMoves(name) {
+  const out = [], is = m => sameText(v18M(m), name);
+  S.history.forEach(r => { const c = num(r.cash); if (c && is(r.method)) out.push({ d: r.date, t: `Bill #${r.no} · ${r.customerName || 'Walking Customer'}`, a: c, bill: r.no }); });
+  S.customers.forEach(c => (c.ledger || []).forEach(e => {
+    if (!isPayment(e) || !(num(e.paid) > 0) || !is(e.method)) return;
+    out.push({ d: e.date, t: `${e.type === 'PAYMENT IN' ? 'Received from' : 'Paid to'} ${c.name}`, s: e.receiptNo ? receiptLabel(e) : '', a: e.type === 'PAYMENT IN' ? num(e.paid) : -num(e.paid), cid: c.id, eid: e.id });
+  }));
+  (S.partnerPays || []).forEach(p => { if (num(p.amount) > 0 && is(p.method)) out.push({ d: p.date, t: 'Given to partner' + (p.name ? ' · ' + p.name : ''), a: -num(p.amount) }); });
+  v18Exps().forEach(e => { if (is(e.method)) out.push({ d: e.date, t: `Expense · ${e.cat || 'Other'}`, s: e.note || '', a: -num(e.amt), exp: e.id }); });
+  v18Trs().forEach(t => {
+    if (sameText(t.from, name)) out.push({ d: t.date, t: `Moved to ${t.to}`, s: t.note || '', a: -num(t.amt), tr: t.id });
+    if (sameText(t.to, name)) out.push({ d: t.date, t: `Moved from ${t.from}`, s: t.note || '', a: num(t.amt), tr: t.id });
+  });
+  const op = (S.accOpen || {})[name];
+  return { op, list: out.filter(x => !op || x.d >= op.date).sort((a, b) => a.d - b.d) };
+}
+
+let v18AccRange = 'today';
+function v18Account(name, back) {
+  const self = () => v18Account(name, back);
+  const [from, to] = rangeOf(v18AccRange, repView.from, repView.to);
+  const { op, list } = v18AccMoves(name);
+  let bal = op ? num(op.amt) : 0;
+  list.filter(x => x.d < from).forEach(x => { bal += x.a; });
+  const before = round2(bal);
+  const rows = list.filter(x => x.d >= from && x.d < to).map(x => { bal = round2(bal + x.a); return Object.assign({ bal }, x); });
+  const inn = round2(rows.filter(x => x.a > 0).reduce((s, x) => s + x.a, 0)), outt = round2(rows.filter(x => x.a < 0).reduce((s, x) => s - x.a, 0));
+  const now = round2((op ? num(op.amt) : 0) + list.reduce((s, x) => s + x.a, 0));
+  openModal({
+    title: `${accIcon(name)} ${name}`,
+    back,
+    body: `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${v18AccRange === id ? 'on' : ''}" data-ar="${id}">${l}</button>`).join('')}<button type="button" class="chip ${v18AccRange === 'all' ? 'on' : ''}" data-ar="all">All time</button></div>
+      <div class="v18-stats"><div><span>Came in</span><b class="ok">${fmt(inn)}</b></div><div><span>Went out</span><b class="bad">${fmt(outt)}</b></div><div><span>Balance now</span><b>${fmt(now)}</b></div></div>
+      <div class="row" style="cursor:default"><div class="row-main"><div class="row-t">${op && op.date >= from ? 'Opening balance' : 'Balance before this period'}</div><div class="row-s">${op ? 'Opening ' + fmt(op.amt) + ' set for ' + fmtDate(op.date, false) : 'No opening balance set'}</div></div><div class="row-r"><div class="v18-aamt">${fmt(before)}</div></div></div>
+      ${rows.length ? rows.slice().reverse().map(x => `<div class="row" ${x.bill ? `data-bill="${x.bill}" role="button"` : x.eid ? `data-pay="${esc(x.cid)}|${esc(x.eid)}" role="button"` : x.exp ? `data-exp="${esc(x.exp)}" role="button"` : x.tr ? `data-tr="${esc(x.tr)}" role="button"` : ''}>
+        <div class="row-main"><div class="row-t">${esc(x.t)}</div><div class="row-s">${esc(fmtDate(x.d))}${x.s ? ' · ' + esc(x.s) : ''}</div></div>
+        <div class="row-r"><div class="v18-aamt ${x.a > 0 ? 'ok' : 'bad'}">${x.a > 0 ? '+ ' : '− '}${fmtQty(Math.abs(x.a))}</div><div class="row-s">bal ${fmtQty(x.bal)}</div></div></div>`).join('')
+        : '<div class="empty" style="margin:8px 0">Nothing in this period.</div>'}
+      <div class="hint">Bills, Khata payments, vendor payments, expenses and money moved — everything paid in or out of <b>${esc(name)}</b>.</div>`,
+    footer: `<button class="btn grow" id="v18Mv">⇄ Move money</button><button class="btn grow primary" id="v18Op">✎ Opening balance</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-ar]'); if (r) { v18AccRange = r.dataset.ar; return self(); }
+        const bl = e.target.closest('[data-bill]'); if (bl) { const rec = S.history.find(h => String(h.no) === bl.dataset.bill); if (rec) return showBillDetail(rec, self); }
+        const p = e.target.closest('[data-pay]'); if (p) { const [c, id] = p.dataset.pay.split('|'); return showDepositSlip(c, id, self); }
+        const ex = e.target.closest('[data-exp]'); if (ex) return v18ExpenseForm(self, v18Exps().find(x => x.id === ex.dataset.exp));
+        const tr = e.target.closest('[data-tr]'); if (tr) { const t = v18Trs().find(x => x.id === tr.dataset.tr); if (t) return confirmDialog('Delete this money move?', `${fmt(t.amt)} from <b>${esc(t.from)}</b> to <b>${esc(t.to)}</b> on ${fmtDate(t.date, false)}.`, 'Delete', () => { S.transfers = v18Trs().filter(x => x !== t); save(); self(); }, 'danger'); }
+      });
+      $('v18Mv').onclick = () => v18MoveMoney(name, self);
+      $('v18Op').onclick = () => v18Opening(name, self);
+    }
+  });
+}
+// rangeOf knows today / yday / 7d / month / lmonth; "all" = from the start
+const v18RangeOf0 = rangeOf;
+rangeOf = function (id) { return id === 'all' ? [0, todayStart() + DAY] : v18RangeOf0.apply(this, arguments); };
+
+const v18DateVal = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const v18DateOf = (v, keepTime) => { if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return Date.now(); const t = new Date(v + 'T00:00:00').getTime(); return keepTime && v === v18DateVal(Date.now()) ? Date.now() : t + (keepTime ? 12 * 3600000 : 0); };
+
+function v18MoveMoney(from, back) {
+  const others = payMethods().filter(m => !sameText(m, from));
+  let to = others[0] || '';
+  openModal({
+    title: `Move money from ${from}`,
+    back,
+    body: `<div class="field"><label>TO ACCOUNT</label><div class="chips" id="v18MvTo">${others.map(m => `<button type="button" class="chip ${m === to ? 'on' : ''}" data-m="${esc(m)}">${accIcon(m)} ${esc(m)}</button>`).join('')}</div></div>
+      <div class="field"><label>AMOUNT (Rs.)</label><input id="v18MvA" class="big-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /></div>
+      <div class="two"><div class="field"><label>DATE</label><input id="v18MvD" type="date" value="${v18DateVal(Date.now())}" /></div>
+        <div class="field"><label>NOTE</label><input id="v18MvN" maxlength="60" autocomplete="off" placeholder="e.g. deposited in bank" /></div></div>
+      <div class="hint">Example: cash taken from the drawer and deposited in the bank. Sales and profit do not change.</div>`,
+    footer: `<button class="btn grow" id="v18MvNo">Cancel</button><button class="btn grow primary" id="v18MvOk">Move</button>`,
+    onMount: () => {
+      $('v18MvTo').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; to = b.dataset.m; $('v18MvTo').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === b)); };
+      $('v18MvNo').onclick = back;
+      $('v18MvOk').onclick = () => {
+        const a = round2(num($('v18MvA').value));
+        if (!(a > 0)) { $('v18MvA').focus(); return toast('Enter the amount'); }
+        if (!to) return toast('Add another payment account first (Settings → payment methods)');
+        v18Trs().push({ id: uid(), date: v18DateOf($('v18MvD').value, true), from, to, amt: a, note: cleanName($('v18MvN').value).slice(0, 60) });
+        save(); toast(`${fmt(a)} moved from ${from} to ${to}`); back();
+      };
+      setTimeout(() => $('v18MvA').focus(), 60);
+    }
+  });
+}
+
+function v18Opening(name, back) {
+  const op = (S.accOpen || {})[name];
+  openModal({
+    title: `Opening balance · ${name}`,
+    back,
+    body: `<div class="field"><label>MONEY IN ${esc(name.toUpperCase())} ON THIS DATE (Rs.)</label><input id="v18OpA" class="big-input" type="text" inputmode="decimal" autocomplete="off" value="${op ? round2(op.amt) : ''}" placeholder="0" /></div>
+      <div class="field"><label>DATE</label><input id="v18OpD" type="date" value="${v18DateVal(op ? op.date : Date.now())}" /></div>
+      <div class="hint">The balance starts from this amount on this date; everything paid in or out after it is added. Older movements are left out of the balance.</div>`,
+    footer: `${op ? '<button class="btn danger" id="v18OpDel">Remove</button>' : ''}<button class="btn grow" id="v18OpNo">Cancel</button><button class="btn grow primary" id="v18OpOk">Save</button>`,
+    onMount: () => {
+      $('v18OpNo').onclick = back;
+      if ($('v18OpDel')) $('v18OpDel').onclick = () => { delete S.accOpen[name]; save(); back(); };
+      $('v18OpOk').onclick = () => {
+        const raw = $('v18OpA').value.trim();
+        if (raw === '' || isNaN(parseFloat(raw.replace(/,/g, '')))) { $('v18OpA').focus(); return toast('Enter the amount'); }
+        S.accOpen = S.accOpen || {};
+        S.accOpen[name] = { amt: round2(num(raw)), date: v18DateOf($('v18OpD').value, false) };
+        save(); toast('Opening balance saved'); back();
+      };
+      setTimeout(() => $('v18OpA').focus(), 60);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- expenses */
+function v18ExpenseForm(back, ex) {
+  let cat = ex ? ex.cat : 'Rent', method = ex ? v18M(ex.method) : 'Cash';
+  openModal({
+    title: ex ? 'Edit expense' : 'Add shop expense',
+    back,
+    body: `<div class="field"><label>AMOUNT (Rs.)</label><input id="v18ExA" class="big-input" type="text" inputmode="decimal" autocomplete="off" value="${ex ? round2(ex.amt) : ''}" placeholder="0" /></div>
+      <div class="field"><label>WHAT FOR</label><div class="chips" id="v18ExC">${V18_EXP_CATS.concat(ex && !V18_EXP_CATS.includes(ex.cat) ? [ex.cat] : []).map(c => `<button type="button" class="chip ${c === cat ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div></div>
+      <div class="field"><label>PAID FROM</label>${methodChips('v18ExM', method)}</div>
+      <div class="two"><div class="field"><label>DATE</label><input id="v18ExD" type="date" value="${v18DateVal(ex ? ex.date : Date.now())}" /></div>
+        <div class="field"><label>NOTE</label><input id="v18ExN" maxlength="80" autocomplete="off" value="${esc(ex ? ex.note || '' : '')}" placeholder="Optional" /></div></div>
+      <div class="hint">Expenses lower the <b>net profit</b> in Reports and come out of the account they were paid from.</div>`,
+    footer: `${ex ? '<button class="btn danger" id="v18ExDel">Delete</button>' : ''}<button class="btn grow" id="v18ExNo">Cancel</button><button class="btn grow primary" id="v18ExOk">Save</button>`,
+    onMount: () => {
+      $('v18ExC').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = b.dataset.c; $('v18ExC').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); };
+      wireMethodChips('v18ExM', m => { if (m) method = m; }, () => v18ExpenseForm(back, ex));
+      $('v18ExNo').onclick = back;
+      if ($('v18ExDel')) $('v18ExDel').onclick = () => confirmDialog('Delete expense?', `${esc(ex.cat)} · ${fmt(ex.amt)}`, 'Delete', () => { S.expenses = v18Exps().filter(x => x !== ex); save(); back(); }, 'danger');
+      $('v18ExOk').onclick = () => {
+        const a = round2(num($('v18ExA').value));
+        if (!(a > 0)) { $('v18ExA').focus(); return toast('Enter the amount'); }
+        const rec = ex || { id: uid() };
+        Object.assign(rec, { amt: a, cat, method, note: cleanName($('v18ExN').value).slice(0, 80), date: v18DateOf($('v18ExD').value, true) });
+        if (!ex) v18Exps().push(rec);
+        save(); toast(ex ? 'Expense updated' : `Expense ${fmt(a)} saved`); back();
+      };
+      setTimeout(() => $('v18ExA').focus(), 60);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- profit details */
+let v18PfTab = 'item';
+function v18Profit(back) {
+  const self = () => v18Profit(back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const R = reportData(from, to);
+  let cost = 0;
+  const cats = new Map();
+  S.history.filter(r => r.date >= from && r.date < to).forEach(r => (r.items || []).forEach(it => {
+    if (it.type === 'SCRAP') return;
+    const q = num(it.qty), tot = num(it.total), c = num(it.cost);
+    if (c > 0) cost += c * q;
+    const nm = it.base || it.name, m = v18Infer(nm), p = m ? m.p : getProduct(nm);
+    const cat = (p && catOf(p)) || 'No category';
+    const x = cats.get(cat) || { name: cat, amt: 0, profit: 0, costed: true };
+    x.amt += tot; if (c > 0) x.profit += tot - c * q; else x.costed = false;
+    cats.set(cat, x);
+  }));
+  cost = round2(cost);
+  const rowsOf = list => list.map(x => `<tr><td>${esc(x.name)}</td><td>${x.qty != null ? fmtQty(x.qty) : x.bills != null ? x.bills + ' bills' : ''}</td><td>${fmt(round2(x.amt))}</td><td class="${x.profit < 0 ? 'neg' : 'pos'}">${x.costed === false ? '—' : fmt(round2(x.profit))}</td></tr>`).join('');
+  const tab = v18PfTab === 'cat' ? rowsOf([...cats.values()].sort((a, b) => b.profit - a.profit))
+    : v18PfTab === 'day' ? rowsOf(R.dayList.map(d => ({ name: fmtDate(d.t, false), bills: d.bills, amt: d.net, profit: d.profit })))
+    : rowsOf(R.top.slice().sort((a, b) => b.profit - a.profit).slice(0, 100));
+  openModal({
+    title: `Profit · ${v18RangeLabel()}`,
+    back,
+    body: `<div class="v18-pl">
+        <div><span>Net sales</span><b>${fmt(R.net)}</b></div>
+        <div><span>Cost of goods sold</span><b>− ${fmt(cost)}</b></div>
+        <div class="sep"><span>Gross profit${R.margin ? ' · ' + R.margin + '%' : ''}</span><b class="ok">${fmt(R.profit)}</b></div>
+        <div><span>Shop expenses</span><b>− ${fmt(R.expenses)}</b></div>
+        <div class="tot"><span>Net profit</span><b class="${R.netProfit < 0 ? 'bad' : 'ok'}">${fmt(R.netProfit)}</b></div></div>
+      ${R.uncosted ? `<div class="v18-warn">⚠ ${R.uncosted} sold line${R.uncosted === 1 ? ' has' : 's have'} no cost price — not counted in profit. Add cost prices in Products (✎).</div>` : ''}
+      <div class="chips v18-vf">${[['item', 'By item'], ['cat', 'By category'], ['day', 'By day']].map(([k, l]) => `<button type="button" class="chip ${v18PfTab === k ? 'on' : ''}" data-pt="${k}">${l}</button>`).join('')}</div>
+      <table class="rep-t items v18-pft"><tr><th>${v18PfTab === 'day' ? 'Date' : v18PfTab === 'cat' ? 'Category' : 'Item'}</th><th>${v18PfTab === 'item' ? 'Qty' : v18PfTab === 'day' ? 'Bills' : ''}</th><th>Sale</th><th>Profit</th></tr>${tab || '<tr><td colspan="4">No sales.</td></tr>'}</table>
+      <div class="sec-title">SHOP EXPENSES (${R.expList.length})</div>
+      ${R.expList.length ? R.expList.map(e => `<div class="row" data-exp="${esc(e.id)}" role="button"><div class="row-main"><div class="row-t">${esc(e.cat || 'Other')}</div><div class="row-s">${esc(fmtDate(e.date))} · ${accIcon(e.method)} ${esc(v18M(e.method))}${e.note ? ' · ' + esc(e.note) : ''}</div></div><div class="row-r"><div class="v18-aamt bad">− ${fmtQty(e.amt)}</div></div></div>`).join('') : '<div class="empty" style="margin:6px 0">No expenses in this period.</div>'}`,
+    footer: `<button class="btn grow" id="v18PfPr">🖨 Print</button><button class="btn grow primary" id="v18PfEx">+ Add expense</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const t = e.target.closest('[data-pt]'); if (t) { v18PfTab = t.dataset.pt; return self(); }
+        const x = e.target.closest('[data-exp]'); if (x) return v18ExpenseForm(self, v18Exps().find(y => y.id === x.dataset.exp));
+      });
+      $('v18PfEx').onclick = () => v18ExpenseForm(self);
+      $('v18PfPr').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(S.shopName || 'SWIFTBILL POS')} — Profit</b><span>${esc(v18RangeLabel())}</span></div>
+        <table class="rep-t"><tr><td>Net sales</td><td>${fmt(R.net)}</td></tr><tr><td>Cost of goods</td><td>${fmt(-cost)}</td></tr><tr><td>Gross profit</td><td>${fmt(R.profit)}</td></tr><tr><td>Expenses</td><td>${fmt(-R.expenses)}</td></tr><tr class="tot"><td>Net profit</td><td>${fmt(R.netProfit)}</td></tr></table>
+        <table class="rep-t items"><tr><th>Name</th><th></th><th>Sale</th><th>Profit</th></tr>${tab}</table></div>`);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- low alert per size / colour, stock screen */
+/** Alert level of one variant (null = no alert). */
+function v18AlertOf(p, o) {
+  if (o.k.startsWith('s:')) { const s = (p.sizes || []).find(x => x.n === o.s); return s && s.a != null ? num(s.a) : null; }
+  if (o.k.startsWith('m:')) return p.malert != null ? num(p.malert) : null;
+  return isTracked(p) ? num(p.minStock) : null;
+}
+/** Variants (or the product itself) that are low / out: [{ o, stock, out }] */
+function v18LowList(p) {
+  const vt = vtOf(p);
+  if (vt !== 'sizes' && vt !== 'matrix') return isTracked(p) && (p.stock <= 0 || isLow(p)) ? [{ o: v18Opts(p)[0], stock: p.stock, out: p.stock <= 0 }] : [];
+  return v18Opts(p).filter(o => o.stock != null).map(o => ({ o, stock: o.stock, out: o.stock <= 0, a: v18AlertOf(p, o) }))
+    .filter(x => x.out || (x.a != null && x.stock <= x.a));
+}
+const v18NeedsStock = p => isLow(p) || v18LowList(p).length > 0;
+
+const v18Badge0 = renderStockBadge;
+renderStockBadge = function () {
+  v18Badge0.apply(this, arguments);
+  const dot = $('lowDot');
+  if (!dot) return;
+  const n = S.products.filter(v18NeedsStock).length;
+  dot.textContent = n > 99 ? '99+' : String(n);
+  dot.classList.toggle('hidden', !n);
+  const nav = document.querySelector('.bnav [data-nav="products"] .nav-dot');
+  if (nav) { nav.textContent = dot.textContent; nav.classList.toggle('hidden', !n); }
+};
+const v18LowAlert0 = lowStockAlert;
+lowStockAlert = function (moved) {
+  v18LowAlert0.apply(this, arguments);
+  if (!moved) return;
+  const hits = [];
+  moved.forEach(([id, , k]) => {
+    if (!k) return;
+    const p = productById(id); if (!p) return;
+    const x = v18LowList(p).find(y => y.o.k === k);
+    if (x) hits.push(`${p.name} · ${x.o.label} (${fmtQty(x.stock)})`);
+  });
+  if (hits.length) setTimeout(() => toast('⚠ Low stock: ' + hits.slice(0, 3).join(', ') + (hits.length > 3 ? ` +${hits.length - 3} more` : '') + ' — see Products → 📦 Stock'), 1400);
+};
+
+let v18StF = 'low', v18StQ = '';
+function v18Stock(back) {
+  const self = () => v18Stock(back);
+  const q = v18StQ.toLowerCase();
+  const tracked = S.products.filter(p => isTracked(p) || v18Opts(p).some(o => o.stock != null));
+  const nLow = tracked.filter(v18NeedsStock).length, nOut = tracked.filter(p => v18LowList(p).some(x => x.out) || (isTracked(p) && p.stock <= 0)).length;
+  const list = tracked.filter(p => {
+    if (v18StF === 'low' && !v18NeedsStock(p)) return false;
+    if (v18StF === 'out' && !(v18LowList(p).some(x => x.out) || (isTracked(p) && p.stock <= 0))) return false;
+    if (!q) return true;
+    return p.key.includes(q) || v18Opts(p).some(o => o.label && o.label.toLowerCase().includes(q));
+  }).sort((a, b) => (v18NeedsStock(b) - v18NeedsStock(a)) || a.name.localeCompare(b.name));
+  const vrow = (p, o, st, low, out) => `<div class="v18-sv ${out ? 'out' : low ? 'low' : ''}"><span>${esc(o.label)}</span>${out ? '<em>OUT</em>' : low ? '<em>LOW</em>' : ''}<b>${fmtQty(st)}</b></div>`;
+  const body = list.map(p => {
+    const vt = vtOf(p), low = v18LowList(p);
+    const sub = vt === 'matrix' ? `Colour × Size · total ${fmtQty(p.stock || 0)}` : vt === 'sizes' ? `Sizes · total ${fmtQty(p.stock || 0)}`
+      : vt === 'units' ? `${fmtQty(p.stock)} ${esc((p.baseUnit || 'pcs').toLowerCase())}${(p.packs || []).length ? ' = ' + (p.packs || []).map(u => Math.floor(p.stock / (num(u.q) || 1)) + ' ' + esc(u.n.toLowerCase())).join(' / ') : ''}` : `Stock ${fmtQty(p.stock)} · alert at ${fmtQty(p.minStock)}`;
+    let vars = '';
+    if (vt === 'sizes' || vt === 'matrix') {
+      const opts = v18Opts(p).filter(o => o.stock != null && (!q || p.key.includes(q) || o.label.toLowerCase().includes(q)));
+      const show = v18StF === 'all' ? opts : opts.filter(o => low.some(x => x.o.k === o.k));
+      vars = show.map(o => { const x = low.find(y => y.o.k === o.k); return vrow(p, o, o.stock, !!x && !x.out, !!x && x.out); }).join('');
+    }
+    const n = low.length;
+    return `<div class="v18-sp" data-pk="${esc(p.key)}" role="button" tabindex="0"><div class="v18-sph"><div class="row-main"><div class="row-t">${esc(p.name)}</div><div class="row-s">${sub}</div></div>
+      ${n ? `<span class="tag credit">${vt === 'sizes' || vt === 'matrix' ? n + ' low' : (p.stock <= 0 ? 'OUT' : 'LOW')}</span>` : '<span class="tag pay">OK</span>'}</div>${vars}</div>`;
+  }).join('');
+  openModal({
+    title: '📦 Stock',
+    back,
+    body: `<input class="search" id="v18StQ" type="search" placeholder="Search product, colour or size…" autocomplete="off" value="${esc(v18StQ)}" />
+      <div class="chips v18-vf">${[['low', `Low & out ${nLow}`], ['out', `Out ${nOut}`], ['all', `All ${tracked.length}`]].map(([k, l]) => `<button type="button" class="chip ${v18StF === k ? 'on' : ''}" data-sf="${k}">${l}</button>`).join('')}</div>
+      ${list.length ? body : `<div class="empty">${v18StF === 'all' ? 'No product has stock counted yet.<br>Enter stock in a product (✎).' : '✅ Nothing is low on stock.'}</div>`}
+      <div class="hint">Low = at or below the alert set for that product, size or colour (✎ → Alert at). Tap a product to change its stock.</div>`,
+    footer: `<button class="btn grow" id="v18StPr">📄 Stock report</button><button class="btn grow primary" id="v18StV">🛒 Order from vendors</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const f = e.target.closest('[data-sf]'); if (f) { v18StF = f.dataset.sf; return self(); }
+        const p = e.target.closest('[data-pk]'); if (p) { const pr = S.products.find(x => x.key === p.dataset.pk); if (pr) return openProductForm(pr, { back: self }); }
+      });
+      let tm;
+      $('v18StQ').addEventListener('input', e => { v18StQ = e.target.value; clearTimeout(tm); tm = setTimeout(() => { self(); const f = $('v18StQ'); if (f) { f.focus(); f.setSelectionRange(f.value.length, f.value.length); } }, 350); });
+      $('v18StV').onclick = () => openVendors();
+      $('v18StPr').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(S.shopName || 'SWIFTBILL POS')} — Stock</b><span>${esc(fmtDate(Date.now()))}</span></div>
+        <table class="rep-t items"><tr><th>Product / variant</th><th>Left</th><th></th></tr>${tracked.slice().sort((a, b) => a.name.localeCompare(b.name)).map(p => {
+          const vt = vtOf(p), low = v18LowList(p);
+          if (vt === 'sizes' || vt === 'matrix') return `<tr><td><b>${esc(p.name)}</b></td><td><b>${fmtQty(p.stock || 0)}</b></td><td></td></tr>` + v18Opts(p).filter(o => o.stock != null).map(o => { const x = low.find(y => y.o.k === o.k); return `<tr><td>&nbsp;&nbsp;${esc(o.label)}</td><td>${fmtQty(o.stock)}</td><td>${x ? (x.out ? 'OUT' : 'LOW') : ''}</td></tr>`; }).join('');
+          return `<tr><td>${esc(p.name)}</td><td>${fmtQty(p.stock)}</td><td>${low.length ? (p.stock <= 0 ? 'OUT' : 'LOW') : ''}</td></tr>`;
+        }).join('')}</table></div>`);
+    }
+  });
+}
+
+/* Products page: 📦 Stock button */
+const v18POS0 = openProductPOS;
+openProductPOS = function () {
+  v18POS0.apply(this, arguments);
+  if (!$('ppDone') || $('ppStock')) return;
+  const n = S.products.filter(v18NeedsStock).length;
+  $('ppDone').insertAdjacentHTML('beforebegin', `<button class="btn f2" id="ppStock">📦 Stock${n ? ` · ⚠ ${n}` : ''}</button>`);
+  $('ppStock').onclick = () => v18Stock(() => openProductPOS());
+};
+
+/* ---------------------------------------------------------------- barcode per colour / size */
+function v18VarByCode(code) {
+  code = cleanCode(code);
+  if (!code) return null;
+  for (const p of S.products) {
+    if (!p.vbc || !vtOf(p)) continue;
+    const k = Object.keys(p.vbc).find(x => sameCode(p.vbc[x], code));
+    if (k) { const o = v18Opts(p).find(x => x.k === k); if (o) return { p, o }; }
+  }
+  return null;
+}
+function v18NewCode() {
+  for (let i = 0; i < 1000; i++) { const c = generateBarcode(); if (!v18VarByCode(c)) return c; }
+  return generateBarcode();
+}
+/** Label screen for a set of products: plain ones use their own barcode, size / colour ones get one per variant. */
+function v18Labels(list, back) {
+  const rows = [];
+  list.forEach(p => {
+    const vt = vtOf(p);
+    if (vt === 'sizes' || vt === 'matrix') v18Opts(p).forEach(o => rows.push({ p, o, code: (p.vbc || {})[o.k] || '', stock: o.stock }));
+    else rows.push({ p, o: null, code: p.barcode || '', stock: isTracked(p) ? p.stock : null });
+  });
+  const copies = rows.map(() => 1);
+  openModal({
+    title: `Barcode labels · ${list.length} product${list.length === 1 ? '' : 's'}`,
+    back,
+    body: `<div class="chips v18-vf"><button type="button" class="chip on" data-cp="1">1 each</button><button type="button" class="chip" data-cp="stock">Copies = stock</button><button type="button" class="chip" data-cp="0">None</button></div>
+      <div id="v18LbL">${rows.map((r, i) => `<div class="row ord-row"><div class="row-main"><div class="row-t">${esc(r.o ? v18LineName(r.p, r.o) : r.p.name)}</div>
+        <div class="row-s">${r.code ? '▮▯▮ ' + esc(r.code) : '<span class="recv">No code yet — made when you print</span>'}${r.stock != null ? ' · stock ' + fmtQty(r.stock) : ''}</div></div>
+        <input class="ord-qty" data-li="${i}" type="text" inputmode="numeric" autocomplete="off" value="1" aria-label="Labels" /></div>`).join('')}</div>
+      <div class="hint">Each colour / size gets its own barcode. Scanning it on the bill adds exactly that colour and size. Label size and what to show: Products → 🏷 Labels → ⚙ settings.</div>`,
+    footerClass: 'wrap',
+    footer: `${btPrintButtonHTML('v18LbBt')}${wifiPrintButtonHTML('v18LbWifi')}<button class="btn primary full" id="v18LbPr">🖨 Print labels</button>`,
+    onMount: () => {
+      const sync = () => document.querySelectorAll('#v18LbL [data-li]').forEach(x => { x.value = copies[+x.dataset.li]; });
+      $('mBody').addEventListener('click', e => {
+        const c = e.target.closest('[data-cp]'); if (!c) return;
+        rows.forEach((r, i) => { copies[i] = c.dataset.cp === 'stock' ? Math.max(0, Math.floor(num(r.stock))) : num(c.dataset.cp); });
+        $('mBody').querySelectorAll('[data-cp]').forEach(x => x.classList.toggle('on', x === c)); sync();
+      });
+      $('v18LbL').addEventListener('input', e => { const x = e.target.closest('[data-li]'); if (x) copies[+x.dataset.li] = Math.min(500, Math.max(0, parseInt(x.value, 10) || 0)); });
+      const jobs = () => {
+        const out = []; let made = 0;
+        rows.forEach((r, i) => {
+          if (!(copies[i] > 0)) return;
+          if (r.o) {
+            r.p.vbc = r.p.vbc || {};
+            if (!r.p.vbc[r.o.k]) { r.p.vbc[r.o.k] = v18NewCode(); made++; }
+            out.push({ p: { key: r.p.key + '~' + r.o.k, name: v18LineName(r.p, r.o), rate: r.o.rate, barcode: r.p.vbc[r.o.k], category: r.p.category }, copies: copies[i] });
+          } else {
+            if (!r.p.barcode) { r.p.barcode = generateBarcode(); r.p.updatedAt = Date.now(); made++; }
+            out.push({ p: r.p, copies: copies[i] });
+          }
+        });
+        if (made) { save(); toast(`${made} new barcode${made > 1 ? 's' : ''} created`); }
+        if (!out.length) toast('Enter the number of labels first');
+        return out.length ? out : null;
+      };
+      const cfg = labelCfg();
+      $('v18LbPr').onclick = () => { const j = jobs(); if (j) printLabelPages(j, cfg); };
+      if ($('v18LbBt')) $('v18LbBt').onclick = () => { const j = jobs(); if (j) sendBluetoothPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, btJobOpts(), cfg), 'Barcode labels'); };
+      if ($('v18LbWifi')) $('v18LbWifi').onclick = () => { const j = jobs(); if (j) sendDirectPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, { cols: ESCPOS_COLS, cut: true }, cfg), 'Barcode labels', S.printerHost, S.printerPort); };
+    }
+  });
+}
+
+/* scanning a colour / size barcode adds exactly that variant */
+function v18ScanVariant(code) {
+  const m = v18VarByCode(code);
+  if (!m) return null;
+  const qty = v18AddLine(m.p, m.o, 1, v18DocOn(S.current));
+  return { name: v18LineName(m.p, m.o), qty, rate: v18DocOn(S.current) ? m.o.cost : m.o.rate };
+}
+const v18OpenScanner0 = openScanner;
+openScanner = function (opts) {
+  if (opts && opts.title === 'Scan to bill' && typeof opts.onCode === 'function') {
+    const on0 = opts.onCode;
+    opts = Object.assign({}, opts, { onCode: (code, api) => {
+      const r = v18ScanVariant(code);
+      if (!r) return on0(code, api);
+      const t = calcTotals(S.current);
+      api.status(`✅ <b>${esc(r.name)}</b> × ${fmtQty(r.qty)} · ${fmt(r.rate)}<br><span class="muted">Bill: ${S.current.items.length} items · ${fmt(t.net)} · move the camera to the next item</span>`);
+      if (modalOpen() && $('ppGrid')) $('ppGrid').dispatchEvent(new Event('sb-refresh'));
+    } });
+  }
+  return v18OpenScanner0.call(this, opts);
+};
+/* handheld scanner / search boxes (Enter): runs before the app's own key handler */
+const v18Kb = { buf: '', at: 0, fast: true };
+function v18KeyScan(e) {
+  if (CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
+  const now = performance.now();
+  if (e.key === 'Enter') {
+    const id = e.target && e.target.id;
+    let code = '';
+    if (id === 'ppSearch' || id === 'padSearch') code = e.target.value;
+    else if (v18Kb.buf.length >= 6 && v18Kb.fast) code = v18Kb.buf;
+    v18Kb.buf = '';
+    if (!code || !v18VarByCode(code)) return;
+    const tag = (e.target.tagName || '').toLowerCase();
+    if (!id || !['ppSearch', 'padSearch', 'noteInput'].includes(id)) { if (tag === 'input' || tag === 'textarea' || modalOpen()) return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (id === 'ppSearch' || id === 'padSearch' || id === 'noteInput') { e.target.value = ''; if (id === 'ppSearch') posView.q = ''; if (id === 'padSearch') padView.q = ''; }
+    else { calc.expr = ''; renderDisplay(); }
+    const r = v18ScanVariant(code);
+    if (r) toast(`Scanned: ${r.name} × ${fmtQty(r.qty)}`);
+    if ($('ppGrid')) $('ppGrid').dispatchEvent(new Event('sb-refresh'));
+    return;
+  }
+  if (e.key && e.key.length === 1) {
+    v18Kb.fast = v18Kb.buf ? v18Kb.fast && now - v18Kb.at < 45 : true;
+    v18Kb.buf = (now - v18Kb.at > 300 ? '' : v18Kb.buf) + e.key;
+    if (v18Kb.buf.length === 1) v18Kb.fast = true;
+    v18Kb.at = now;
+  }
+}
+
+/* product form: 🏷 Label opens per-variant labels for size / colour products */
+const v18ProductForm1 = openProductForm;
+openProductForm = function (p, opts = {}) {
+  v18ProductForm1.apply(this, arguments);
+  if (p && $('pfLabel') && (vtOf(p) === 'sizes' || vtOf(p) === 'matrix')) $('pfLabel').onclick = () => v18Labels([p], () => openProductForm(p, opts));
+};
 
 /* =====================================================================
    15. BOOT
