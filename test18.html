@@ -1597,6 +1597,119 @@
   body[data-look="multani"]:not(.classic) .k.add { box-shadow: 0 4px 0 #1b7678, 0 10px 18px -8px rgba(43,163,166,.7); }
   body[data-look="multani"]:not(.classic) .k.x, body[data-look="multani"]:not(.classic) .k.eq { color: #137a7d; background: #e3f4f4; }
 
+
+  /* ---------- 1.8.0 colour designs (same build as Multani blue) ---------- */
+  body[data-look="emerald"]:not(.classic) {
+    --sf-bg: #f2f8f5; --sf-card: #ffffff; --sf-top: #ffffff;
+    --sf-hi: rgba(255,255,255,.9); --sf-sh: rgba(18,104,74,0.16);
+    --line: #d3e4dc; --ink: #093427; --ink2: #0f583f; --muted: #4c6e6d;
+    --ac-grad: linear-gradient(135deg, #2e7a60 0%, #12684a 100%);
+    --ac-glow: 0 8px 18px -8px rgba(18,104,74,0.75); --ac-ring: rgba(232,185,49,0.55);
+    --bz-num: 'BZ Archivo', system-ui, sans-serif; --bz-tq: #e8b931;
+  }
+  body[data-look="emerald"]:not(.classic) .hdr {
+    background:
+      radial-gradient(circle at 50% 50%, #e8b931 0 2.6px, transparent 3.2px) 0 0/22px 22px,
+      radial-gradient(circle at 0 0, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px) 0 0/22px 22px,
+      linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(-45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(160deg, #12684a, #0b3d2e);
+    box-shadow: 0 14px 26px -14px rgba(11,61,46,0.8);
+  }
+  body[data-look="emerald"]:not(.classic) .logo { color: #12684a; }
+  body[data-look="emerald"]:not(.classic) .k.add, body[data-look="emerald"]:not(.classic) .pg-q, body[data-look="emerald"]:not(.classic) .badge { background: linear-gradient(#ebc450, #d5aa2d); color: #1b1300; }
+  body[data-look="emerald"]:not(.classic) .k.add { box-shadow: 0 4px 0 #977820, 0 10px 18px -8px rgba(232,185,49,0.7); }
+  body[data-look="emerald"]:not(.classic) .k.x, body[data-look="emerald"]:not(.classic) .k.eq { color: #12684a; background: #e8f2ec; }
+  body[data-look="emerald"] { --bz-ac: #12684a; --bz-on: #fff; --bz-ac2: #e8b931; }
+  body[data-look="plum"]:not(.classic) {
+    --sf-bg: #f7f4fb; --sf-card: #ffffff; --sf-top: #ffffff;
+    --sf-hi: rgba(255,255,255,.9); --sf-sh: rgba(91,42,134,0.16);
+    --line: #e2d8ec; --ink: #27113c; --ink2: #4d2472; --muted: #655982;
+    --ac-grad: linear-gradient(135deg, #6f4495 0%, #5b2a86 100%);
+    --ac-glow: 0 8px 18px -8px rgba(91,42,134,0.75); --ac-ring: rgba(242,154,194,0.55);
+    --bz-num: 'BZ Archivo', system-ui, sans-serif; --bz-tq: #d6336c;
+  }
+  body[data-look="plum"]:not(.classic) .hdr {
+    background:
+      radial-gradient(circle at 50% 50%, #f29ac2 0 2.6px, transparent 3.2px) 0 0/22px 22px,
+      radial-gradient(circle at 0 0, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px) 0 0/22px 22px,
+      linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(-45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(160deg, #5b2a86, #2e1446);
+    box-shadow: 0 14px 26px -14px rgba(46,20,70,0.8);
+  }
+  body[data-look="plum"]:not(.classic) .logo { color: #5b2a86; }
+  body[data-look="plum"]:not(.classic) .k.add, body[data-look="plum"]:not(.classic) .pg-q, body[data-look="plum"]:not(.classic) .badge { background: linear-gradient(#dc5282, #c52f63); color: #ffffff; }
+  body[data-look="plum"]:not(.classic) .k.add { box-shadow: 0 4px 0 #8b2146, 0 10px 18px -8px rgba(214,51,108,0.7); }
+  body[data-look="plum"]:not(.classic) .k.x, body[data-look="plum"]:not(.classic) .k.eq { color: #5b2a86; background: #f1ebf7; }
+  body[data-look="plum"] { --bz-ac: #5b2a86; --bz-on: #fff; --bz-ac2: #d6336c; }
+  body[data-look="maroon"]:not(.classic) {
+    --sf-bg: #faf5f5; --sf-card: #ffffff; --sf-top: #ffffff;
+    --sf-hi: rgba(255,255,255,.9); --sf-sh: rgba(127,29,45,0.16);
+    --line: #ead7d9; --ink: #3f0d18; --ink2: #6c1926; --muted: #725463;
+    --ac-grad: linear-gradient(135deg, #8e3846 0%, #7f1d2d 100%);
+    --ac-glow: 0 8px 18px -8px rgba(127,29,45,0.75); --ac-ring: rgba(233,180,76,0.55);
+    --bz-num: 'BZ Archivo', system-ui, sans-serif; --bz-tq: #e9b44c;
+  }
+  body[data-look="maroon"]:not(.classic) .hdr {
+    background:
+      radial-gradient(circle at 50% 50%, #e9b44c 0 2.6px, transparent 3.2px) 0 0/22px 22px,
+      radial-gradient(circle at 0 0, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px) 0 0/22px 22px,
+      linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(-45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(160deg, #7f1d2d, #4a0f1c);
+    box-shadow: 0 14px 26px -14px rgba(74,15,28,0.8);
+  }
+  body[data-look="maroon"]:not(.classic) .logo { color: #7f1d2d; }
+  body[data-look="maroon"]:not(.classic) .k.add, body[data-look="maroon"]:not(.classic) .pg-q, body[data-look="maroon"]:not(.classic) .badge { background: linear-gradient(#ecbf67, #d6a646); color: #2a1600; }
+  body[data-look="maroon"]:not(.classic) .k.add { box-shadow: 0 4px 0 #977531, 0 10px 18px -8px rgba(233,180,76,0.7); }
+  body[data-look="maroon"]:not(.classic) .k.x, body[data-look="maroon"]:not(.classic) .k.eq { color: #7f1d2d; background: #f6ecec; }
+  body[data-look="maroon"] { --bz-ac: #7f1d2d; --bz-on: #fff; --bz-ac2: #e9b44c; }
+  body[data-look="ocean"]:not(.classic) {
+    --sf-bg: #f1f8f8; --sf-card: #ffffff; --sf-top: #ffffff;
+    --sf-hi: rgba(255,255,255,.9); --sf-sh: rgba(14,110,126,0.16);
+    --line: #d0e5e7; --ink: #05323b; --ink2: #0c5e6b; --muted: #4a717f;
+    --ac-grad: linear-gradient(135deg, #2b7f8d 0%, #0e6e7e 100%);
+    --ac-glow: 0 8px 18px -8px rgba(14,110,126,0.75); --ac-ring: rgba(255,183,3,0.55);
+    --bz-num: 'BZ Archivo', system-ui, sans-serif; --bz-tq: #fb8500;
+  }
+  body[data-look="ocean"]:not(.classic) .hdr {
+    background:
+      radial-gradient(circle at 50% 50%, #ffb703 0 2.6px, transparent 3.2px) 0 0/22px 22px,
+      radial-gradient(circle at 0 0, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px) 0 0/22px 22px,
+      linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(-45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(160deg, #0e6e7e, #063b45);
+    box-shadow: 0 14px 26px -14px rgba(6,59,69,0.8);
+  }
+  body[data-look="ocean"]:not(.classic) .logo { color: #0e6e7e; }
+  body[data-look="ocean"]:not(.classic) .k.add, body[data-look="ocean"]:not(.classic) .pg-q, body[data-look="ocean"]:not(.classic) .badge { background: linear-gradient(#fc9726, #e77a00); color: #ffffff; }
+  body[data-look="ocean"]:not(.classic) .k.add { box-shadow: 0 4px 0 #a35600, 0 10px 18px -8px rgba(251,133,0,0.7); }
+  body[data-look="ocean"]:not(.classic) .k.x, body[data-look="ocean"]:not(.classic) .k.eq { color: #0e6e7e; background: #e6f2f3; }
+  body[data-look="ocean"] { --bz-ac: #0e6e7e; --bz-on: #fff; --bz-ac2: #fb8500; }
+  body[data-look="slate"]:not(.classic) {
+    --sf-bg: #f6f7f9; --sf-card: #ffffff; --sf-top: #ffffff;
+    --sf-hi: rgba(255,255,255,.9); --sf-sh: rgba(31,42,61,0.16);
+    --line: #d9dce2; --ink: #0e1421; --ink2: #1a2434; --muted: #505969;
+    --ac-grad: linear-gradient(135deg, #3a4454 0%, #1f2a3d 100%);
+    --ac-glow: 0 8px 18px -8px rgba(31,42,61,0.75); --ac-ring: rgba(245,158,11,0.55);
+    --bz-num: 'BZ Archivo', system-ui, sans-serif; --bz-tq: #f59e0b;
+  }
+  body[data-look="slate"]:not(.classic) .hdr {
+    background:
+      radial-gradient(circle at 50% 50%, #f59e0b 0 2.6px, transparent 3.2px) 0 0/22px 22px,
+      radial-gradient(circle at 0 0, rgba(255,255,255,.5) 0 1.6px, transparent 2.2px) 0 0/22px 22px,
+      linear-gradient(45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(-45deg, rgba(255,255,255,.07) 25%, transparent 25% 75%, rgba(255,255,255,.07) 75%) 0 0/22px 22px,
+      linear-gradient(160deg, #1f2a3d, #111827);
+    box-shadow: 0 14px 26px -14px rgba(17,24,39,0.8);
+  }
+  body[data-look="slate"]:not(.classic) .logo { color: #1f2a3d; }
+  body[data-look="slate"]:not(.classic) .k.add, body[data-look="slate"]:not(.classic) .pg-q, body[data-look="slate"]:not(.classic) .badge { background: linear-gradient(#f6ad30, #e1910a); color: #1a1200; }
+  body[data-look="slate"]:not(.classic) .k.add { box-shadow: 0 4px 0 #9f6707, 0 10px 18px -8px rgba(245,158,11,0.7); }
+  body[data-look="slate"]:not(.classic) .k.x, body[data-look="slate"]:not(.classic) .k.eq { color: #1f2a3d; background: #eef0f4; }
+  body[data-look="slate"] { --bz-ac: #1f2a3d; --bz-on: #fff; --bz-ac2: #f59e0b; }
+
   /* ---------- Counter board: night counter, amber LED total ---------- */
   body[data-look="counter"]:not(.classic) {
     --sf-bg: #0f2a30; --sf-card: #163840; --sf-top: #1b414a;
@@ -1686,7 +1799,7 @@
   }
 
   /* Settings → App design picker */
-  .look-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
+  .look-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 6px; }
   .look-op { border-radius: 14px; border: 2px solid var(--line); padding: 0 0 6px; font-size: 11.5px; font-weight: 800; color: var(--ink2); text-align: center; overflow: hidden; background: var(--sf-top, #fff); }
   .look-op.on { border-color: var(--g3); box-shadow: 0 8px 16px -10px rgba(0,0,0,.45); transform: translateY(-2px); }
   .look-op i { display: block; height: 46px; margin-bottom: 5px; position: relative; }
@@ -2146,6 +2259,7 @@
   try {
     var t = JSON.parse(localStorage.getItem('bz_boot_theme') || 'null');
     if (!t || !t.css) return;
+    if (t.look === 'counter' || t.classic || !t.look) return;   /* 1.8: removed designs -> Multani blue once the app loads */
     var st = document.createElement('style'); st.id = 'themeVars'; st.textContent = t.css; document.head.appendChild(st);
     if (t.dark) document.body.classList.add('dark');
     if (t.classic) document.body.classList.add('classic');
@@ -7676,12 +7790,17 @@ const THEMES = [
 /* 1.7.0 app designs (Settings → App design). '' = Current: the 1.6 look, unchanged. */
 const LOOKS = {
   multani: { name: 'Multani blue', c: ['#142a63', '#1f3c88', '#2a4fa8', '#2a4fa8', '#e3f4f4'], dark: false, pv: 'radial-gradient(circle,#2ba3a6 0 2px,transparent 2.6px) 0 0/12px 12px,#1f3c88', bar: '#fff' },
-  counter: { name: 'Counter board', c: ['#07181b', '#b27814', '#d9961f', '#f4b03e', '#23403a'], dark: true, pv: '#0f2a30', bar: '#f4b03e' },
+  emerald: { name: 'Emerald bazaar', c: ['#0b3d2e', '#12684a', '#2e7a60', '#2e7a60', '#e8f2ec'], dark: false, pv: 'radial-gradient(circle,#e8b931 0 2px,transparent 2.6px) 0 0/12px 12px,#12684a', bar: '#e8b931' },
+  plum: { name: 'Royal plum', c: ['#2e1446', '#5b2a86', '#6f4495', '#6f4495', '#f1ebf7'], dark: false, pv: 'radial-gradient(circle,#f29ac2 0 2px,transparent 2.6px) 0 0/12px 12px,#5b2a86', bar: '#d6336c' },
+  maroon: { name: 'Peshawar maroon', c: ['#4a0f1c', '#7f1d2d', '#8e3846', '#8e3846', '#f6ecec'], dark: false, pv: 'radial-gradient(circle,#e9b44c 0 2px,transparent 2.6px) 0 0/12px 12px,#7f1d2d', bar: '#e9b44c' },
+  ocean: { name: 'Ocean teal', c: ['#063b45', '#0e6e7e', '#2b7f8d', '#2b7f8d', '#e6f2f3'], dark: false, pv: 'radial-gradient(circle,#ffb703 0 2px,transparent 2.6px) 0 0/12px 12px,#0e6e7e', bar: '#fb8500' },
+  slate: { name: 'Slate & saffron', c: ['#111827', '#1f2a3d', '#3a4454', '#3a4454', '#eef0f4'], dark: false, pv: 'radial-gradient(circle,#f59e0b 0 2px,transparent 2.6px) 0 0/12px 12px,#1f2a3d', bar: '#f59e0b' },
   khata:   { name: 'Khata', c: ['#060d1c', '#14213d', '#24345c', '#2b3d6b', '#eef1f8'], dark: false, pv: 'linear-gradient(90deg,transparent 12px,#c8102e 12px 13.5px,transparent 13.5px),repeating-linear-gradient(#fbfbf8 0 10px,#c9d6ea 10px 11px)', bar: '#14213d' }
 };
-function curLook() { return !S.classicUI && LOOKS[S.look] ? S.look : ''; }
+function curLook() { return LOOKS[S.look] ? S.look : 'multani'; }
 function applyTheme() {
   const t = THEMES.find(x => x.id === S.theme) || THEMES[0];
+  if (S.classicUI) S.classicUI = false;            // 1.8: the old plain design was removed
   const lk = curLook(), c = lk ? LOOKS[lk].c : t.c;
   let st = document.getElementById('themeVars');
   if (!st) { st = document.createElement('style'); st.id = 'themeVars'; document.head.appendChild(st); }
@@ -7699,41 +7818,23 @@ function applyTheme() {
 }
 
 function themeSettingsHTML() {
-  const lk = S.look && LOOKS[S.look] ? S.look : '', tc = (THEMES.find(x => x.id === S.theme) || THEMES[0]).c;
+  const lk = curLook();
   return `<div class="sec-title">APP DESIGN</div>
     <div class="look-grid" id="sLook">
-      <button type="button" class="look-op ${lk ? '' : 'on'}" data-look=""><i style="background:linear-gradient(135deg,${tc[3]},${tc[1]})"><b style="background:#fff"></b></i>Current</button>
       ${Object.entries(LOOKS).map(([id, L]) => `<button type="button" class="look-op ${lk === id ? 'on' : ''}" data-look="${id}"><i style="background:${L.pv}"><b style="background:${L.bar}"></b></i>${L.name}</button>`).join('')}
     </div>
-    <div class="hint" style="margin-bottom:10px">Only the look changes. Bills, khata, stock, slips and PDFs stay the same.</div>
-    <div class="sec-title">THEME COLOUR <small style="font-weight:600;letter-spacing:0;text-transform:none">(for the Current design)</small></div>
-    <div class="theme-grid" id="sTheme">${THEMES.map(t => `
-      <button type="button" class="theme-sw ${(S.theme || THEMES[0].id) === t.id ? 'on' : ''}" data-theme="${t.id}"
-        style="--a:${t.c[1]};--b:${t.c[3]}" aria-label="${t.name}"><i></i><span>${t.name}</span></button>`).join('')}
-    </div>
-    <label class="sw-row"><input type="checkbox" id="sDark" ${S.dark ? 'checked' : ''}/> <span>🌙 Dark mode</span></label>
-    <label class="sw-row"><input type="checkbox" id="sClassic" ${S.classicUI ? 'checked' : ''}/> <span>Classic design (old look)</span></label>`;
+    <div class="hint" style="margin-bottom:10px">Only the look changes. Bills, khata, stock, slips and PDFs stay the same.</div>`;
 }
 function wireThemeSettings() {
-  const box = $('sTheme');
-  if (!box) return;
   const lb = $('sLook');
-  if (lb) lb.addEventListener('click', e => {
+  if (!lb) return;
+  lb.addEventListener('click', e => {
     const b = e.target.closest('[data-look]');
-    if (!b) return;
-    S.look = b.dataset.look || undefined;
-    if (S.look && S.classicUI) { S.classicUI = false; if ($('sClassic')) $('sClassic').checked = false; }
+    if (!b || !LOOKS[b.dataset.look]) return;
+    S.look = b.dataset.look; S.classicUI = false;
     save(); applyTheme();
     lb.querySelectorAll('[data-look]').forEach(x => x.classList.toggle('on', x === b));
   });
-  box.addEventListener('click', e => {
-    const b = e.target.closest('[data-theme]');
-    if (!b) return;
-    S.theme = b.dataset.theme; save(); applyTheme();
-    box.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('on', x === b));
-  });
-  $('sDark').onchange = e => { S.dark = e.target.checked; save(); applyTheme(); };
-  $('sClassic').onchange = e => { S.classicUI = e.target.checked; save(); applyTheme(); };
 }
 
 /* ---------------------------------------------------------------- price lists */
