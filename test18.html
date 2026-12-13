@@ -2250,6 +2250,174 @@
   .v18-sv.out em { background: var(--red, #dc2626); } .v18-sv.out b { color: var(--red, #dc2626); } .v18-sv.low b { color: #b45309; }
   .v18-sv.low { background: #fff7e6; } .v18-sv.out { background: #fdecec; }
   .v18-t input.v18-lowin { background: #fdecec; border-color: #e08a8a; color: #b42318; }
+
+/* 1.8.0 two printers: "Prints on" line above the label print buttons */
+.v18-pon { flex: 1 0 100%; display: flex; align-items: center; gap: 10px; border: 1.5px solid var(--g3, #2563eb); border-radius: 14px; padding: 8px 10px; background: var(--sf-card, #fff); }
+.v18-pon > span { font-size: 22px; }
+.v18-pon .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.v18-pon small { font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+.v18-pon b { font-size: 14px; }
+.v18-pon em { font-style: normal; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- 1.9.0: cost while billing ---------- */
+  .item .v19-cost { display: none; }
+  .item.v19c .v19-cost { display: inline-flex; align-items: center; gap: 5px; justify-self: start; margin: 3px 0 0 4px; padding: 2px 8px; border-radius: 8px;
+    background: color-mix(in srgb, var(--muted, #6b7689) 12%, transparent); color: var(--muted, #6b7689); font: 600 11.5px/1.4 system-ui, -apple-system, Roboto, sans-serif; letter-spacing: 0; border: 0; cursor: pointer; }
+  .item.v19c .v19-cost b { color: var(--ink, #0f1e3d); letter-spacing: .08em; font-weight: 800; }
+  .item.v19c .v19-cost em { font-style: normal; color: #c62828; font-weight: 800; }
+  .item.v19c .v19-cost .v19-pf { color: #2e7d32; font-weight: 800; }
+  .v19-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; background: #2e7d32; }
+  .v19-dot.low { background: #d69e2e; } .v19-dot.bad { background: #c62828; }
+  body[data-look] .item.v19c { grid-template-areas: "b n q t m" "b s q t m" "b c c c c"; }
+  body[data-look] .item.v19c.open { grid-template-areas: "b n q t m" "b s q t m" "b c c c c" ". r d o x"; }
+  body[data-look] .item.v19c .v19-cost { grid-area: c; }
+  body:not([data-look]) .item.v19c .v19-cost { margin: 6px 0 0; }
+  .v19-seg { display: flex; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--sf-card, #fff); margin-bottom: 8px; }
+  .v19-seg button { flex: 1; min-height: 40px; border: 0; background: transparent; font-weight: 700; font-size: 13px; line-height: 1.2; font-family: inherit; color: var(--muted); padding: 4px 6px; }
+  .v19-seg button.on { background: var(--g1); color: #fff; }
+  .v19-codeh { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; color: var(--muted); margin: 4px 0 6px; }
+  .v19-word { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+  .v19-word input { width: 130px; height: 32px; padding: 0 8px; font-size: 13px; text-transform: uppercase; }
+  .v19-code { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+  .v19-code label { display: flex; flex-direction: column; align-items: center; background: var(--sf-card, #fff); border: 1px solid var(--line); border-radius: 10px; padding: 4px 0 2px; }
+  .v19-code label span { font-size: 11px; color: var(--muted); font-weight: 700; }
+  .v19-code input { width: 100%; border: 0; background: transparent; text-align: center; font-size: 18px; font-weight: 800; color: var(--g1); text-transform: uppercase; padding: 0; height: 26px; }
+
+  /* ---------- live stock on product tiles ---------- */
+  #padGrid .pg .v19-stk { display: inline-block; align-self: flex-start; margin-top: 3px; font-size: 10.5px; font-weight: 800; line-height: 1.3; padding: 1px 6px; border-radius: 7px;
+    background: #e3f1ea; color: #0b6e4f; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  #padGrid .pg .v19-stk.low { background: #fff2d9; color: #8a5a0e; }
+  #padGrid .pg .v19-stk.out { background: #fdecea; color: #b42318; }
+  #padGrid .pg .v19-stks { display: block; font-size: 10px; color: var(--muted); font-weight: 600; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  #padGrid .pg.v19-hide { display: none !important; }
+  #padCats .v19-pf { display: contents; }
+  #padCats .chip.v19-low.on { background: #8a5a0e; color: #fff; border-color: #8a5a0e; }
+  #padCats .chip.v19-out.on { background: #b42318; color: #fff; border-color: #b42318; }
+  #padCats .chip.v19-low:not(.on) { background: #fff2d9; color: #8a5a0e; }
+  #padCats .chip.v19-out:not(.on) { background: #fdecea; color: #b42318; }
+  #padCats .chip.v19-sk:not(.on) { opacity: .55; }
+
+  /* ---------- accounts page ---------- */
+  body .bnav.v19-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  body .bnav.v19-6 button { font-size: 9.8px; letter-spacing: -.1px; }
+  @media (min-width: 700px) { body .bnav.v19-6 { grid-template-columns: repeat(6, minmax(0, 140px)); } }
+  .v19-day { background: var(--sf-card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; margin: 4px 0 12px; }
+  .v19-dh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+  .v19-ln { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; font-size: 14px; }
+  .v19-ln span { color: var(--muted); } .v19-ln b { font-weight: 800; }
+  .v19-ln b.ok, .v19-diff .ok { color: #2e7d32; } .v19-ln b.bad, .v19-diff .bad, .v19-acc b.bad { color: #c62828; }
+  .v19-ln.tot { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; font-size: 15px; }
+  .v19-ln.tot span { color: var(--ink); font-weight: 700; } .v19-ln.tot b { color: var(--g1); }
+  .v19-accs { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .v19-acc { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; background: var(--sf-card, #fff); border: 1px solid var(--line); border-radius: 14px; padding: 9px 10px; }
+  .v19-acc span { font-size: 12px; color: var(--muted); font-weight: 700; } .v19-acc b { font-size: 16px; } .v19-acc i { font-style: normal; font-size: 11px; color: var(--g2); font-weight: 700; }
+  .v19-qa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .v19-qa button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; border: 1px solid var(--line); background: var(--sf-card, #fff); font-weight: 700; font-size: 12.5px; font-family: inherit; color: var(--g1); }
+  .v19-qa button i { font-style: normal; font-size: 20px; }
+  .v19-diff { text-align: center; font-size: 17px; min-height: 24px; margin: -4px 0 8px; }
+  .v19-sr { align-items: center; } .v19-sd { flex: none; width: 46px; font-size: 11.5px; color: var(--muted); font-weight: 700; }
+  .v19-tg { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 1px 7px; border-radius: 999px; background: #eef2f7; color: #3e4c66; margin-right: 4px; }
+  .v19-tg.ok { background: #e3f1ea; color: #0b6e4f; } .v19-tg.bad { background: #fdecea; color: #b42318; } .v19-tg.ind { background: #e8eefb; color: #233f94; } .v19-tg.pur { background: #f1ebf7; color: #5b2a86; }
+
+  /* ---------- reorder ---------- */
+  .v19-rb { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--sf-card, #fff); }
+  .v19-rb > span { font-size: 22px; } .v19-rb > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .v19-rb > div i { font-style: normal; font-size: 12px; color: var(--muted); }
+  .v19-rb em { font-style: normal; min-width: 24px; height: 24px; border-radius: 12px; background: #c62828; color: #fff; font-weight: 800; font-size: 12px; display: grid; place-items: center; padding: 0 6px; }
+  .v19-rb em:empty { display: none; }
+  .v19-rb.on { border-color: #f3b8b1; background: #fff7f6; }
+  body.dark .v19-rb.on { background: #3a1f1f; }
+  .v19-vc { background: var(--sf-card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; cursor: pointer; }
+  .v19-vh { display: flex; align-items: center; gap: 10px; }
+  .v19-vb { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; }
+  .v19-vb > b { margin-left: auto; color: var(--g1); }
+  .v19-pl { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: #eef2f7; color: #3e4c66; }
+  .v19-pl.bad { background: #fdecea; color: #b42318; } .v19-pl.ok { background: #e3f1ea; color: #0b6e4f; } .v19-pl.ind { background: #e8eefb; color: #233f94; }
+  .tag.v19-tq { background: #e4eefb; color: #1d4e89; }
+  .v19-steps { display: flex; gap: 4px; margin-bottom: 12px; }
+  .v19-steps span { flex: 1; text-align: center; font-size: 10.5px; font-weight: 800; padding: 7px 2px; border-radius: 9px; background: #e6eaf1; color: #52607a; line-height: 1.2; }
+  .v19-steps span.on { background: var(--g1); color: #fff; } .v19-steps span.done { background: #c9e3cc; color: #1f5e28; }
+  .v19-open .row { width: 100%; text-align: left; }
+  .v19-dl { background: var(--sf-card, #fff); border: 1px solid var(--line); border-radius: 16px; padding: 2px 10px; margin-bottom: 10px; }
+  .v19-di { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .v19-di:last-child { border-bottom: 0; }
+  .v19-di .row-main { flex: 1; min-width: 0; } .v19-di .v19-pl { margin-top: 3px; }
+  .v19-q { flex: none; height: 34px; } .v19-q input { width: 44px; }
+  .v19-x { flex: none; width: 30px; height: 30px; border-radius: 8px; border: 0; background: transparent; color: var(--muted); }
+
+  /* ---------- label settings v2 ---------- */
+  .v19-lb { position: relative; flex: none; background: #fff; color: #000; overflow: hidden; box-sizing: border-box; }
+  .v19-lb.bd { outline: 0.3mm solid #000; }
+  .v19-le { position: absolute; display: flex; align-items: center; white-space: nowrap; overflow: hidden; line-height: 1; color: #000; font-family: "SB Receipt", Roboto, Arial, sans-serif; }
+  .v19-le.bar svg, .v19-de.bar svg { width: 100%; height: 100%; display: block; }
+  .v19-lrow { display: flex; box-sizing: border-box; }
+  .v19-pg { position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+  .v19-pg:last-child { page-break-after: auto; break-after: auto; }
+  .v19-ls { position: absolute; }
+  .lbl-prev2 .v19-lrow { background: #e9edf3; }
+  .v19-lbs { margin-bottom: 10px; text-align: left; justify-content: flex-start; }
+  .v19-lbs span { color: var(--muted); font-weight: 600; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .v19-lsum { font-size: 12px; color: var(--muted); font-weight: 700; margin: -4px 0 10px; }
+  .v19-tabs button { flex: 1; border: 0; font-size: 12px; font-weight: 800; padding: 9px 2px; border-radius: 10px; background: #e6eaf1; color: #52607a; }
+  .v19-tabs button.on { background: var(--g1); color: #fff; }
+  .v19-media, .v19-pt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .v19-pt { grid-template-columns: 1fr; }
+  .v19-media button, .v19-pt button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; border: 1.5px solid var(--line); background: var(--sf-card, #fff); border-radius: 10px; padding: 7px 9px; }
+  .v19-media button.on, .v19-pt button.on { border-color: var(--g1); background: var(--g-soft, #eef2fc); }
+  .v19-media b, .v19-pt b { font-size: 13px; } .v19-media i, .v19-pt i { font-style: normal; font-size: 11px; color: var(--muted); }
+  .v19-g3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .v19-g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+  .v19-g3 > div { grid-column: span 1; } .v19-g3 > div:first-child:has(.seg) { grid-column: span 2; }
+  .v19-nf { display: flex; flex-direction: column; gap: 3px; font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+  .v19-nf span { display: flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--sf-card, #fff); height: 40px; padding: 0 8px; }
+  .v19-nf span input, .v19-nf span select { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 15px; font-weight: 600; padding: 0; height: 36px; color: var(--ink); }
+  .v19-nf span i { font-style: normal; font-size: 11px; color: var(--muted); margin-left: 4px; }
+  .v19-nf input[type=range] { width: 100%; }
+  .v19-sl { font-size: 11px; font-weight: 700; color: var(--muted); margin: 2px 0 4px; }
+  .v19-calc { display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; border-radius: 10px; background: #e8f5e9; color: #1f5e28; font-size: 13.5px; margin-bottom: 10px; }
+  .v19-calc.bad { background: #fdecea; color: #8e1c12; }
+  .v19-prev { background: #dde3ec; border-radius: 14px; padding: 12px; overflow: auto; text-align: center; }
+  .v19-prev i { display: block; font-style: normal; font-size: 11.5px; color: #52607a; margin-top: 6px; }
+  .v19-pz { display: inline-block; zoom: 1.6; }
+  .v19-dz { background: #dde3ec; border-radius: 14px; padding: 18px 12px; display: flex; justify-content: center; touch-action: none; user-select: none; margin-bottom: 6px; }
+  #v19DzIn { position: relative; background: #fff; border-radius: 4px; box-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .v19-de { position: absolute; display: flex; align-items: center; white-space: nowrap; line-height: 1; color: #000; cursor: move; overflow: visible; font-family: "SB Receipt", Roboto, Arial, sans-serif; }
+  .v19-de.on { outline: 1.5px dashed var(--g1); }
+  .v19-hd { position: absolute; right: -7px; bottom: -7px; width: 14px; height: 14px; background: var(--g1); border: 2px solid #fff; border-radius: 4px; cursor: nwse-resize; }
+  .v19-els { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; margin-bottom: 8px; }
+  .v19-els label { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 10px; }
+  .v19-els label.on { background: var(--g-soft, #eef2fc); }
+  .v19-els label button { flex: 1; text-align: left; border: 0; background: transparent; font-size: 14px; font-weight: 600; min-height: 32px; color: var(--ink); padding: 0; }
+  .v19-tpn { display: flex; gap: 8px; margin-bottom: 8px; } .v19-tpn input { flex: 1; min-width: 0; }
+  .v19-tp { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 12px; padding: 6px 8px; margin-bottom: 6px; background: var(--sf-card, #fff); }
+  .v19-tp > button:first-child { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; display: flex; flex-direction: column; padding: 2px 0; }
+  .v19-tp b { font-size: 14px; } .v19-tp i { font-style: normal; font-size: 12px; color: var(--muted); }
+
+  /* ---------- powered by + QR + returns + trial ---------- */
+  .v19-if { margin-top: 10px; border-top: 1px dashed currentColor; padding-top: 8px; color: #000; }
+  .v19-ifb { display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .v19-ifbc { width: 140px; height: 26px; } .v19-ifbc svg { width: 100%; height: 100%; display: block; }
+  .v19-ifb span { font-size: 10.5px; font-weight: 700; }
+  .v19-ifq { display: flex; gap: 10px; align-items: center; font-size: 11.5px; line-height: 1.35; }
+  .v19-qr { width: 70px; height: 70px; flex: none; } .v19-qr svg { width: 100%; height: 100%; display: block; }
+  .v19-strip { margin: 14px 0 6px; border-radius: 18px; padding: 14px 14px 12px; background: linear-gradient(160deg, #1f3c88, #142a63); color: #fff; }
+  .v19-st { display: flex; gap: 10px; align-items: center; } .v19-st > div { display: flex; flex-direction: column; }
+  .v19-st b { font-size: 16px; } .v19-st i { font-style: normal; font-size: 12.5px; opacity: .92; }
+  .v19-st u { text-decoration: none; background: #ffd166; color: #3a2a00; border-radius: 6px; padding: 0 5px; font-weight: 800; }
+  .v19-sl { width: 40px; height: 40px; border-radius: 12px; background: #fff; color: #1f3c88; display: grid; place-items: center; font-weight: 900; font-size: 20px; flex: none; }
+  .v19-strip ul { list-style: none; margin: 10px 0; padding: 0; display: grid; gap: 4px; font-size: 13px; }
+  .v19-sdl { display: block; text-align: center; background: #fff; color: #1f3c88 !important; font-weight: 800; font-size: 15.5px; border-radius: 14px; padding: 12px; text-decoration: none; }
+  .v19-s2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .v19-s2 a { text-align: center; border-radius: 12px; padding: 10px 4px; font-weight: 800; font-size: 13.5px; text-decoration: none; color: #fff !important; }
+  .v19-swa { background: #1f9d55; } .v19-scl { background: rgba(255,255,255,.16); }
+  .v19-pl1 { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin: 12px 0 4px; padding: 9px 10px; border-radius: 12px; background: #eef2fc; font-size: 12.5px; color: #3e4c66; }
+  .v19-pl1 a { color: #1f3c88; font-weight: 800; text-decoration: none; }
+  .v19-trial { display: flex; align-items: center; gap: 8px; padding: 7px 10px; margin: 6px 10px 0; border-radius: 12px; background: #fff6e5; border: 1px solid #f2d39b; color: #7a4700; font-size: 12.5px; }
+  .v19-trial span { flex: 1; } .v19-trial a { font-weight: 800; color: #1f3c88; text-decoration: none; white-space: nowrap; }
+  .v19-trial button { border: 0; background: transparent; color: #7a4700; width: 26px; height: 26px; }
+  .v19-rtb { margin-bottom: 10px; }
+  .v19-rtt { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fdecea; color: #8e1c12; font-weight: 700; margin-top: 8px; }
+  .v19-rtt b { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -6199,7 +6367,7 @@ function openLabels(onBack, preset) {
       <input class="search" id="lbSearch" type="search" placeholder="Search product or barcode…" autocomplete="off" />
       <div id="lbList"></div>`,
     footerClass: 'wrap',
-    footer: `${btPrintButtonHTML('lbBt')}${wifiPrintButtonHTML('lbWifi')}
+    footer: `${v18LblFooter('lbBt', 'lbWifi')}
              <button class="btn primary full" id="lbPrint">🖨 Print labels</button>`,
     onMount: () => {
       const all = () => S.products.slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -6281,12 +6449,12 @@ function openLabels(onBack, preset) {
       $('lbPrint').onclick = () => { const j = direct(); if (j) printLabelPages(j, cfg); };
       if ($('lbBt')) $('lbBt').onclick = () => {
         const j = direct(); if (!j) return;
-        sendBluetoothPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, btJobOpts(), cfg), 'Barcode labels');
+        v18LblBt(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, btJobOpts(), cfg));
       };
       if ($('lbWifi')) $('lbWifi').onclick = () => {
         const j = direct(); if (!j) return;
         sendDirectPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, { cols: ESCPOS_COLS, cut: true }, cfg),
-          'Barcode labels', S.printerHost, S.printerPort);
+          'Barcode labels', v18LblHost(), v18LblPort());
       };
     }
   });
@@ -6797,7 +6965,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -16579,7 +16747,7 @@ function v18Labels(list, back) {
         <input class="ord-qty" data-li="${i}" type="text" inputmode="numeric" autocomplete="off" value="1" aria-label="Labels" /></div>`).join('')}</div>
       <div class="hint">Each colour / size gets its own barcode. Scanning it on the bill adds exactly that colour and size. Label size and what to show: Products → 🏷 Labels → ⚙ settings.</div>`,
     footerClass: 'wrap',
-    footer: `${btPrintButtonHTML('v18LbBt')}${wifiPrintButtonHTML('v18LbWifi')}<button class="btn primary full" id="v18LbPr">🖨 Print labels</button>`,
+    footer: `${v18LblFooter('v18LbBt', 'v18LbWifi')}<button class="btn primary full" id="v18LbPr">🖨 Print labels</button>`,
     onMount: () => {
       const sync = () => document.querySelectorAll('#v18LbL [data-li]').forEach(x => { x.value = copies[+x.dataset.li]; });
       $('mBody').addEventListener('click', e => {
@@ -16607,8 +16775,8 @@ function v18Labels(list, back) {
       };
       const cfg = labelCfg();
       $('v18LbPr').onclick = () => { const j = jobs(); if (j) printLabelPages(j, cfg); };
-      if ($('v18LbBt')) $('v18LbBt').onclick = () => { const j = jobs(); if (j) sendBluetoothPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, btJobOpts(), cfg), 'Barcode labels'); };
-      if ($('v18LbWifi')) $('v18LbWifi').onclick = () => { const j = jobs(); if (j) sendDirectPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, { cols: ESCPOS_COLS, cut: true }, cfg), 'Barcode labels', S.printerHost, S.printerPort); };
+      if ($('v18LbBt')) $('v18LbBt').onclick = () => { const j = jobs(); if (j) v18LblBt(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, btJobOpts(), cfg)); };
+      if ($('v18LbWifi')) $('v18LbWifi').onclick = () => { const j = jobs(); if (j) sendDirectPrint(cfg.lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, { cols: ESCPOS_COLS, cut: true }, cfg), 'Barcode labels', v18LblHost(), v18LblPort()); };
     }
   });
 }
@@ -16671,6 +16839,1502 @@ openProductForm = function (p, opts = {}) {
   if (p && $('pfLabel') && (vtOf(p) === 'sizes' || vtOf(p) === 'matrix')) $('pfLabel').onclick = () => v18Labels([p], () => openProductForm(p, opts));
 };
 
+
+/* =====================================================================
+   1.8.0 TWO PRINTERS: slip printer (bills, receipts, reports) + barcode label printer.
+   S.lblSame !== false  → one printer shop: labels go exactly where they went before.
+   S.lblSame === false  → labels use S.lblHost / S.lblPort (Wi-Fi) and/or Bluetooth (S.lblBt);
+                          bills keep using S.printerHost / Bluetooth as before.
+   ===================================================================== */
+function v18LblSep() { return S.lblSame === false; }
+function v18LblHost() { return v18LblSep() ? (S.lblHost || '') : S.printerHost; }
+function v18LblPort() { return v18LblSep() ? (S.lblPort || '') : S.printerPort; }
+function v18LblBtOn() { return v18LblSep() ? !!S.lblBt : !!S.btEnabled; }
+function v18LblName() {
+  const t = (S.labelSet && S.labelSet.lang) === 'tspl' ? 'label printer' : 'receipt printer';
+  const w = v18LblHost() ? 'Wi-Fi ' + v18LblHost() : '', b = v18LblBtOn() ? 'Bluetooth' : '';
+  return [w, b].filter(Boolean).join(' · ') + (w || b ? ' · ' : '') + t;
+}
+/** Footer buttons of every "Print labels" screen. */
+function v18LblFooter(btId, wifiId) {
+  const sep = v18LblSep();
+  const bt = v18LblBtOn() && IS_ANDROID ? `<button class="btn f2" id="${btId}">🔷 Bluetooth Print</button>` : '';
+  const wf = v18LblHost() && v18LblPort() && IS_ANDROID ? `<button class="btn f2" id="${wifiId}">📶 Wi-Fi Print</button>` : '';
+  const on = sep ? `<div class="v18-pon"><span>🏷️</span><div class="grow"><small>PRINTS ON</small><b>Barcode label printer</b><em>${esc(v18LblName())}</em></div>${
+    v18LblBtOn() && IS_ANDROID ? '<button type="button" class="btn sm" data-v18pick="1">🔷 Change</button>' : ''}</div>` : '';
+  return on + bt + wf;
+}
+function v18LblBt(bytes) {
+  // role=label is for the app: newer app versions can keep a separate Bluetooth label printer
+  if (!v18LblSep()) return sendBluetoothPrint(bytes, 'Barcode labels');   // one printer shop: exactly as before
+  openBluetoothApp(`role=label&n=${encodeURIComponent('Barcode labels')}&d=${bytesToBase64Url(bytes)}`);
+}
+document.addEventListener('click', e => { if (e.target.closest('[data-v18pick]')) openBluetoothApp('pick=1&role=label'); });
+
+function v18LblSettingsHTML() {
+  const sep = v18LblSep(), lang = (S.labelSet && S.labelSet.lang) === 'tspl' ? 'tspl' : 'escpos';
+  return `<div class="field" id="sLblBox"><label>🏷️ BARCODE LABEL PRINTER</label>
+    <label class="sw-row"><input type="checkbox" id="sLblSame" ${sep ? '' : 'checked'}/> <span>Same as slip printer (one printer shop)</span></label>
+    <div id="sLblMore" ${sep ? '' : 'hidden'}>
+      <div class="range">
+        <label>LABEL PRINTER IP (Wi-Fi)<input id="sLblIp" inputmode="decimal" value="${esc(S.lblHost || '')}" placeholder="192.168.1.60" autocomplete="off" /></label>
+        <label style="flex:0 0 92px">PORT<input id="sLblPort" inputmode="numeric" value="${esc(S.lblPort || '')}" placeholder="9100" maxlength="5" autocomplete="off" /></label>
+      </div>
+      <div class="seg" id="sLblBt">
+        <button type="button" data-v="0" class="${S.lblBt ? '' : 'on'}">No Bluetooth</button>
+        <button type="button" data-v="1" class="${S.lblBt ? 'on' : ''}">🔷 Bluetooth label printer</button>
+      </div>
+      <div class="seg" id="sLblLang">
+        <button type="button" data-v="tspl" class="${lang === 'tspl' ? 'on' : ''}">🏷️ Label printer (TSPL)</button>
+        <button type="button" data-v="escpos" class="${lang === 'tspl' ? '' : 'on'}">🧾 Receipt printer</button>
+      </div>
+      <div class="btn-row" style="margin-bottom:0">
+        <button type="button" class="btn grow" id="sLblTest">🧪 Test label (Wi-Fi)</button>
+        <button type="button" class="btn grow" id="sLblTestBt">🧪 Test label (Bluetooth)</button>
+      </div>
+    </div>
+    <div class="hint">Bills, receipts and reports always print on the slip printer above. Barcode labels print here.
+      Wi-Fi: put the label printer's IP (from its self-test slip), port is usually 9100.
+      Bluetooth: pair it in Android Settings → Bluetooth; labels go to the Bluetooth printer chosen in the app
+      (tap 🔷 Change on the Print labels screen).</div></div>`;
+}
+function v18ReadLbl() {
+  if (!$('sLblBox')) return {};
+  const same = $('sLblSame').checked;
+  const host = $('sLblIp').value.trim(), portTxt = $('sLblPort').value.trim();
+  const out = { lblSame: same, lblBt: $('sLblBt').querySelector('.on').dataset.v === '1', lang: $('sLblLang').querySelector('.on').dataset.v };
+  if (!host && !portTxt) return Object.assign(out, { lblHost: '', lblPort: '' });
+  if (!isPrivateIPv4(host)) return same ? Object.assign(out, { lblHost: '', lblPort: '' }) : { error: 'Label printer IP must be a local address like 192.168.1.60' };
+  const port = parseInt(portTxt || '9100', 10);
+  if (!/^\d{0,5}$/.test(portTxt) || port < 1 || port > 65535) return { error: 'Enter the label printer port (1–65535), e.g. 9100' };
+  return Object.assign(out, { lblHost: host, lblPort: String(port) });
+}
+function v18TestLabelJob(lang) {
+  const cfg = Object.assign(labelCfg(), { lang });
+  const j = [{ p: { key: 'test', name: 'TEST LABEL', rate: 100, price: 100, barcode: '2000000000000' }, copies: Math.max(1, cfg.cols || 1) }];
+  return lang === 'tspl' ? labelsTSPL(j, cfg) : labelsEscPos(j, { cols: ESCPOS_COLS, cut: true }, cfg);
+}
+const v18OpenMenu0 = openMenu;
+openMenu = function () {
+  const r = v18OpenMenu0.apply(this, arguments);
+  const anchor = $('sProducts');
+  if (!anchor || $('sLblBox')) return r;
+  anchor.insertAdjacentHTML('beforebegin', v18LblSettingsHTML());
+  $('sLblSame').onchange = e => { $('sLblMore').hidden = e.target.checked; };
+  ['sLblBt', 'sLblLang'].forEach(id => $(id).querySelectorAll('button').forEach(b => b.onclick = () =>
+    $(id).querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b))));
+  $('sLblTest').onclick = () => {
+    const l = v18ReadLbl(); if (l.error) return toast(l.error);
+    if (!l.lblHost) return toast('Enter the label printer IP first');
+    sendDirectPrint(v18TestLabelJob(l.lang), 'Test label', l.lblHost, l.lblPort);
+  };
+  $('sLblTestBt').onclick = () => { const l = v18ReadLbl(); if (l.error) return toast(l.error); v18LblBt(v18TestLabelJob(l.lang)); };
+  const sv = $('sSave'), o = sv && sv.onclick;
+  if (sv && o) sv.onclick = function (e) {
+    const l = v18ReadLbl();
+    if (l.error) return toast(l.error);
+    if ('lblSame' in l) {
+      S.lblSame = l.lblSame; S.lblHost = l.lblHost; S.lblPort = l.lblPort; S.lblBt = l.lblBt;
+      if (!l.lblSame || (S.labelSet && S.labelSet.lang) !== l.lang) S.labelSet = Object.assign({}, S.labelSet || {}, { lang: l.lang });
+    }
+    return o.call(this, e);
+  };
+  return r;
+};
+
+
+/* =====================================================================
+   1.9.0  COST WHILE BILLING · LIVE STOCK ON TILES · ACCOUNTS PAGE · AUTO REORDER · LABEL SETTINGS
+   Everything here is added around 1.8.0 code; nothing old is changed in place.
+   New data (all optional, safe to be missing):
+     S.costMode 'off'|'rs'|'code', S.costCode '10 symbols', S.costWarn bool, S.costDots bool
+     S.v19NoStk bool (hide stock on tiles)
+     S.cashMoves [{id,date,dir:'in'|'out',who:'owner'|'loan'|'other',amt,method,note}], S.dayClose [{date,expected,counted}]
+     S.reorder {vendorId:{qty:{key:n}, skip:{key:1}, man:[{key,pid,k,name,qty,rate}]}}
+     S.labelSet.v2 + new label fields, S.labelTpls [{name,cfg}]
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- 1. COST PRICE WHILE BILLING */
+const V19_CODE_DEF = 'ABCDEFGHIJ';
+const v19CodeOK = s => Array.isArray(s) && s.length === 10 && s.every(x => x) && new Set(s).size === 10;
+const v19Code = () => { const c = Array.from(S.costCode || ''); return c.length === 10 ? c : V19_CODE_DEF.split(''); };
+const v19Enc = n => String(round2(n)).replace(/\d/g, d => v19Code()[(+d + 9) % 10]);   // 1→[0], 2→[1] … 0→[9]
+const v19CostOn = () => S.costMode === 'rs' || S.costMode === 'code';
+
+/** Cost of one unit of this bill line (0 = unknown). Never printed anywhere. */
+function v19LineCost(it) {
+  if (!it || isScrap(it)) return 0;
+  if (num(it.cost) > 0) return round2(num(it.cost));
+  const m = typeof v18Infer === 'function' ? v18Infer(it.name) : null;
+  if (m && num(m.o.cost) > 0) return round2(num(m.o.cost));
+  const p = getProduct(cleanName(it.name));
+  return p && num(p.cost) > 0 ? round2(num(p.cost)) : 0;
+}
+function v19ListRate(it) {
+  if (typeof it.base === 'number' && it.base > 0) return it.base;
+  const m = v18Infer(it.name);
+  if (m) return num(m.o.rate);
+  const p = getProduct(cleanName(it.name));
+  return p ? num(p.rate) : 0;
+}
+let v19Peek = '', v19Prev = null;   // v19Prev: list rate before the rate box was edited   // line id whose cost is shown in Rs for a moment
+function v19CostHTML(it) {
+  const c = v19LineCost(it);
+  if (!c) return '';
+  const r = num(it.rate), each = round2(r - c), pct = r > 0 ? each / r * 100 : 0;
+  const lvl = each < 0 ? 'bad' : pct < 10 ? 'low' : 'ok';
+  const shown = S.costMode === 'rs' || v19Peek === it.id ? 'Rs ' + fmtQty(c) : v19Enc(c);
+  const dot = S.costDots === false ? '' : `<i class="v19-dot ${lvl}"></i>`;
+  const tail = each < 0 ? `<em>below cost${S.costMode === 'rs' || v19Peek === it.id ? ' · −' + fmtQty(-each) : ''}</em>`
+    : (S.costMode === 'rs' || v19Peek === it.id) ? `<span class="v19-pf">+${fmtQty(round2(each * num(it.qty)))}</span>` : '';
+  return `${dot}C: <b>${esc(shown)}</b>${tail}`;
+}
+function v19DecorateCost(card) {
+  if (!card) return;
+  const it = S.current.items.find(x => x.id === card.dataset.id);
+  let el = card.querySelector('.v19-cost');
+  const html = v19CostOn() && it ? v19CostHTML(it) : '';
+  if (!html) { if (el) el.remove(); card.classList.remove('v19c'); return; }
+  if (!el) { card.insertAdjacentHTML('beforeend', '<button type="button" class="v19-cost" aria-label="Cost price (only on your screen)"></button>'); el = card.querySelector('.v19-cost'); }
+  el.innerHTML = html;
+  card.classList.add('v19c');
+}
+const v19RenderItems0 = renderItems;
+renderItems = function () {
+  v19RenderItems0.apply(this, arguments);
+  document.querySelectorAll('#itemsList .item[data-id]').forEach(v19DecorateCost);
+  v19RefreshTiles();
+};
+/** Rate typed below cost → ask once (per line and rate). */
+function v19BelowCost(card) {
+  if (!v19CostOn() || S.costWarn === false || !card) return;
+  const it = S.current.items.find(x => x.id === card.dataset.id);
+  if (!it || isScrap(it)) return;
+  const c = v19LineCost(it), r = num(it.rate);
+  if (!c || !(r > 0) || r >= c || it.v19ok === r) return;
+  const list = v19Prev && v19Prev.id === it.id ? v19Prev.list : v19ListRate(it);
+  const show = n => S.costMode === 'code' ? v19Enc(n) : fmt(n);
+  openModal({
+    title: 'Below cost',
+    body: `<div class="confirm-msg"><b>${esc(it.name)}</b><br>You typed ${fmt(r)} — cost is <b>${esc(show(c))}</b>.<br>That is a loss on every piece.</div>`,
+    footer: `<button class="btn grow" id="v19BcKeep">Keep ${esc(fmtQty(r))}</button>${list > r ? `<button class="btn grow primary" id="v19BcBack">Back to ${esc(fmtQty(list))}</button>` : ''}`,
+    onMount: () => {
+      $('v19BcKeep').onclick = () => { it.v19ok = r; save(); closeModal(); };
+      if ($('v19BcBack')) $('v19BcBack').onclick = () => {
+        it.rate = round2(list); delete it.v19ok;
+        const p = getProduct(cleanName(it.name));   // typing the rate also saved it in the catalog: put it back
+        if (p && num(p.rate) === r) { p.rate = round2(list); p.updatedAt = Date.now(); }
+        save(); closeModal(); render(); if (typeof drawPadProducts === 'function') drawPadProducts();
+      };
+    }
+  });
+}
+
+function v19CostSettingsHTML() {
+  const code = v19Code(), mode = v19CostOn() ? S.costMode : 'off';
+  return `<div class="field" id="sCostBox"><label>👁 COST PRICE WHILE BILLING</label>
+    <div class="seg v19-seg" id="sCostMode">${[['off', 'Off'], ['rs', 'Rs (plain)'], ['code', 'Secret code']].map(([v, l]) =>
+      `<button type="button" data-v="${v}" class="${mode === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div id="sCostMore" ${mode === 'code' ? '' : 'hidden'}>
+      <div class="v19-codeh"><span>YOUR CODE — one letter or sign for each digit</span>
+        <label class="v19-word">Fill from a word <input id="sCostWord" maxlength="10" autocomplete="off" placeholder="10 letters, none twice" /></label></div>
+      <div class="v19-code" id="sCostCode">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((d, i) =>
+        `<label><span>${d}</span><input data-d="${i}" maxlength="2" autocomplete="off" value="${esc(code[i])}" /></label>`).join('')}</div>
+      <div class="hint" id="sCostEx"></div></div>
+    <label class="sw-row"><input type="checkbox" id="sCostWarn" ${S.costWarn === false ? '' : 'checked'}/> <span>Ask before selling below cost</span></label>
+    <label class="sw-row"><input type="checkbox" id="sCostDots" ${S.costDots === false ? '' : 'checked'}/> <span>Colour dot: green · yellow under 10% profit · red below cost</span></label>
+    <div class="hint">Shows only on your bill screen. Receipts, PDF, WhatsApp bill and delivery challan never show cost. Tap the cost on an item to see it in Rs for 3 seconds.</div></div>`;
+}
+function v19ReadCode() {
+  const box = $('sCostCode');
+  return box ? [...box.querySelectorAll('input')].map(i => i.value.trim().toUpperCase()) : v19Code();
+}
+function v19WireCostSettings() {
+  const ex = () => { const c = v19ReadCode(); if ($('sCostEx')) $('sCostEx').innerHTML = v19CodeOK(c) ? `Example: cost Rs 820 → <b>${esc([8, 2, 0].map(d => c[(d + 9) % 10]).join(''))}</b>` : '<span class="stk out">Each digit needs its own letter (no two the same).</span>'; };
+  $('sCostMode').querySelectorAll('button').forEach(b => b.onclick = () => {
+    $('sCostMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('sCostMore').hidden = b.dataset.v !== 'code';
+  });
+  $('sCostCode').addEventListener('input', ex);
+  $('sCostWord').addEventListener('input', e => {
+    const w = Array.from(e.target.value.toUpperCase().replace(/\s/g, ''));
+    if (w.length === 10) $('sCostCode').querySelectorAll('input').forEach((inp, i) => { inp.value = w[i]; });
+    ex();
+  });
+  ex();
+}
+function v19ReadCost() {
+  if (!$('sCostBox')) return {};
+  const mode = $('sCostMode').querySelector('.on').dataset.v, code = v19ReadCode();
+  if (mode === 'code' && !v19CodeOK(code)) return { error: 'Cost code: give every digit its own letter (no two the same)' };
+  return { costMode: mode, costCode: v19CodeOK(code) ? code.join('') : S.costCode, costWarn: $('sCostWarn').checked, costDots: $('sCostDots').checked };
+}
+const v19OpenMenu0 = openMenu;
+openMenu = function () {
+  const r = v19OpenMenu0.apply(this, arguments);
+  const anchor = $('sLblBox') || $('sProducts');
+  if (!anchor || $('sCostBox')) return r;
+  anchor.insertAdjacentHTML('beforebegin', v19CostSettingsHTML());
+  v19WireCostSettings();
+  const sv = $('sSave'), o = sv && sv.onclick;
+  if (sv && o) sv.onclick = function (e) {
+    const c = v19ReadCost();
+    if (c.error) return toast(c.error);
+    Object.assign(S, c);
+    return o.call(this, e);
+  };
+  return r;
+};
+
+/* ---------------------------------------------------------------- 2. LIVE STOCK ON PRODUCT TILES */
+/** Pieces of p on the bill being made: { tot, by: { optionKey: pcs } } */
+function v19BillPcs(p) {
+  const out = { tot: 0, by: {} };
+  const pre = (p.name + ' · ').toLowerCase();
+  S.current.items.forEach(it => {
+    if (isScrap(it)) return;
+    const nm = cleanName(it.name), low = nm.toLowerCase();
+    let k = 'u:', per = 1;
+    if (sameText(nm, p.name)) k = 'u:';
+    else if (low.startsWith(pre)) { const m = v18Infer(nm); if (!m || m.p !== p) return; k = m.o.k; per = num(m.o.q) || 1; }
+    else return;
+    const pcs = num(it.qty) * per;
+    out.tot += pcs;
+    out.by[k] = (out.by[k] || 0) + pcs;
+  });
+  out.tot = round2(out.tot);
+  return out;
+}
+const v19Short = s => String(s).length > 4 ? String(s).slice(0, 3) : String(s);
+/** { cls: ok|low|out, txt, sub } or null when the product has no stock count. */
+function v19TileStock(p) {
+  const vt = vtOf(p), on = v19BillPcs(p);
+  if (vt === 'sizes' || vt === 'matrix') {
+    const opts = v18Opts(p).filter(o => o.stock != null);
+    if (!opts.length) return null;
+    let tot = 0, anyLow = false, allOut = true;
+    const parts = [];
+    opts.forEach(o => {
+      const left = round2(num(o.stock) - (on.by[o.k] || 0)), a = v18AlertOf(p, o);
+      tot += Math.max(0, left);
+      if (left > 0) allOut = false;
+      if (left <= 0 || (a != null && left <= a)) anyLow = true;
+      if (vt === 'sizes') parts.push(`${v19Short(o.label)} ${fmtQty(Math.max(0, left))}`);
+    });
+    tot = round2(tot);
+    const lowN = opts.filter(o => { const l = num(o.stock) - (on.by[o.k] || 0), a = v18AlertOf(p, o); return l <= 0 || (a != null && l <= a); }).length;
+    return { cls: allOut ? 'out' : anyLow ? 'low' : 'ok', txt: allOut ? '0 · out of stock' : `${fmtQty(tot)} pcs`,
+      sub: vt === 'sizes' ? parts.join(' · ') : (lowN ? `${lowN} of ${opts.length} low` : `${opts.length} colour/size`) };
+  }
+  if (!isTracked(p)) return null;
+  const left = round2(p.stock - on.tot);
+  const cls = left <= 0 ? 'out' : left <= num(p.minStock) ? 'low' : 'ok';
+  let txt = left <= 0 ? '0 · out of stock' : `${fmtQty(left)} ${cls === 'low' ? 'left · low' : p.unit === 'kg' ? 'kg' : 'pcs'}`, sub = '';
+  const big = vt === 'units' ? (p.packs || []).filter(u => num(u.q) > 1).sort((a, b) => num(b.q) - num(a.q))[0] : null;
+  if (big && left >= num(big.q)) {
+    const n = Math.floor(left / num(big.q)), rest = round2(left - n * num(big.q));
+    sub = `${n} ${big.n}${rest ? ' + ' + fmtQty(rest) : ''}`;
+  }
+  return { cls, txt, sub };
+}
+let v19PadF = '';   // '' | 'low' | 'out'
+function v19RefreshTiles() {
+  const grid = $('padGrid');
+  if (!grid || S.padMode !== 'prod') return;
+  let nLow = 0, nOut = 0;
+  grid.querySelectorAll('.pg[data-pk]').forEach(t => {
+    const p = S.products.find(x => x.key === t.dataset.pk);
+    let el = t.querySelector('.v19-stk');
+    const st = p && S.v19NoStk !== true ? v19TileStock(p) : null;
+    if (st && st.cls === 'low') nLow++;
+    if (st && st.cls === 'out') nOut++;
+    t.classList.toggle('v19-hide', !!v19PadF && (!st || st.cls !== v19PadF));
+    if (!st) { if (el) el.remove(); const sb = t.querySelector('.v19-stks'); if (sb) sb.remove(); return; }
+    if (!el) { t.insertAdjacentHTML('beforeend', '<span class="v19-stk"></span>'); el = t.querySelector('.v19-stk'); }
+    el.className = 'v19-stk ' + st.cls;
+    el.textContent = '📦 ' + st.txt;
+    let sb = t.querySelector('.v19-stks');
+    if (st.sub) { if (!sb) { t.insertAdjacentHTML('beforeend', '<span class="v19-stks"></span>'); sb = t.querySelector('.v19-stks'); } sb.textContent = st.sub; }
+    else if (sb) sb.remove();
+  });
+  const cats = $('padCats');
+  if (!cats) return;
+  let f = cats.querySelector('.v19-pf');
+  if (!f) { cats.insertAdjacentHTML('afterbegin', '<span class="v19-pf"></span>'); f = cats.querySelector('.v19-pf'); }
+  f.innerHTML = `<button type="button" class="chip v19-sk ${S.v19NoStk ? '' : 'on'}" data-v19pf="stk" aria-label="Show stock on tiles">📦</button>` +
+    (S.v19NoStk ? '' : (nLow || v19PadF === 'low' ? `<button type="button" class="chip v19-low ${v19PadF === 'low' ? 'on' : ''}" data-v19pf="low">Low ${nLow}</button>` : '') +
+      (nOut || v19PadF === 'out' ? `<button type="button" class="chip v19-out ${v19PadF === 'out' ? 'on' : ''}" data-v19pf="out">Out ${nOut}</button>` : ''));
+}
+const v19DrawPad0 = drawPadProducts;
+drawPadProducts = function () { v19DrawPad0.apply(this, arguments); v19RefreshTiles(); };
+
+/* ---------------------------------------------------------------- 3. ACCOUNTS PAGE (cash book, separate from sales) */
+const v19CM = () => (Array.isArray(S.cashMoves) ? S.cashMoves : (S.cashMoves = []));
+const V19_WHO = { in: [['owner', 'Owner put money'], ['loan', 'Loan / borrowed'], ['other', 'Other money in']], out: [['owner', 'Owner took'], ['loan', 'Loan repaid'], ['other', 'Other payment']] };
+const v19WhoLabel = m => ((V19_WHO[m.dir] || []).find(x => x[0] === m.who) || [0, m.dir === 'in' ? 'Money in' : 'Money out'])[1];
+
+// money in / out shows in every account ledger and in the drawer
+const v19AccMoves0 = v18AccMoves;
+v18AccMoves = function (name) {
+  const r = v19AccMoves0.apply(this, arguments);
+  const add = v19CM().filter(m => sameText(v18M(m.method), name)).map(m => ({ d: m.date, t: v19WhoLabel(m), s: m.note || '', a: m.dir === 'in' ? num(m.amt) : -num(m.amt), cm: m.id }));
+  if (!add.length) return r;
+  const list = r.list.concat(add.filter(x => !r.op || x.d >= r.op.date)).sort((a, b) => a.d - b.d);
+  return { op: r.op, list };
+};
+const v19ReportData0 = reportData;
+reportData = function (from, to) {
+  const R = v19ReportData0.apply(this, arguments);
+  const mv = v19CM().filter(m => m.date >= from && m.date < to);
+  if (!mv.length) return R;
+  mv.forEach(m => {
+    const k = v18M(m.method);
+    let a = R.accounts.find(x => x.m === k);
+    if (!a) { a = { m: k, bills: 0, khata: 0, out: 0, n: 0, in: 0 }; R.accounts.push(a); }
+    if (m.dir === 'in') a.in = round2(num(a.in) + num(m.amt)); else a.out = round2(num(a.out) + num(m.amt));
+    if (k === 'Cash') R.drawer = round2(R.drawer + (m.dir === 'in' ? 1 : -1) * num(m.amt));
+  });
+  return R;
+};
+
+/** What kind of line is this (for the cash book)? */
+function v19Kind(x) {
+  if (x.bill) return 'sale';
+  if (x.cid && x.a > 0) return 'khata';
+  if (x.exp) return 'exp';
+  if (x.tr) return 'move';
+  if (x.cm) { const m = v19CM().find(y => y.id === x.cm); return m && m.who === 'owner' ? 'owner' : x.a > 0 ? 'in' : 'out'; }
+  return 'paid';
+}
+const V19_KIND = { sale: ['Sale', 'ok'], khata: ['Khata in', 'ok'], exp: ['Expense', 'bad'], move: ['Moved', 'ind'], owner: ['Owner', 'pur'], in: ['Money in', 'ok'], out: ['Money out', 'bad'], paid: ['Paid out', 'bad'], open: ['Opening', 'ind'] };
+function v19Period(name, from, to) {
+  const { op, list } = v18AccMoves(name);
+  let bal = op ? num(op.amt) : 0;
+  list.filter(x => x.d < from).forEach(x => { bal += x.a; });
+  const before = round2(bal);
+  const rows = list.filter(x => x.d >= from && x.d < to).map(x => Object.assign({ k: v19Kind(x) }, x));
+  const now = round2((op ? num(op.amt) : 0) + list.reduce((s, x) => s + x.a, 0));
+  return { op, before, rows, now, end: round2(before + rows.reduce((s, x) => s + x.a, 0)) };
+}
+let v19AccR = 'today';
+function v19Accounts(back) {
+  const self = () => v19Accounts(back);
+  const [from, to] = rangeOf(v19AccR, repView.from, repView.to);
+  const P = v19Period('Cash', from, to);
+  const sum = (...k) => round2(P.rows.filter(x => k.includes(x.k)).reduce((s, x) => s + x.a, 0));
+  const sale = sum('sale'), khata = sum('khata'), inn = round2(sum('in') + P.rows.filter(x => x.k === 'owner' && x.a > 0).reduce((s, x) => s + x.a, 0));
+  const exp = -sum('exp'), paid = -round2(sum('paid', 'out') + P.rows.filter(x => x.k === 'owner' && x.a < 0).reduce((s, x) => s + x.a, 0));
+  const mv = sum('move');
+  const last = (S.dayClose || []).slice(-1)[0];
+  const line = (l, v, cls = '') => `<div class="v19-ln"><span>${l}</span><b class="${cls}">${v}</b></div>`;
+  const label = (RANGES.find(r => r[0] === v19AccR) || [0, v19AccR === 'all' ? 'All time' : 'Today'])[1];
+  openModal({
+    title: '💰 Accounts',
+    back,
+    body: `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${v19AccR === id ? 'on' : ''}" data-ar="${id}">${l}</button>`).join('')}<button type="button" class="chip ${v19AccR === 'all' ? 'on' : ''}" data-ar="all">All</button></div>
+      <div class="v19-day">
+        <div class="v19-dh"><b>💵 Cash · ${esc(label)}</b>${last && last.date >= todayStart() ? `<span class="tag pay">Day closed</span>` : ''}</div>
+        ${line(P.op && P.op.date >= from ? 'Opening balance' : 'Cash at start', fmt(P.before))}
+        ${line('+ Cash from sales (bills)', fmt(sale), 'ok')}
+        ${khata ? line('+ Khata received', fmt(khata), 'ok') : ''}
+        ${line('+ Other money in', fmt(inn), 'ok')}
+        ${line('− Expenses', fmt(exp), 'bad')}
+        ${line('− Paid out (vendors / owner)', fmt(paid), 'bad')}
+        ${mv ? line('⇄ Moved to / from other accounts', (mv > 0 ? '+' : '') + fmtQty(mv)) : ''}
+        <div class="v19-ln tot"><span>Cash should be in drawer</span><b>${fmt(P.end)}</b></div>
+        ${last ? `<div class="hint" style="margin:6px 0 0">Last count ${esc(fmtDate(last.date))}: counted ${fmt(last.counted)} · ${last.counted === last.expected ? 'matched ✓' : (last.counted > last.expected ? 'extra ' : 'short ') + fmt(Math.abs(round2(last.counted - last.expected)))}</div>` : ''}
+      </div>
+      <div class="v19-accs">${payMethods().map(m => { const n = v19Period(m, 0, todayStart() + DAY).now;
+        return `<button type="button" class="v19-acc" data-st="${esc(m)}"><span>${accIcon(m)} ${esc(m)}</span><b class="${n < 0 ? 'bad' : ''}">${fmt(n)}</b><i>Statement ›</i></button>`; }).join('')}</div>
+      <div class="v19-qa">
+        <button type="button" data-q="exp"><i>🧾</i>+ Expense</button>
+        <button type="button" data-q="in"><i>⬇️</i>+ Money in</button>
+        <button type="button" data-q="out"><i>⬆️</i>+ Money out</button>
+        <button type="button" data-q="mv"><i>⇄</i>Move money</button>
+        <button type="button" data-q="op"><i>🔓</i>Opening balance</button>
+        <button type="button" data-q="st"><i>📄</i>Statement</button>
+      </div>
+      <div class="hint">Sales stay in Reports. This page is only for money: opening balance, expenses, money in / out, owner and moving money between Cash, bank and wallets.</div>`,
+    footer: `<button class="btn primary full" id="v19Close">🔒 Close day · count cash</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-ar]'); if (r) { v19AccR = r.dataset.ar; return self(); }
+        const st = e.target.closest('[data-st]'); if (st) return v19Statement(st.dataset.st, self);
+        const q = e.target.closest('[data-q]'); if (!q) return;
+        vibrate();
+        const k = q.dataset.q;
+        if (k === 'exp') return v18ExpenseForm(self);
+        if (k === 'in' || k === 'out') return v19MoneyForm(k, self);
+        if (k === 'mv') return v18MoveMoney('Cash', self);
+        if (k === 'st') return v19Statement('Cash', self);
+        if (k === 'op') {
+          const ms = payMethods();
+          if (ms.length === 1) return v18Opening('Cash', self);
+          return openModal({ title: 'Opening balance of…', back: self,
+            body: `<div class="v19-accs">${ms.map(m => { const o = (S.accOpen || {})[m]; return `<button type="button" class="v19-acc" data-om="${esc(m)}"><span>${accIcon(m)} ${esc(m)}</span><b>${o ? fmt(o.amt) : '—'}</b><i>${o ? 'from ' + esc(fmtDate(o.date)) : 'not set'}</i></button>`; }).join('')}</div>`,
+            onMount: () => { $('mBody').onclick = ev => { const b = ev.target.closest('[data-om]'); if (b) v18Opening(b.dataset.om, self); }; } });
+        }
+      });
+      $('v19Close').onclick = () => v19CloseDay(self);
+    }
+  });
+}
+function v19MoneyForm(dir, back, rec) {
+  let who = rec ? rec.who : 'owner', method = rec ? v18M(rec.method) : 'Cash';
+  openModal({
+    title: rec ? 'Edit entry' : dir === 'in' ? '+ Money in' : '+ Money out',
+    back,
+    body: `<div class="field"><label>AMOUNT (Rs.)</label><input id="v19MfA" class="big-input" type="text" inputmode="decimal" autocomplete="off" value="${rec ? round2(rec.amt) : ''}" placeholder="0" /></div>
+      <div class="field"><label>WHAT IS IT</label><div class="chips" id="v19MfW">${V19_WHO[dir].map(([k, l]) => `<button type="button" class="chip ${k === who ? 'on' : ''}" data-w="${k}">${l}</button>`).join('')}</div></div>
+      <div class="field"><label>${dir === 'in' ? 'INTO ACCOUNT' : 'FROM ACCOUNT'}</label>${methodChips('v19MfM', method)}</div>
+      <div class="two"><div class="field"><label>DATE</label><input id="v19MfD" type="date" value="${v18DateVal(rec ? rec.date : Date.now())}" /></div>
+        <div class="field"><label>NOTE</label><input id="v19MfN" maxlength="80" autocomplete="off" value="${esc(rec ? rec.note || '' : '')}" placeholder="Optional" /></div></div>
+      <div class="hint">Not a sale and not an expense: sales and profit do not change. Only the account balance does.</div>`,
+    footer: `${rec ? '<button class="btn danger" id="v19MfDel">Delete</button>' : ''}<button class="btn grow" id="v19MfNo">Cancel</button><button class="btn grow primary" id="v19MfOk">Save</button>`,
+    onMount: () => {
+      $('v19MfW').onclick = e => { const b = e.target.closest('[data-w]'); if (!b) return; who = b.dataset.w; $('v19MfW').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === b)); };
+      wireMethodChips('v19MfM', m => { if (m) method = m; }, () => v19MoneyForm(dir, back, rec));
+      $('v19MfNo').onclick = back;
+      if ($('v19MfDel')) $('v19MfDel').onclick = () => confirmDialog('Delete entry?', `${esc(v19WhoLabel(rec))} · ${fmt(rec.amt)}`, 'Delete', () => { S.cashMoves = v19CM().filter(x => x !== rec); save(); back(); }, 'danger');
+      $('v19MfOk').onclick = () => {
+        const a = round2(num($('v19MfA').value));
+        if (!(a > 0)) { $('v19MfA').focus(); return toast('Enter the amount'); }
+        const r = rec || { id: uid(), dir };
+        Object.assign(r, { amt: a, who, method, note: cleanName($('v19MfN').value).slice(0, 80), date: v18DateOf($('v19MfD').value, true) });
+        if (!rec) v19CM().push(r);
+        save(); toast(`${dir === 'in' ? 'Money in' : 'Money out'} ${fmt(a)} saved`); back();
+      };
+      setTimeout(() => $('v19MfA').focus(), 60);
+    }
+  });
+}
+function v19CloseDay(back) {
+  const P = v19Period('Cash', todayStart(), todayStart() + DAY);
+  openModal({
+    title: 'Close day · count cash',
+    back,
+    body: `<div class="v19-day"><div class="v19-ln tot"><span>Cash should be in drawer</span><b>${fmt(P.end)}</b></div></div>
+      <div class="field"><label>CASH YOU COUNTED (Rs.)</label><input id="v19CdA" class="big-input" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /></div>
+      <div class="v19-diff" id="v19CdD"></div>
+      <div class="hint">Only saves the count for your record — sales and balances do not change. If cash is short or extra, add a Money in / out entry with a note.</div>`,
+    footer: `<button class="btn grow" id="v19CdNo">Cancel</button><button class="btn grow primary" id="v19CdOk">Save count</button>`,
+    onMount: () => {
+      const d = () => { const c = round2(num($('v19CdA').value)), x = round2(c - P.end);
+        $('v19CdD').innerHTML = $('v19CdA').value.trim() === '' ? '' : x === 0 ? '<b class="ok">✓ Matches</b>' : `<b class="${x > 0 ? 'ok' : 'bad'}">${x > 0 ? 'Extra' : 'Short'} ${fmt(Math.abs(x))}</b>`; };
+      $('v19CdA').addEventListener('input', d);
+      $('v19CdNo').onclick = back;
+      $('v19CdOk').onclick = () => {
+        if ($('v19CdA').value.trim() === '') { $('v19CdA').focus(); return toast('Enter the cash you counted'); }
+        S.dayClose = (Array.isArray(S.dayClose) ? S.dayClose : []).concat({ date: Date.now(), expected: P.end, counted: round2(num($('v19CdA').value)) }).slice(-400);
+        save(); toast('Day closed · count saved'); back();
+      };
+      setTimeout(() => $('v19CdA').focus(), 60);
+    }
+  });
+}
+let v19StF = 'all', v19StR = 'month';
+function v19Statement(name, back) {
+  const self = () => v19Statement(name, back);
+  const [from, to] = rangeOf(v19StR, repView.from, repView.to);
+  const P = v19Period(name, from, to);
+  const isSale = x => x.k === 'sale' || x.k === 'khata';
+  let rows = [], bal = P.before;
+  if (v19StF === 'nosale') rows = P.rows.filter(x => !isSale(x));
+  else if (v19StF === 'sale') rows = P.rows.filter(isSale);
+  else {
+    // sales of one day = one line
+    const byDay = new Map();
+    P.rows.forEach(x => {
+      if (!isSale(x)) { rows.push(x); return; }
+      const d0 = new Date(x.d); d0.setHours(23, 59, 0, 0);
+      const key = d0.getTime(), g = byDay.get(key) || { d: key, t: 'Cash from sales', a: 0, n: 0, k: 'sale', grp: 1 };
+      g.a = round2(g.a + x.a); g.n++; byDay.set(key, g);
+    });
+    byDay.forEach(g => { g.s = g.n + ' bill' + (g.n === 1 ? '' : 's') + ' / receipts'; rows.push(g); });
+    rows.sort((a, b) => a.d - b.d);
+    rows = rows.map(x => { bal = round2(bal + x.a); return Object.assign({ bal }, x); });
+  }
+  const inn = round2(rows.filter(x => x.a > 0).reduce((s, x) => s + x.a, 0)), out = round2(rows.filter(x => x.a < 0).reduce((s, x) => s - x.a, 0));
+  const rl = (RANGES.find(r => r[0] === v19StR) || [0, 'All time'])[1];
+  const tag = k => { const [l, c] = V19_KIND[k] || V19_KIND.paid; return `<span class="v19-tg ${c}">${l}</span>`; };
+  const head = `${S.shopName || 'SWIFTBILL POS'} — ${name} statement · ${rl}${v19StF === 'nosale' ? ' · without sales' : v19StF === 'sale' ? ' · only sales' : ''}`;
+  openModal({
+    title: `${accIcon(name)} ${name} · Statement`,
+    back,
+    body: `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${v19StR === id ? 'on' : ''}" data-sr="${id}">${l}</button>`).join('')}<button type="button" class="chip ${v19StR === 'all' ? 'on' : ''}" data-sr="all">All</button></div>
+      <div class="seg v19-seg" id="v19StF">${[['all', 'All'], ['nosale', 'Without sales'], ['sale', 'Only sales']].map(([k, l]) => `<button type="button" data-f="${k}" class="${v19StF === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="v18-stats"><div><span>${P.op && P.op.date >= from ? 'Opening' : 'Start'}</span><b>${fmt(P.before)}</b></div><div><span>In</span><b class="ok">${fmt(inn)}</b></div><div><span>Out</span><b class="bad">${fmt(out)}</b></div></div>
+      ${rows.length ? rows.slice().reverse().map(x => `<div class="row v19-sr" ${x.exp ? `data-exp="${esc(x.exp)}" role="button"` : x.cm ? `data-cm="${esc(x.cm)}" role="button"` : x.bill ? `data-bill="${x.bill}" role="button"` : ''}>
+        <div class="v19-sd">${esc(new Date(x.d).toLocaleDateString(undefined, { day: '2-digit', month: 'short' }))}</div>
+        <div class="row-main"><div class="row-t">${esc(x.t)}</div><div class="row-s">${tag(x.k)}${x.s ? ' ' + esc(x.s) : ''}</div></div>
+        <div class="row-r"><div class="v18-aamt ${x.a > 0 ? 'ok' : 'bad'}">${x.a > 0 ? '+ ' : '− '}${fmtQty(Math.abs(x.a))}</div>${x.bal != null ? `<div class="row-s">bal ${fmtQty(x.bal)}</div>` : ''}</div></div>`).join('')
+        : '<div class="empty" style="margin:8px 0">Nothing in this period.</div>'}
+      ${v19StF === 'all' ? `<div class="v19-ln tot" style="margin-top:8px"><span>Balance at end</span><b>${fmt(P.end)}</b></div>` : ''}
+      <div class="hint">"Without sales" shows only opening, expenses, money in / out, owner and payments. "All" adds one line a day for cash from sales.</div>`,
+    footer: `<button class="btn grow" id="v19StP">🖨 Print</button><button class="btn grow wa" id="v19StS">💬 Share</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-sr]'); if (r) { v19StR = r.dataset.sr; return self(); }
+        const f = e.target.closest('[data-f]'); if (f && f.closest('#v19StF')) { v19StF = f.dataset.f; return self(); }
+        const ex = e.target.closest('[data-exp]'); if (ex) return v18ExpenseForm(self, v18Exps().find(x => x.id === ex.dataset.exp));
+        const cm = e.target.closest('[data-cm]'); if (cm) { const m = v19CM().find(x => x.id === cm.dataset.cm); if (m) return v19MoneyForm(m.dir, self, m); }
+        const bl = e.target.closest('[data-bill]'); if (bl) { const rec = S.history.find(h => String(h.no) === bl.dataset.bill); if (rec) return showBillDetail(rec, self); }
+      });
+      $('v19StP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div><table class="rep-t items"><tr><th>Date</th><th>Detail</th><th>In</th><th>Out</th>${v19StF === 'all' ? '<th>Balance</th>' : ''}</tr>
+        <tr><td></td><td>${P.op && P.op.date >= from ? 'Opening balance' : 'Balance at start'}</td><td></td><td></td>${v19StF === 'all' ? `<td>${fmt(P.before)}</td>` : ''}</tr>
+        ${rows.map(x => `<tr><td>${esc(fmtDate(x.d))}</td><td>${esc(x.t)}${x.s ? ' · ' + esc(x.s) : ''}</td><td>${x.a > 0 ? fmt(x.a) : ''}</td><td>${x.a < 0 ? fmt(-x.a) : ''}</td>${v19StF === 'all' ? `<td>${fmt(x.bal)}</td>` : ''}</tr>`).join('')}
+        <tr class="tot"><td></td><td>Total</td><td>${fmt(inn)}</td><td>${fmt(out)}</td>${v19StF === 'all' ? `<td>${fmt(P.end)}</td>` : ''}</tr></table></div>`);
+      $('v19StS').onclick = () => {
+        const txt = [`*${head}*`, `Start: ${fmt(P.before)}`, ...rows.map(x => `${fmtDate(x.d)} ${x.t}${x.s ? ' (' + x.s + ')' : ''}: ${x.a > 0 ? '+' : '−'}${fmtQty(Math.abs(x.a))}`), `In ${fmt(inn)} · Out ${fmt(out)}${v19StF === 'all' ? ' · Balance ' + fmt(P.end) : ''}`].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- 4. AUTO REORDER (low stock fills each vendor's list) */
+const v19RO = vid => { S.reorder = S.reorder || {}; return S.reorder[vid] || (S.reorder[vid] = { qty: {}, skip: {}, man: [] }); };
+const v19Key = (pid, k) => `${pid}|${k || ''}`;
+/** Keys already asked for in an open quotation or purchase order of this vendor. */
+function v19OpenKeys(vid) {
+  const keys = new Set();
+  S.orders.filter(o => o.v2 && o.vendorId === vid && ((o.kind === 'QUOTE' && o.status === 'QUOTE') || (o.kind === 'PO' && o.status === 'SENT')))
+    .forEach(o => o.items.forEach(it => keys.add(v19Key(it.pid || it.id, it.k || (v18Infer(it.name) || { o: { k: 'u:' } }).o.k))));
+  // old-style orders (1.7) count too
+  S.orders.filter(o => !o.v2 && o.vendorId === vid && o.status === 'SENT').forEach(o => o.items.forEach(it => keys.add(v19Key(it.id, 'u:'))));
+  return keys;
+}
+function v19Suggest(stock, a) { const al = a != null && a > 0 ? a : 5; return Math.max(1, Math.ceil(al * 2 - Math.max(0, num(stock)))); }
+/** Low / out items of a vendor that are not already ordered: [{ key, pid, k, name, stock, a, rate, auto }] */
+function v19AutoItems(vid) {
+  const ro = v19RO(vid), open = v19OpenKeys(vid), out = [];
+  vendorProducts(vid).forEach(p => {
+    const pid = productId(p), vt = vtOf(p);
+    const low = vt === 'sizes' || vt === 'matrix' ? v18LowList(p)
+      : isTracked(p) && (p.stock <= 0 || isLow(p)) ? [{ o: v18Opts(p)[0], stock: p.stock, a: num(p.minStock) }] : [];
+    low.forEach(x => {
+      const k = x.o.k || 'u:', key = v19Key(pid, k);
+      if (open.has(key)) return;
+      if (ro.skip[key]) return;
+      out.push({ key, pid, k, name: v18LineName(p, x.o).replace(/ · $/, ''), stock: x.stock, a: x.a != null ? x.a : v18AlertOf(p, x.o), rate: num(x.o.cost) || num(p.cost), auto: true });
+    });
+  });
+  // forget "removed" marks once the item is fine again
+  Object.keys(ro.skip).forEach(key => { if (!vendorProducts(vid).some(p => key.startsWith(productId(p) + '|'))) delete ro.skip[key]; });
+  return out;
+}
+function v19Draft(vid) {
+  const ro = v19RO(vid);
+  const auto = v19AutoItems(vid).map(x => Object.assign(x, { qty: ro.qty[x.key] != null ? ro.qty[x.key] : v19Suggest(x.stock, x.a) }));
+  const man = ro.man.filter(m => !auto.some(a => a.key === m.key)).map(m => Object.assign({ auto: false }, m, { qty: ro.qty[m.key] != null ? ro.qty[m.key] : m.qty }));
+  return auto.concat(man);
+}
+function v19NoVendorLow() { return S.products.filter(p => !getVendor(p.vendorId) && v18NeedsStock(p)); }
+function v19ReorderCount() { return allVendors().reduce((s, v) => s + v19Draft(v.id).length, 0); }
+
+function v19Reorder(back) {
+  const self = () => v19Reorder(back);
+  const vs = allVendors().map(v => {
+    const d = v19Draft(v.id);
+    const qt = S.orders.filter(o => o.v2 && o.vendorId === v.id && o.kind === 'QUOTE' && o.status === 'QUOTE');
+    const po = S.orders.filter(o => o.vendorId === v.id && o.kind !== 'QUOTE' && o.status === 'SENT' && (o.v2 ? o.kind === 'PO' : true));
+    return { v, d, qt, po };
+  }).filter(x => x.d.length || x.qt.length || x.po.length).sort((a, b) => b.d.filter(i => i.auto).length - a.d.filter(i => i.auto).length || a.v.name.localeCompare(b.v.name));
+  const nv = v19NoVendorLow();
+  openModal({
+    title: '🔔 Reorder',
+    back,
+    body: `${vs.length ? vs.map(({ v, d, qt, po }) => { const na = d.filter(i => i.auto).length, nm = d.length - na;
+        const st = d.length ? '<span class="tag partial">Draft · not sent</span>' : qt.length ? '<span class="tag v19-tq">Quote sent · waiting</span>' : '<span class="tag pay">PO · to receive</span>';
+        return `<div class="v19-vc" data-rv="${esc(v.id)}" role="button" tabindex="0">
+          <div class="v19-vh"><span class="avatar">${esc(v.name.charAt(0).toUpperCase())}</span><div class="row-main"><div class="row-t">${esc(v.name)}</div><div class="row-s">${esc(v.phone || 'No phone')}</div></div>${st}</div>
+          <div class="v19-vb">${na ? `<span class="v19-pl bad">🔔 ${na} low stock</span>` : ''}${nm ? `<span class="v19-pl">✋ ${nm} added by you</span>` : ''}
+            ${qt.map(o => `<span class="v19-pl ind" data-oo="${esc(o.id)}">${esc(o.no)} sent</span>`).join('')}${po.map(o => `<span class="v19-pl ok" data-oo="${esc(o.id)}">${esc(o.no)} to receive</span>`).join('')}<b>Open ›</b></div></div>`; }).join('')
+      : '<div class="empty">Nothing to order. When a product reaches its low-stock alert it comes here by itself, under its vendor.</div>'}
+      ${nv.length ? `<div class="sec-title">LOW STOCK · NO VENDOR SET</div>${nv.slice(0, 40).map(p => `<div class="row" data-np="${esc(p.key)}" role="button"><div class="row-main"><div class="row-t">${esc(p.name)}</div><div class="row-s">Set its vendor so it is ordered automatically</div></div><span class="stk low">Set vendor ›</span></div>`).join('')}` : ''}
+      <div class="hint">Items reaching their low alert join their vendor's draft by themselves. Nothing is sent until you tap <b>Send quotation</b>.</div>`,
+    footer: `<button class="btn grow" id="v19RoV">🚚 Vendors</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const oo = e.target.closest('[data-oo]'); if (oo) return openOrder(oo.dataset.oo, self);
+        const c = e.target.closest('[data-rv]'); if (c) return v19ReorderVendor(c.dataset.rv, self);
+        const np = e.target.closest('[data-np]'); if (np) { const p = S.products.find(x => x.key === np.dataset.np); if (p) openProductForm(p); }
+      });
+      $('v19RoV').onclick = () => openVendors();
+    }
+  });
+}
+function v19ReorderVendor(vid, back) {
+  const v = getVendor(vid);
+  if (!v) return back();
+  const self = () => v19ReorderVendor(vid, back);
+  const ro = v19RO(vid), d = v19Draft(vid);
+  const amt = round2(d.reduce((s, x) => s + num(x.qty) * num(x.rate), 0)), pcs = round2(d.reduce((s, x) => s + num(x.qty), 0));
+  const qt = S.orders.filter(o => o.v2 && o.vendorId === vid && o.kind === 'QUOTE' && o.status === 'QUOTE');
+  const po = S.orders.filter(o => o.v2 && o.vendorId === vid && o.kind === 'PO' && o.status === 'SENT');
+  const step = d.length ? 0 : qt.length ? 1 : po.length ? 3 : 0;
+  openModal({
+    title: v.name,
+    back,
+    body: `<div class="v19-steps">${['Draft', 'Quote sent', 'Vendor reply', 'PO', 'Received'].map((s, i) => `<span class="${i < step ? 'done' : i === step ? 'on' : ''}">${i + 1} ${s}</span>`).join('')}</div>
+      ${qt.length || po.length ? `<div class="v19-open">${qt.map(o => `<button type="button" class="row" data-oo="${esc(o.id)}"><div class="row-main"><div class="row-t">${esc(o.no)} · quotation sent</div><div class="row-s">${o.items.length} items · when the vendor replies, tap and make the PO with his quantities and rates</div></div><span class="tag v19-tq">Reply ›</span></button>`).join('')}
+        ${po.map(o => `<button type="button" class="row" data-oo="${esc(o.id)}"><div class="row-main"><div class="row-t">${esc(o.no)} · purchase order</div><div class="row-s">${o.items.length} items · tap when goods arrive → Receive stock</div></div><span class="tag pay">Receive ›</span></button>`).join('')}</div>` : ''}
+      <div class="sec-title">NEXT ORDER · ${d.length} ITEM${d.length === 1 ? '' : 'S'}</div>
+      ${d.length ? `<div class="v19-dl">${d.map(x => `<div class="v19-di" data-key="${esc(x.key)}">
+          <div class="row-main"><div class="row-t">${esc(x.name)}</div>
+            <div class="row-s">${x.stock != null ? (num(x.stock) <= 0 ? '0 left · out of stock' : fmtQty(x.stock) + ' left') : ''}${x.a != null && x.auto ? ' · alert at ' + fmtQty(x.a) : ''}${x.rate ? ' · cost ' + fmtQty(x.rate) : ''}</div>
+            ${x.auto ? '<span class="v19-pl bad">🔔 auto · low</span>' : '<span class="v19-pl">✋ added by you</span>'}</div>
+          <div class="qty v19-q"><button type="button" data-dq="-1" aria-label="Less">−</button><input data-qk="${esc(x.key)}" type="text" inputmode="decimal" value="${fmtQty(x.qty)}" aria-label="Quantity" /><button type="button" data-dq="1" aria-label="More">+</button></div>
+          <button type="button" class="v19-x" data-rm="${esc(x.key)}" aria-label="Remove">✕</button></div>`).join('')}</div>
+        <div class="v18-stats"><div><span>Items</span><b>${d.length}</b></div><div><span>Pieces</span><b>${fmtQty(pcs)}</b></div><div><span>At cost</span><b>${amt ? fmt(amt) : '—'}</b></div></div>`
+        : '<div class="empty" style="margin:6px 0">Nothing in the next order yet. Low-stock items of this vendor come here by themselves, or add one yourself.</div>'}
+      <button type="button" class="btn full" id="v19RoAdd">🔍 + Add product</button>
+      <div class="hint">Removed an auto item by mistake? It comes back when its stock is checked again after the next sale or receive.</div>`,
+    footerClass: 'wrap',
+    footer: d.length ? `<button class="btn grow" id="v19RoPo">Make PO now</button><button class="btn grow wa" id="v19RoQt">💬 Send quotation</button>` : `<button class="btn grow" id="v19RoBk">Back</button>`,
+    onMount: () => {
+      const setQ = (key, q) => { ro.qty[key] = Math.max(0, round2(q)); save(); };
+      $('mBody').addEventListener('click', e => {
+        const oo = e.target.closest('[data-oo]'); if (oo) return openOrder(oo.dataset.oo, self);
+        const dq = e.target.closest('[data-dq]');
+        if (dq) { const inp = dq.parentElement.querySelector('[data-qk]'); const q = Math.max(0, num(inp.value) + num(dq.dataset.dq)); inp.value = fmtQty(q); setQ(inp.dataset.qk, q); return; }
+        const rm = e.target.closest('[data-rm]');
+        if (rm) {
+          const key = rm.dataset.rm, x = d.find(i => i.key === key);
+          if (x && x.auto) ro.skip[key] = 1; else ro.man = ro.man.filter(m => m.key !== key);
+          delete ro.qty[key]; save(); return self();
+        }
+      });
+      $('mBody').addEventListener('input', e => { const q = e.target.closest('[data-qk]'); if (q) setQ(q.dataset.qk, num(q.value)); });
+      $('v19RoAdd').onclick = () => v19PickProduct(vid, self);
+      if ($('v19RoBk')) $('v19RoBk').onclick = back;
+      const make = kind => {
+        const items = v19Draft(vid).filter(x => num(x.qty) > 0);
+        if (!items.length) return toast('Set a quantity first');
+        const o = v18NewOrder(kind, null, v, items.map(x => Object.assign({ name: x.name, qty: round2(num(x.qty)), rate: round2(num(x.rate)), pid: x.pid }, x.k && x.k !== 'u:' ? { k: x.k } : {})));
+        o.fromReorder = 1;
+        S.orders.unshift(o);
+        S.reorder[vid] = { qty: {}, skip: {}, man: [] };
+        save();
+        toast(`${o.no} saved`);
+        sendOrderWhatsApp(o);
+        v18OrderView(o, self);
+      };
+      if ($('v19RoQt')) $('v19RoQt').onclick = () => make('QUOTE');
+      if ($('v19RoPo')) $('v19RoPo').onclick = () => confirmDialog('Make purchase order now?', `Skip the quotation and send a <b>purchase order</b> to ${esc(v.name)} for ${d.length} item${d.length === 1 ? '' : 's'}.`, 'Make PO', () => make('PO'), 'indigo');
+    }
+  });
+}
+function v19PickProduct(vid, back) {
+  const ro = v19RO(vid);
+  let q = '';
+  openModal({
+    title: 'Add to the next order',
+    back,
+    body: `<input class="search" id="v19PkQ" type="search" placeholder="Search product…" autocomplete="off" /><div id="v19PkL"></div>
+      <div class="hint">This vendor's products come first. Items with sizes / colours: pick the one you need.</div>`,
+    onMount: () => {
+      const draw = () => {
+        const s = cleanName(q).toLowerCase();
+        const list = S.products.filter(p => !s || p.key.includes(s) || (p.barcode || '').includes(s))
+          .sort((a, b) => (b.vendorId === vid) - (a.vendorId === vid) || a.name.localeCompare(b.name)).slice(0, 60);
+        $('v19PkL').innerHTML = list.map(p => { const os = v18Opts(p);
+          return os.map(o => `<button type="button" class="row" data-pp="${esc(p.key)}" data-po="${esc(o.k)}"><div class="row-main"><div class="row-t">${esc(v18LineName(p, o))}</div><div class="row-s">${o.stock != null ? fmtQty(o.stock) + ' in stock' : 'no stock count'}${p.vendorId === vid ? ' · this vendor' : ''}</div></div><b>+</b></button>`).join(''); }).join('') || '<div class="empty">No product found.</div>';
+      };
+      $('v19PkQ').addEventListener('input', e => { q = e.target.value; draw(); });
+      $('v19PkL').addEventListener('click', e => {
+        const b = e.target.closest('[data-pp]'); if (!b) return;
+        const p = S.products.find(x => x.key === b.dataset.pp), o = p && v18Opts(p).find(x => x.k === b.dataset.po);
+        if (!p || !o) return;
+        const pid = productId(p), key = v19Key(pid, o.k);
+        delete ro.skip[key];
+        if (!ro.man.some(m => m.key === key) && !v19AutoItems(vid).some(a => a.key === key))
+          ro.man.push({ key, pid, k: o.k, name: v18LineName(p, o), qty: 1, rate: num(o.cost) || num(p.cost), stock: o.stock });
+        save(); toast(`${v18LineName(p, o)} added`); back();
+      });
+      draw();
+      setTimeout(() => $('v19PkQ').focus(), 60);
+    }
+  });
+}
+// Vendors screen: Reorder banner on top
+const v19OpenVendors0 = openVendors;
+openVendors = function () {
+  const r = v19OpenVendors0.apply(this, arguments);
+  const body = $('mBody');
+  if (body && !body.querySelector('.v19-rb')) {
+    const n = v19ReorderCount();
+    body.insertAdjacentHTML('afterbegin', `<button type="button" class="v19-rb ${n ? 'on' : ''}" id="v19RoBtn"><span>🔔</span><div><b>Reorder</b><i>${n ? `${n} item${n === 1 ? '' : 's'} ready to order, grouped by vendor` : 'Low-stock items gather here by vendor'}</i></div><em>${n || ''}</em><b>›</b></button>`);
+    $('v19RoBtn').onclick = () => v19Reorder(() => openVendors());
+  }
+  return r;
+};
+
+/* ---------------------------------------------------------------- nav: Accounts tab */
+const v19BnavGo0 = bnavGo;
+bnavGo = function (tab) { if (tab === 'accounts') { vibrate(); return v19Accounts(); } return v19BnavGo0.apply(this, arguments); };
+
+function v19Boot() {
+  const nav = document.querySelector('.bnav');
+  if (nav && !nav.querySelector('[data-nav="accounts"]')) {
+    const rep = nav.querySelector('[data-nav="reports"]');
+    const b = document.createElement('button');
+    b.type = 'button'; b.dataset.nav = 'accounts';
+    b.innerHTML = '<i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 15h2"/></svg></i>Accounts';
+    b.onclick = () => bnavGo('accounts');
+    nav.insertBefore(b, rep);
+    nav.classList.add('v19-6');
+  }
+  const list = $('itemsList');
+  list.addEventListener('input', e => { const c = e.target.closest('.item[data-id]'); if (c && e.target.dataset.f) v19DecorateCost(c); });
+  list.addEventListener('focusin', e => {
+    if (e.target.dataset.f !== 'rate') return;
+    const c = e.target.closest('.item[data-id]'), it = c && S.current.items.find(x => x.id === c.dataset.id);
+    if (it) v19Prev = { id: it.id, list: v19ListRate(it) };
+  });
+  list.addEventListener('focusout', e => { if (e.target.dataset.f === 'rate') { const c = e.target.closest('.item[data-id]'); v19DecorateCost(c); v19BelowCost(c); } });
+  list.addEventListener('click', e => {
+    const c = e.target.closest('.v19-cost'); if (!c) return;
+    const card = c.closest('.item[data-id]');
+    if (S.costMode !== 'code') return;
+    v19Peek = card.dataset.id; v19DecorateCost(card);
+    setTimeout(() => { if (v19Peek === card.dataset.id) { v19Peek = ''; v19DecorateCost(document.querySelector(`#itemsList .item[data-id="${CSS.escape(card.dataset.id)}"]`)); } }, 3000);
+  });
+  const cats = $('padCats');
+  if (cats) cats.addEventListener('click', e => {
+    const b = e.target.closest('[data-v19pf]'); if (!b) return;
+    e.stopPropagation();
+    const k = b.dataset.v19pf;
+    if (k === 'stk') { S.v19NoStk = !S.v19NoStk; if (S.v19NoStk) v19PadF = ''; save(); }
+    else v19PadF = v19PadF === k ? '' : k;
+    v19RefreshTiles();
+  }, true);
+  renderItems();
+  setTimeout(v19TrialStrip, 2500);
+}
+
+/* ---------------------------------------------------------------- 5. BARCODE LABEL SETTINGS v2
+   Until the shop saves the new settings, labels print exactly as before (old engine).
+   After saving, S.labelSet.v2 = true and every print path (Print / Bluetooth / Wi-Fi) uses the layout below:
+   media (roll 1-3 across, A4 sheet, custom page), margins, free element positions (% of the label),
+   printer language TSPL / ZPL (Zebra) / ESC/POS (picture) / A4 (browser print). */
+const V19_MEDIA = {
+  roll1: { n: '1 across', h: '1 sticker / row', roll: true, cols: 1, pageW: 40, lh: 25, gapX: 0, gapY: 2, mL: 1, mR: 1 },
+  roll2: { n: '2 across', h: '2 stickers / row', roll: true, cols: 2, pageW: 80, lh: 25, gapX: 2, gapY: 2, mL: 1, mR: 1 },
+  roll3: { n: '3 across', h: '3 stickers / row', roll: true, cols: 3, pageW: 100, lh: 25, gapX: 2, gapY: 2, mL: 1, mR: 1 },
+  a4: { n: 'A4 sheet', h: 'laser / inkjet', roll: false, cols: 3, rows: 8, pageW: 210, pageH: 297, gapX: 2.5, gapY: 0, mT: 13.1, mB: 13.1, mL: 7.2, mR: 7.2 },
+  custom: { n: 'Custom page', h: 'e.g. 4 × 2 in', roll: false, cols: 2, rows: 1, pageW: 101.6, pageH: 50.8, gapX: 3, gapY: 0, mT: 2, mB: 2, mL: 2, mR: 2 }
+};
+const V19_A4 = [
+  { n: '21 per sheet (63.5×38.1)', cols: 3, rows: 7, gapX: 2.5, gapY: 0, mT: 15.15, mB: 15.15, mL: 7.2, mR: 7.2 },
+  { n: '24 per sheet (64×33.9)', cols: 3, rows: 8, gapX: 2.5, gapY: 0, mT: 13.1, mB: 13.1, mL: 7.2, mR: 7.2 },
+  { n: '40 per sheet (48.5×25.4)', cols: 4, rows: 10, gapX: 0, gapY: 0, mT: 21.5, mB: 21.5, mL: 8, mR: 8 },
+  { n: '65 per sheet (38.1×21.2)', cols: 5, rows: 13, gapX: 2.5, gapY: 0, mT: 10.7, mB: 10.7, mL: 4.75, mR: 4.75 }
+];
+const V19_ELS = [
+  { id: 'shop', n: 'Shop name', x: 3, y: 2, w: 94, h: 13, al: 'center', b: false },
+  { id: 'name', n: 'Product name', x: 3, y: 15, w: 94, h: 15, al: 'center', b: true },
+  { id: 'var', n: 'Size / colour', x: 3, y: 30, w: 94, h: 11, al: 'center', b: false, vis: false },
+  { id: 'price', n: 'Price', x: 3, y: 30, w: 94, h: 17, al: 'center', b: true },
+  { id: 'bar', n: 'Barcode', x: 4, y: 48, w: 92, h: 36, al: 'center', b: false },
+  { id: 'code', n: 'Barcode number', x: 3, y: 85, w: 94, h: 13, al: 'center', b: false }
+];
+const V19_PT = { tspl: 'Label printer (TSPL) · Xprinter, TSC, Gprinter', zpl: 'Label printer (ZPL) · Zebra', escpos: 'Receipt printer · one label under the other', a4: 'A4 laser / inkjet · prints a page' };
+const v19N = (v, lo, hi, d) => { const n = parseFloat(v); return isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+
+/** Old settings → a full v2 settings object (nothing saved). */
+function v19LblFrom(raw) {
+  const c = Object.assign({}, LABEL_DEFAULT, raw || {});
+  if (raw && raw.v2) return v19LblClean(raw);
+  const cols = Math.round(v19N(c.cols, 1, 3, 1));
+  const els = V19_ELS.map(e => Object.assign({}, e, { vis: e.id === 'var' ? false : e.id === 'shop' ? c.shop !== false : e.id === 'name' ? c.name !== false : e.id === 'price' ? c.price !== false : e.id === 'code' ? c.digits !== false : true }));
+  return v19LblClean({ v2: true, media: 'roll' + cols, cols, pageW: round2(cols * num(c.w) + (cols - 1) * num(c.colGap)), lh: num(c.h), gapX: num(c.colGap), gapY: num(c.gap),
+    mL: 0, mR: 0, mT: 0, mB: 0, rows: 1, pageH: 297, ptype: c.lang === 'tspl' ? 'tspl' : 'escpos', dpi: 203, sensor: 'gap', speed: 4, density: num(c.density) || 8,
+    offX: num(c.offX), offY: num(c.offY), flip: !!c.flip, els, startAt: 1 });
+}
+function v19LblClean(r) {
+  const m = V19_MEDIA[r.media] ? r.media : 'roll1', M = V19_MEDIA[m];
+  const o = {
+    v2: true, media: m, cols: Math.round(v19N(r.cols, 1, 10, M.cols)), rows: Math.round(v19N(r.rows, 1, 30, M.rows || 1)),
+    pageW: v19N(r.pageW, 10, 300, M.pageW), pageH: v19N(r.pageH, 10, 420, M.pageH || 297), lh: v19N(r.lh, 8, 200, M.lh || 25),
+    gapX: v19N(r.gapX, 0, 20, M.gapX), gapY: v19N(r.gapY, 0, 20, M.gapY), mL: v19N(r.mL, 0, 40, M.mL || 0), mR: v19N(r.mR, 0, 40, M.mR || 0),
+    mT: v19N(r.mT, 0, 40, M.mT || 0), mB: v19N(r.mB, 0, 40, M.mB || 0),
+    ptype: V19_PT[r.ptype] ? r.ptype : M.roll ? 'tspl' : 'a4', dpi: [203, 300].includes(+r.dpi) ? +r.dpi : 203,
+    sensor: ['gap', 'mark', 'cont'].includes(r.sensor) ? r.sensor : 'gap', speed: Math.round(v19N(r.speed, 1, 8, 4)), density: Math.round(v19N(r.density, 1, 15, 8)),
+    offX: v19N(r.offX, -20, 20, 0), offY: v19N(r.offY, -20, 20, 0), flip: !!r.flip, startAt: Math.round(v19N(r.startAt, 1, 400, 1))
+  };
+  if (M.roll) o.rows = 1;
+  const src = Array.isArray(r.els) ? r.els : [];
+  o.els = V19_ELS.map(d => { const e = src.find(x => x && x.id === d.id) || {};
+    return { id: d.id, n: d.n, vis: e.vis != null ? !!e.vis : d.vis !== false, x: v19N(e.x, 0, 100, d.x), y: v19N(e.y, 0, 100, d.y), w: v19N(e.w, 3, 100, d.w), h: v19N(e.h, 3, 100, d.h),
+      al: ['left', 'center', 'right'].includes(e.al) ? e.al : d.al, b: e.b != null ? !!e.b : d.b, fs: v19N(e.fs, 20, 300, 100) }; });
+  return o;
+}
+/** Sizes worked out from the page: label width / height in mm. */
+function v19Geo(c) {
+  const M = V19_MEDIA[c.media], roll = M.roll;
+  const w = (c.pageW - c.mL - c.mR - c.gapX * (c.cols - 1)) / c.cols;
+  const h = roll ? c.lh : (c.pageH - c.mT - c.mB - c.gapY * (c.rows - 1)) / c.rows;
+  const pageH = roll ? c.lh : c.pageH;
+  return { roll, w: round2(w), h: round2(h), pageH, ok: w > 3 && h > 3, per: c.cols * (roll ? 1 : c.rows) };
+}
+// labelCfg keeps the old checked values and adds the new ones when they were saved
+const v19LabelCfg0 = labelCfg;
+labelCfg = function (raw = S.labelSet) {
+  const c = v19LabelCfg0.apply(this, arguments);
+  if (!raw || !raw.v2) return c;
+  const n = v19LblClean(raw), g = v19Geo(n);
+  return Object.assign(c, n, { w: g.w, h: g.h, cols: n.cols, colGap: n.gapX, gap: n.gapY, lang: n.ptype === 'escpos' ? 'escpos' : 'tspl', density: n.density, offX: n.offX, offY: n.offY, flip: n.flip });
+};
+
+/** What each part of the label says for this product. */
+function v19LblText(p, c) {
+  const vis = id => (c.els.find(e => e.id === id) || {}).vis;
+  let name = p.name || '', vr = '';
+  const m = /^(.*?) · (.+)$/.exec(name);
+  if (m && vis('var')) { name = m[1]; vr = m[2]; }
+  return { shop: S.shopName || 'SWIFTBILL POS', name, var: vr, price: p.rate ? fmt(p.rate) : '', code: cleanCode(p.barcode), bar: cleanCode(p.barcode) };
+}
+/** One sticker as HTML in mm (preview, browser print, A4). */
+function v19LblBox(p, c, g, border) {
+  const T = v19LblText(p, c);
+  const els = c.els.filter(e => e.vis).map(e => {
+    const st = `left:${e.x}%;top:${e.y}%;width:${e.w}%;height:${e.h}%;`;
+    if (e.id === 'bar') return T.bar ? `<div class="v19-le bar" style="${st}">${code128SVG(T.bar, { module: 2, height: 60, quiet: 0 })}</div>` : '';
+    const fs = (e.h / 100 * g.h * 0.8 * e.fs / 100).toFixed(2);
+    return `<div class="v19-le" style="${st}justify-content:${e.al === 'left' ? 'flex-start' : e.al === 'right' ? 'flex-end' : 'center'};font-size:${fs}mm;font-weight:${e.b ? 800 : 500}">${esc(T[e.id] || '')}</div>`;
+  }).join('');
+  return `<div class="v19-lb${border ? ' bd' : ''}" style="width:${g.w}mm;height:${g.h}mm">${els}</div>`;
+}
+const v19LabelRow0 = labelRowHTML;
+labelRowHTML = function (row, c, L) {
+  if (!c || !c.v2) return v19LabelRow0.apply(this, arguments);
+  const g = v19Geo(c);
+  return `<div class="v19-lrow" style="width:${c.pageW}mm;height:${g.h}mm;padding:0 ${c.mR}mm 0 ${c.mL}mm;gap:${c.gapX}mm">${row.slice(0, c.cols).map(p => v19LblBox(p, c, g)).join('')}</div>`;
+};
+const v19PrintPages0 = printLabelPages;
+printLabelPages = function (jobs, c) {
+  if (!c || !c.v2) return v19PrintPages0.apply(this, arguments);
+  if (printPending) return;
+  printPending = true;
+  const g = v19Geo(c), all = [];
+  jobs.forEach(({ p, copies }) => { for (let k = 0; k < copies; k++) all.push(p); });
+  const pages = [];
+  const skip = g.roll ? 0 : Math.max(0, Math.min(g.per - 1, c.startAt - 1));
+  const slots = Array(skip).fill(null).concat(all);
+  for (let i = 0; i < slots.length; i += g.per) pages.push(slots.slice(i, i + g.per));
+  const pageH = g.roll ? g.h : c.pageH;
+  const pa = $('printArea');
+  pa.style.width = c.pageW + 'mm';
+  pa.innerHTML = pages.map(pg => `<div class="v19-pg" style="width:${c.pageW}mm;height:${pageH}mm">${pg.map((p, i) => {
+    const col = i % c.cols, row = Math.floor(i / c.cols);
+    const x = c.mL + col * (g.w + c.gapX) + c.offX, y = (g.roll ? 0 : c.mT + row * (g.h + c.gapY)) + c.offY;
+    return p ? `<div class="v19-ls" style="left:${x}mm;top:${y}mm">${v19LblBox(p, c, g)}</div>` : '';
+  }).join('')}</div>`).join('');
+  let st = $('pageSizeStyle');
+  if (!st) { st = document.createElement('style'); st.id = 'pageSizeStyle'; document.head.appendChild(st); }
+  st.textContent = `@page { size: ${c.pageW}mm ${pageH}mm; margin: 0; }`;
+  pa.classList.add('measure'); v19Fit(pa); pa.classList.remove('measure');
+  requestAnimationFrame(() => requestAnimationFrame(() => { try { window.print(); } finally { setTimeout(() => { printPending = false; }, 800); } }));
+};
+
+/** Shrinks label texts that are wider than their box (HTML preview / print). */
+function v19Fit(root) {
+  if (!root) return;
+  root.querySelectorAll('.v19-le:not(.bar), .v19-de:not(.bar)').forEach(el => {
+    let fs = parseFloat(el.style.fontSize), u = el.style.fontSize.replace(/[\d.]/g, ''), n = 0;
+    while (el.scrollWidth > el.clientWidth + 1 && fs > 1 && n++ < 40) { fs *= 0.93; el.style.fontSize = fs.toFixed(2) + u; }
+  });
+}
+/** Rows of c.cols stickers, identical rows grouped (one print command each). */
+function v19Groups(jobs, c) {
+  const groups = [];
+  labelRows(jobs, Object.assign({}, c, { cols: c.cols })).forEach(r => {
+    const sig = r.map(p => p.key + '|' + p.barcode).join('\u0001'), g = groups[groups.length - 1];
+    if (g && g.sig === sig) g.n++; else groups.push({ sig, row: r, n: 1 });
+  });
+  return groups;
+}
+const v19Ascii = s => /^[\x20-\x7e]*$/.test(s);
+function v19Modules(code) { const w = code128Widths(code); return w ? [...w].reduce((s, d) => s + +d, 0) : 0; }
+
+/* ---------- TSPL (any dpi, free layout) ---------- */
+function v19TSPL(jobs, c, test) {
+  const bytes = [], put = s => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i) & 0xff); }, cmd = s => put(s + '\r\n');
+  const g = v19Geo(c), k = c.dpi / 25.4, D = mm => Math.round(mm * k), q = s => String(s).replace(/"/g, "'");
+  cmd(`SIZE ${c.pageW} mm,${g.h} mm`);
+  cmd(c.sensor === 'mark' ? `BLINE ${c.gapY} mm,0 mm` : c.sensor === 'cont' ? 'GAP 0 mm,0 mm' : `GAP ${c.gapY} mm,0 mm`);
+  cmd(`SPEED ${c.speed}`); cmd(`DENSITY ${c.density}`); cmd(`DIRECTION ${c.flip ? 0 : 1}`); cmd('REFERENCE 0,0'); cmd('SET TEAR ON');
+  const scale = k / 8;   // TSPL bitmap fonts are designed for 203 dpi
+  v19Groups(jobs, c).forEach(({ row, n }) => {
+    cmd('CLS');
+    row.forEach((p, i) => {
+      const lx = c.mL + i * (g.w + c.gapX) + c.offX, ly = c.offY, T = v19LblText(p, c);
+      if (test) cmd(`BOX ${D(lx)},${D(ly)},${D(lx + g.w)},${D(ly + g.h)},2`);
+      c.els.filter(e => e.vis).forEach(e => {
+        const bx = D(lx + e.x / 100 * g.w), by = D(ly + e.y / 100 * g.h), bw = D(e.w / 100 * g.w), bh = D(e.h / 100 * g.h);
+        if (e.id === 'bar') {
+          if (!T.bar) return;
+          const mods = v19Modules(T.bar) || 100, nar = Math.max(1, Math.min(6, Math.floor(bw / mods)));
+          const x = bx + (e.al === 'left' ? 0 : e.al === 'right' ? bw - mods * nar : Math.round((bw - mods * nar) / 2));
+          cmd(`BARCODE ${Math.max(0, x)},${by},"128",${Math.max(16, bh)},0,0,${nar},${nar},"${q(T.bar)}"`);
+          return;
+        }
+        const s = T[e.id];
+        if (!s) return;
+        const hh = Math.round(bh * e.fs / 100);
+        if (v19Ascii(s)) {
+          let best = null;
+          TSPL_FONTS.forEach(([nm, cw, ch]) => { for (let m = 1; m <= 6; m++) { const W = cw * scale * m * s.length, H = ch * scale * m; if (H <= hh && W <= bw && (!best || H > best.H)) best = { nm, m, W, H }; } });
+          if (!best) { const [nm, cw, ch] = TSPL_FONTS[TSPL_FONTS.length - 1]; const max = Math.max(1, Math.floor(bw / (cw * scale))); best = { nm, m: 1, W: cw * scale * Math.min(s.length, max), H: ch * scale, cut: max }; }
+          const t = best.cut && s.length > best.cut ? s.slice(0, best.cut - 1) + '.' : s;
+          const x = bx + (e.al === 'left' ? 0 : e.al === 'right' ? bw - best.W : (bw - best.W) / 2), y = by + (bh - best.H) / 2;
+          cmd(`TEXT ${Math.max(0, Math.round(x))},${Math.max(0, Math.round(y))},"${best.nm}",0,${best.m},${best.m},"${q(t)}"`);
+        } else {
+          const bm = tsplTextBitmap(s, bw, Math.max(8, hh), e.b);
+          put(`BITMAP ${bx},${by + Math.round((bh - bm.h) / 2)},${bm.wb},${bm.h},0,`); bm.data.forEach(b => bytes.push(b)); put('\r\n');
+        }
+      });
+    });
+    cmd(`PRINT 1,${n}`);
+  });
+  return new Uint8Array(bytes);
+}
+
+/* ---------- ZPL (Zebra) ---------- */
+function v19ZPL(jobs, c, test) {
+  const g = v19Geo(c), k = c.dpi / 25.4, D = mm => Math.round(mm * k), out = [];
+  const zq = s => String(s).replace(/[\^~\\]/g, ' ');
+  v19Groups(jobs, c).forEach(({ row, n }) => {
+    let z = `^XA^CI28^PW${D(c.pageW)}^LL${D(g.h)}^LH0,0^PR${Math.min(14, Math.max(1, c.speed))}^MD${Math.round((c.density - 8) * 30 / 7)}^MN${c.sensor === 'mark' ? 'M' : c.sensor === 'cont' ? 'N' : 'Y'}^PO${c.flip ? 'I' : 'N'}`;
+    row.forEach((p, i) => {
+      const lx = c.mL + i * (g.w + c.gapX) + c.offX, ly = c.offY, T = v19LblText(p, c);
+      if (test) z += `^FO${D(lx)},${D(ly)}^GB${D(g.w)},${D(g.h)},2^FS`;
+      c.els.filter(e => e.vis).forEach(e => {
+        const bx = D(lx + e.x / 100 * g.w), by = D(ly + e.y / 100 * g.h), bw = D(e.w / 100 * g.w), bh = D(e.h / 100 * g.h);
+        if (e.id === 'bar') {
+          if (!T.bar) return;
+          const mods = (v19Modules(T.bar) || 100), nar = Math.max(1, Math.min(10, Math.floor(bw / mods)));
+          const x = bx + (e.al === 'left' ? 0 : e.al === 'right' ? bw - mods * nar : Math.round((bw - mods * nar) / 2));
+          z += `^FO${Math.max(0, x)},${by}^BY${nar},3,${bh}^BCN,${bh},N,N,N^FD${zq(T.bar)}^FS`;
+          return;
+        }
+        const s = T[e.id];
+        if (!s) return;
+        let h = Math.round(bh * 0.9 * e.fs / 100);
+        if (v19Ascii(s)) {
+          const wpc = 0.56;                                    // ^A0 average character width ≈ 0.56 × height
+          if (s.length * h * wpc > bw) h = Math.max(10, Math.floor(bw / (s.length * wpc)));
+          z += `^FO${bx},${by + Math.round((bh - h) / 2)}^A0N,${h},${h}^FB${bw},1,0,${e.al === 'left' ? 'L' : e.al === 'right' ? 'R' : 'C'},0^FD${zq(s)}^FS`;
+        } else {
+          const bm = tsplTextBitmap(s, bw, Math.max(8, h), e.b);
+          let hex = '';
+          bm.data.forEach(b => { hex += ((~b) & 0xff).toString(16).padStart(2, '0'); });
+          z += `^FO${bx},${by + Math.round((bh - bm.h) / 2)}^GFA,${bm.data.length},${bm.data.length},${bm.wb},${hex.toUpperCase()}^FS`;
+        }
+      });
+    });
+    z += `^PQ${n},0,1,Y^XZ`;
+    out.push(z);
+  });
+  const s = out.join('\n'), b = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+  return b;
+}
+
+/* ---------- receipt printer: each sticker drawn as a picture ---------- */
+function v19LblCanvas(p, c, g, dotsW, test) {
+  const k = 8, W = Math.min(dotsW, Math.round(g.w * k)), H = Math.round(g.h * k), T = v19LblText(p, c);
+  const cv = document.createElement('canvas'); cv.width = dotsW; cv.height = H;
+  const x0 = Math.round((dotsW - W) / 2), gx = cv.getContext('2d');
+  gx.fillStyle = '#fff'; gx.fillRect(0, 0, dotsW, H); gx.fillStyle = '#000';
+  if (test) { gx.lineWidth = 2; gx.strokeRect(x0 + 1, 1, W - 2, H - 2); }
+  c.els.filter(e => e.vis).forEach(e => {
+    const bx = x0 + e.x / 100 * W, by = e.y / 100 * H, bw = e.w / 100 * W, bh = e.h / 100 * H;
+    if (e.id === 'bar') {
+      const wd = code128Widths(T.bar); if (!wd) return;
+      const mods = v19Modules(T.bar), nar = Math.max(1, Math.floor(bw / mods));
+      let x = bx + (e.al === 'left' ? 0 : e.al === 'right' ? bw - mods * nar : (bw - mods * nar) / 2);
+      [...wd].forEach((d, i) => { const w = +d * nar; if (i % 2 === 0) gx.fillRect(Math.round(x), Math.round(by), w, Math.round(bh)); x += w; });
+      return;
+    }
+    const s = T[e.id]; if (!s) return;
+    let px = Math.floor(bh * 0.82 * e.fs / 100);
+    const f = () => `${e.b ? 800 : 600} ${px}px "SB Receipt", Roboto, Arial, sans-serif`;
+    gx.font = f();
+    while (px > 8 && gx.measureText(s).width > bw) { px--; gx.font = f(); }
+    gx.textBaseline = 'middle'; gx.textAlign = e.al === 'left' ? 'left' : e.al === 'right' ? 'right' : 'center';
+    gx.fillText(s, e.al === 'left' ? bx : e.al === 'right' ? bx + bw : bx + bw / 2, by + bh / 2 + 1, bw);
+  });
+  return cv;
+}
+function v19EscRaster(jobs, opts, c, test) {
+  const g = v19Geo(c), cols = (opts && opts.cols) || ESCPOS_COLS, dotsW = cols >= 48 ? 576 : 384, out = [0x1b, 0x40];
+  const wb = dotsW / 8;
+  jobs.forEach(({ p, copies }) => {
+    const cv = v19LblCanvas(p, c, g, dotsW, test), H = cv.height;
+    const img = cv.getContext('2d').getImageData(0, 0, dotsW, H).data, data = new Array(wb * H).fill(0);
+    for (let y = 0; y < H; y++) for (let x = 0; x < dotsW; x++) { const i = (y * dotsW + x) * 4; if (img[i] + img[i + 1] + img[i + 2] < 384) data[y * wb + (x >> 3)] |= 0x80 >> (x & 7); }
+    for (let n = 0; n < copies; n++) {
+      out.push(0x1d, 0x76, 0x30, 0, wb & 0xff, wb >> 8, H & 0xff, H >> 8);
+      for (let i = 0; i < data.length; i++) out.push(data[i]);
+      out.push(0x1b, 0x4a, Math.max(8, Math.round(c.gapY * 8)));   // feed the gap
+    }
+  });
+  out.push(0x1b, 0x64, 3);
+  if (opts && opts.cut) out.push(0x1d, 0x56, 0x42, 0);
+  return new Uint8Array(out);
+}
+const v19TSPL0 = labelsTSPL;
+labelsTSPL = function (jobs, c) {
+  if (!c || !c.v2) return v19TSPL0.apply(this, arguments);
+  return c.ptype === 'zpl' ? v19ZPL(jobs, c) : v19TSPL(jobs, c);
+};
+const v19Esc0 = labelsEscPos;
+labelsEscPos = function (jobs, opts, c = labelCfg()) {
+  if (!c || !c.v2) return v19Esc0.apply(this, arguments);
+  return v19EscRaster(jobs, opts, c);
+};
+
+/* ---------- settings screen (4 steps) ---------- */
+let v19LT = 0;
+function v19LabelSettings(done) {
+  let d = v19LblFrom(S.labelSet), sel = 'bar';
+  const sample = () => {
+    const p = S.products.find(x => x.barcode) || S.products[0] || { key: 'sample', name: 'Basmati Rice 5kg', rate: 1850 };
+    return Object.assign({}, p, { name: d.els.find(e => e.id === 'var').vis ? (p.name.includes(' · ') ? p.name : p.name + ' · Navy / L') : p.name, barcode: p.barcode || '8964000123457' });
+  };
+  const draw = () => {
+    const g = v19Geo(d), M = V19_MEDIA[d.media];
+    $('v19LsSum').textContent = g.ok ? `${g.w} × ${g.h} mm · ${g.per} per ${g.roll ? 'row' : 'sheet'} · ${Math.round(g.w / 25.4 * d.dpi)}×${Math.round(g.h / 25.4 * d.dpi)} dots @ ${d.dpi} dpi` : 'Sizes do not fit';
+    document.querySelectorAll('#v19LsTabs [data-t]').forEach(b => b.classList.toggle('on', +b.dataset.t === v19LT));
+    const nf = (l, k, u = 'mm', st = '0.1') => `<label class="v19-nf">${l}<span><input type="number" step="${st}" data-k="${k}" value="${d[k]}" /><i>${u}</i></span></label>`;
+    let h = '';
+    if (v19LT === 0) {
+      h = `<div class="sec-title">MEDIA TYPE</div><div class="v19-media">${Object.entries(V19_MEDIA).map(([k, m]) => `<button type="button" class="${d.media === k ? 'on' : ''}" data-media="${k}"><b>${m.n}</b><i>${m.h}</i></button>`).join('')}</div>
+        ${d.media === 'a4' ? `<div class="chips" style="margin:8px 0">${V19_A4.map((x, i) => `<button type="button" class="chip" data-a4="${i}">${x.n}</button>`).join('')}</div>` : ''}
+        <div class="sec-title">SIZE &amp; LAYOUT</div><div class="v19-g3">${M.roll ? nf('Roll width', 'pageW') + nf('Label height', 'lh') + nf('Across', 'cols', 'pcs', '1')
+          : nf('Page width', 'pageW') + nf('Page height', 'pageH') + nf('Columns', 'cols', 'pcs', '1') + nf('Rows', 'rows', 'pcs', '1')}</div>
+        <div class="sec-title">GAPS &amp; MARGINS</div><div class="v19-g3">${nf('Gap side', 'gapX') + nf(M.roll ? 'Gap feed' : 'Gap rows', 'gapY') + nf('Margin left', 'mL') + nf('Margin right', 'mR') + (M.roll ? '' : nf('Margin top', 'mT') + nf('Margin bottom', 'mB'))}</div>
+        <div class="v19-calc ${g.ok ? '' : 'bad'}"><span>Label size (auto)</span><b>${g.ok ? g.w + ' × ' + g.h + ' mm' : 'Does not fit — lower gaps / margins / columns'}</b></div>
+        <div class="v19-prev">${g.ok ? `<div class="v19-pz">${[0, 1].map(() => labelRowHTML(Array(d.cols).fill(sample()), Object.assign({ v2: true }, d), null)).join('<div style="height:' + d.gapY + 'mm"></div>')}</div>` : ''}<i>Preview · ${g.roll ? '2 rows of the roll' : 'top of the sheet'}</i></div>`;
+    } else if (v19LT === 1) {
+      const e = d.els.find(x => x.id === sel) || d.els[0];
+      h = `<div class="v19-dz" id="v19Dz"><div id="v19DzIn"></div></div><div class="hint" style="text-align:center;margin:-2px 0 8px;font-size:12px">Drag a part to move it · drag the blue corner to resize</div>
+        <div class="sec-title">ON THE LABEL</div><div class="v19-els">${d.els.map(x => `<label class="${x.id === sel ? 'on' : ''}"><input type="checkbox" data-vis="${x.id}" ${x.vis ? 'checked' : ''}/><button type="button" data-sel="${x.id}">${x.n}</button></label>`).join('')}</div>
+        <div class="sec-title">SELECTED: ${esc(e.n.toUpperCase())}</div>
+        <div class="v19-g4">${[['X', 'x'], ['Y', 'y'], ['Width', 'w'], ['Height', 'h']].map(([l, k]) => `<label class="v19-nf">${l}<span><input type="number" step="1" data-ek="${k}" value="${Math.round(e[k])}" /><i>%</i></span></label>`).join('')}</div>
+        <div class="v19-g3"><div><div class="v19-sl">ALIGN</div><div class="seg v19-seg" id="v19Al">${['left', 'center', 'right'].map(a => `<button type="button" data-al="${a}" class="${e.al === a ? 'on' : ''}">${a[0].toUpperCase() + a.slice(1)}</button>`).join('')}</div></div>
+          ${e.id === 'bar' ? '' : `<label class="v19-nf">Text size<span><input type="number" step="5" data-ek="fs" value="${e.fs}" /><i>%</i></span></label><label class="sw-row" style="align-self:end"><input type="checkbox" data-eb="1" ${e.b ? 'checked' : ''}/> <span>Bold</span></label>`}</div>`;
+    } else if (v19LT === 2) {
+      h = `<div class="sec-title">PRINTER TYPE</div><div class="v19-pt">${Object.entries(V19_PT).map(([k, l]) => { const [a, b] = l.split(' · '); return `<button type="button" class="${d.ptype === k ? 'on' : ''}" data-pt="${k}"><b>${a}</b><i>${b}</i></button>`; }).join('')}</div>
+        ${d.ptype === 'a4' ? '<div class="hint">Prints through the phone / laptop print screen (A4 sheet or any page). Use 🖨 Print labels.</div>' : `
+        <div class="v19-g3"><label class="v19-nf">Resolution<span><select data-k="dpi">${[203, 300].map(x => `<option ${d.dpi === x ? 'selected' : ''}>${x}</option>`).join('')}</select><i>dpi</i></span></label>
+          <label class="v19-nf">Speed<span><input type="number" step="1" data-k="speed" value="${d.speed}" /><i>ips</i></span></label></div>
+        <div class="v19-sl">PAPER SENSOR</div><div class="seg v19-seg" id="v19Sn">${[['gap', 'Gap (die-cut)'], ['mark', 'Black mark'], ['cont', 'Continuous']].map(([k, l]) => `<button type="button" data-sn="${k}" class="${d.sensor === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <label class="v19-nf">Darkness: <b id="v19DkV">${d.density}</b><input type="range" min="1" max="15" data-k="density" value="${d.density}" /></label>
+        <div class="v19-g3">${nf('Shift → (X)', 'offX')}${nf('Shift ↓ (Y)', 'offY')}</div>
+        <label class="sw-row"><input type="checkbox" data-flip="1" ${d.flip ? 'checked' : ''}/> <span>Print upside down (turn 180°)</span></label>
+        <div class="hint">If the print is moved, shift it here in mm (− = left / up). Test print adds a border around each sticker.</div>`}
+        <div class="btn-row"><button type="button" class="btn grow" id="v19LtBt">🧪 Test · Bluetooth</button><button type="button" class="btn grow" id="v19LtWf">🧪 Test · Wi-Fi</button><button type="button" class="btn grow" id="v19LtPr">🧪 Test · Print</button></div>`;
+    } else {
+      const tp = Array.isArray(S.labelTpls) ? S.labelTpls : [];
+      h = `<div class="sec-title">SAVED TEMPLATES</div><div class="v19-tpn"><input id="v19TpN" maxlength="40" autocomplete="off" placeholder="Template name, e.g. Grocery 2-up" /><button type="button" class="btn" id="v19TpS">Save</button></div>
+        ${tp.length ? tp.map((t, i) => { const gg = v19Geo(v19LblClean(t.cfg)); return `<div class="v19-tp"><button type="button" data-tl="${i}"><b>${esc(t.name)}</b><i>${esc(V19_MEDIA[t.cfg.media] ? V19_MEDIA[t.cfg.media].n : '')} · ${gg.w}×${gg.h} mm · ${esc((V19_PT[t.cfg.ptype] || '').split(' · ')[0])}</i></button><button type="button" class="v19-x" data-td="${i}" aria-label="Delete template">✕</button></div>`; }).join('') : '<div class="empty" style="margin:4px 0">No templates yet. Set paper, design and printer, then save it here with a name.</div>'}
+        ${g.roll ? '' : `<div class="sec-title">PRINT JOB</div><label class="v19-nf">Start at label # (half-used sheet)<span><input type="number" step="1" min="1" data-k="startAt" value="${d.startAt}" /><i>#</i></span></label><div class="hint">Skip the stickers already used on the first sheet.</div>`}`;
+    }
+    $('v19LsB').innerHTML = h;
+    const pz = document.querySelector('.v19-pz');
+    if (pz) { const room = $('v19LsB').clientWidth - 28, px = d.pageW * 96 / 25.4; pz.style.zoom = Math.max(0.4, Math.min(2.2, room / px)).toFixed(2); v19Fit(pz); }
+    if (v19LT === 1) drawDesign();
+  };
+  const drawDesign = () => {
+    const g = v19Geo(d), box = $('v19Dz');
+    if (!box || !g.ok) return;
+    const sc = Math.min((box.clientWidth - 24) / g.w, 220 / g.h);
+    const c = Object.assign({ v2: true }, d), p = sample(), T = v19LblText(p, c);
+    $('v19DzIn').style.cssText = `width:${g.w * sc}px;height:${g.h * sc}px`;
+    $('v19DzIn').innerHTML = d.els.filter(e => e.vis).map(e => {
+      const st = `left:${e.x}%;top:${e.y}%;width:${e.w}%;height:${e.h}%;`;
+      const inner = e.id === 'bar' ? code128SVG(T.bar || '8964000123457', { module: 2, height: 60, quiet: 0 }) : esc(T[e.id] || e.n);
+      return `<div class="v19-de ${e.id === sel ? 'on' : ''} ${e.id === 'bar' ? 'bar' : ''}" data-de="${e.id}" style="${st}justify-content:${e.al === 'left' ? 'flex-start' : e.al === 'right' ? 'flex-end' : 'center'};font-size:${(e.h / 100 * g.h * sc * 0.8 * e.fs / 100).toFixed(1)}px;font-weight:${e.b ? 800 : 500}">${inner}${e.id === sel ? '<b class="v19-hd" data-hd="1"></b>' : ''}</div>`;
+    }).join('');
+    v19Fit($('v19DzIn'));
+  };
+  const setD = (k, v) => {
+    d[k] = v;
+    if (k === 'media') Object.assign(d, V19_MEDIA[v], { media: v, ptype: v === 'a4' ? 'a4' : d.ptype === 'a4' ? 'tspl' : d.ptype });
+    d = v19LblClean(d);
+  };
+  const back = () => done();
+  openModal({
+    title: '🏷 Label settings',
+    back,
+    body: `<div class="v19-lsum" id="v19LsSum"></div>
+      <div class="v19-steps v19-tabs" id="v19LsTabs">${['Paper', 'Design', 'Printer', 'Saved'].map((t, i) => `<button type="button" data-t="${i}">${i + 1} ${t}</button>`).join('')}</div>
+      <div id="v19LsB"></div>`,
+    footer: `<button class="btn grow" id="v19LsNo">Cancel</button><button class="btn grow primary" id="v19LsOk">Save settings</button>`,
+    onMount: () => {
+      const body = $('mBody');
+      body.addEventListener('click', e => {
+        const t = e.target.closest('[data-t]'); if (t && t.closest('#v19LsTabs')) { v19LT = +t.dataset.t; return draw(); }
+        const m = e.target.closest('[data-media]'); if (m) { setD('media', m.dataset.media); return draw(); }
+        const a4 = e.target.closest('[data-a4]'); if (a4) { d = v19LblClean(Object.assign(d, V19_A4[+a4.dataset.a4])); return draw(); }
+        const s = e.target.closest('[data-sel]'); if (s) { e.preventDefault(); sel = s.dataset.sel; return draw(); }
+        const al = e.target.closest('[data-al]'); if (al) { d.els.find(x => x.id === sel).al = al.dataset.al; return draw(); }
+        const pt = e.target.closest('[data-pt]'); if (pt) { d.ptype = pt.dataset.pt; if (d.ptype === 'a4' && V19_MEDIA[d.media].roll) setD('media', 'a4'); if (d.ptype !== 'a4' && !V19_MEDIA[d.media].roll && d.media === 'a4') setD('media', 'roll' + Math.min(3, d.cols)); d.ptype = pt.dataset.pt; return draw(); }
+        const sn = e.target.closest('[data-sn]'); if (sn) { d.sensor = sn.dataset.sn; return draw(); }
+        const tl = e.target.closest('[data-tl]'); if (tl) { d = v19LblClean(S.labelTpls[+tl.dataset.tl].cfg); toast('Template loaded — tap Save settings to use it'); return draw(); }
+        const td = e.target.closest('[data-td]'); if (td) { S.labelTpls.splice(+td.dataset.td, 1); save(); return draw(); }
+        if (e.target.id === 'v19TpS') {
+          const g = v19Geo(d), nm = cleanName($('v19TpN').value) || `${g.w}×${g.h} ${V19_MEDIA[d.media].n}`;
+          S.labelTpls = Array.isArray(S.labelTpls) ? S.labelTpls : [];
+          const i = S.labelTpls.findIndex(x => x.name === nm), rec = { name: nm, cfg: JSON.parse(JSON.stringify(d)) };
+          if (i >= 0) S.labelTpls[i] = rec; else S.labelTpls.push(rec);
+          save(); toast(`Template "${nm}" saved`); return draw();
+        }
+        const test = e.target.closest('#v19LtBt, #v19LtWf, #v19LtPr');
+        if (test) {
+          const c = labelCfg(Object.assign({}, d, { v2: true })), j = [{ p: Object.assign({ key: 'test' }, sample()), copies: 1 }];
+          if (test.id === 'v19LtPr') return printLabelPages(j, c);
+          const bytes = c.ptype === 'zpl' ? v19ZPL(j, c, true) : c.ptype === 'escpos' ? v19EscRaster(j, test.id === 'v19LtBt' ? btJobOpts() : { cols: ESCPOS_COLS, cut: true }, c, true) : v19TSPL(j, c, true);
+          if (test.id === 'v19LtBt') return v18LblBt(bytes);
+          if (!v18LblHost()) return toast('Set the label printer IP in Settings first');
+          return sendDirectPrint(bytes, 'Test label', v18LblHost(), v18LblPort());
+        }
+      });
+      body.addEventListener('change', e => {
+        const t = e.target;
+        if (t.dataset.k) { setD(t.dataset.k, t.type === 'number' || t.type === 'range' || t.tagName === 'SELECT' ? num(t.value) : t.value); return draw(); }
+        if (t.dataset.vis) { d.els.find(x => x.id === t.dataset.vis).vis = t.checked; return draw(); }
+        if (t.dataset.ek) { const el = d.els.find(x => x.id === sel); el[t.dataset.ek] = num(t.value); d = v19LblClean(d); return draw(); }
+        if (t.dataset.eb) { d.els.find(x => x.id === sel).b = t.checked; return draw(); }
+        if (t.dataset.flip) { d.flip = t.checked; }
+      });
+      body.addEventListener('input', e => { if (e.target.type === 'range') $('v19DkV').textContent = e.target.value; });
+      // drag to move / resize in the designer
+      let drag = null;
+      body.addEventListener('pointerdown', e => {
+        const de = e.target.closest('[data-de]'); if (!de) return;
+        e.preventDefault();
+        const id = de.dataset.de, el = d.els.find(x => x.id === id), r = $('v19DzIn').getBoundingClientRect();
+        if (sel !== id) { sel = id; draw(); }
+        drag = { id, rs: !!e.target.closest('[data-hd]'), sx: e.clientX, sy: e.clientY, o: { x: el.x, y: el.y, w: el.w, h: el.h }, W: r.width, H: r.height };
+      });
+      const mv = e => {
+        if (!drag) return;
+        const el = d.els.find(x => x.id === drag.id), dx = (e.clientX - drag.sx) / drag.W * 100, dy = (e.clientY - drag.sy) / drag.H * 100, o = drag.o;
+        if (drag.rs) { el.w = Math.round(Math.max(5, Math.min(100 - el.x, o.w + dx))); el.h = Math.round(Math.max(4, Math.min(100 - el.y, o.h + dy))); }
+        else { el.x = Math.round(Math.max(0, Math.min(100 - el.w, o.x + dx))); el.y = Math.round(Math.max(0, Math.min(100 - el.h, o.y + dy))); }
+        drawDesign();
+      };
+      const up = () => { if (drag) { drag = null; draw(); } };
+      window.addEventListener('pointermove', mv);
+      window.addEventListener('pointerup', up, { once: false });
+      $('v19LsNo').onclick = () => { window.removeEventListener('pointermove', mv); back(); };
+      $('v19LsOk').onclick = () => {
+        const g = v19Geo(d);
+        if (!g.ok) { v19LT = 0; draw(); return toast('Label sizes do not fit — fix Paper first'); }
+        // keep the old fields in step so every older screen reads sensible values
+        const v = id => d.els.find(x => x.id === id).vis;
+        S.labelSet = Object.assign({}, d, { v2: true, w: Math.min(110, Math.max(15, g.w)), h: Math.min(100, Math.max(10, g.h)), cols: d.cols, colGap: d.gapX, gap: d.gapY,
+          lang: d.ptype === 'escpos' ? 'escpos' : 'tspl', shop: v('shop'), name: v('name'), price: v('price'), digits: v('code') });
+        save(); toast('Label settings saved');
+        window.removeEventListener('pointermove', mv);
+        back();
+      };
+      draw();
+    }
+  });
+}
+// "Print Barcode Labels": the old settings box becomes one button to the new settings screen
+const v19OpenLabels0 = openLabels;
+openLabels = function (onBack, preset) {
+  const r = v19OpenLabels0.apply(this, arguments);
+  const set = $('lbSet');
+  if (set && !$('v19LbSet')) {
+    const c = labelCfg(), g = c.v2 ? v19Geo(c) : null;
+    set.style.display = 'none';
+    set.insertAdjacentHTML('afterend', `<button type="button" class="btn full v19-lbs" id="v19LbSet">⚙ Label settings — <span>${g ? `${esc(V19_MEDIA[c.media].n)} · ${g.w}×${g.h} mm · ${esc(V19_PT[c.ptype].split(' · ')[0])}` : `${c.cols} × ${c.w}×${c.h} mm${c.lang === 'tspl' ? ' · label printer' : ''}`}</span></button>`);
+    const pv = $('lbPrev');
+    if (pv && window.MutationObserver) { const mo = new MutationObserver(() => v19Fit(pv)); mo.observe(pv, { childList: true, subtree: true }); v19Fit(pv); }
+    $('v19LbSet').onclick = () => {
+      const picks = [...document.querySelectorAll('#lbList [data-lc]')].map(x => ({ key: x.dataset.lc, copies: parseInt(x.value, 10) || 0 })).filter(x => x.copies > 0);
+      const keep = (preset || []).filter(x => !picks.some(y => y.key === x.key) && !document.querySelector(`#lbList [data-lc="${CSS.escape(x.key)}"]`));
+      v19LabelSettings(() => openLabels(onBack, picks.concat(keep)));
+    };
+  }
+  return r;
+};
+
+/* ---------------------------------------------------------------- 6. "POWERED BY BABAZON INVOICING" + QR on every bill
+   The contact number is fixed here (not in Settings): every shop's bills point new customers to the owner. */
+const V19_BRAND = {
+  name: 'Babazon Invoicing', phone: '0334-3518687', wa: '923343518687', days: 15,
+  app: 'https://syedkhalidali90-ctrl.github.io/swiftbill/app.html'
+};
+const v19Paid = () => { try { const st = licLoad(); const l = st.payload ? JSON.parse(st.payload) : null; return !!(l && l.status === 'ACTIVE'); } catch (e) { return false; } };
+const v19RefCode = () => { try { return licCode(licLoad().deviceId) || ''; } catch (e) { return ''; } };
+const v19AppUrl = () => V19_BRAND.app + (v19RefCode() ? '?ref=' + encodeURIComponent(v19RefCode()) : '');
+function v19QRsvg(text, cell = 3) {
+  try { const q = bzQRLib(0, 'M'); q.addData(text); q.make(); return q.createSvgTag(cell, 0); } catch (e) { return ''; }
+}
+function v19InvFoot(rec) {
+  const bc = rec && rec.no != null ? code128SVG('B' + rec.no, { module: 2, height: 40, quiet: 0 }) : '';
+  return `<div class="v19-if">
+    ${bc ? `<div class="v19-ifb"><div class="v19-ifbc">${bc}</div><span>B${esc(rec.no)} · scan for return</span></div>` : ''}
+    <div class="v19-ifq"><div class="v19-qr">${v19QRsvg(v19AppUrl())}</div>
+      <div><b>Powered by ${V19_BRAND.name}</b><br>Bills app for your shop · ${V19_BRAND.days} days free<br>Scan the QR to get the app<br>📞 ${V19_BRAND.phone}</div></div></div>`;
+}
+const v19InvHTML0 = invoiceHTML;
+invoiceHTML = function (rec) {
+  const h = v19InvHTML0.apply(this, arguments);
+  const i = h.lastIndexOf('</div>');
+  return i < 0 ? h + v19InvFoot(rec) : h.slice(0, i) + v19InvFoot(rec) + h.slice(i);
+};
+const v19RcptText0 = receiptText;
+receiptText = function (rec) {
+  return v19RcptText0.apply(this, arguments) + `\n— Powered by ${V19_BRAND.name} · ${V19_BRAND.phone}\nGet the app: ${v19AppUrl()}`;
+};
+/** ESC/POS slip: bill barcode (for returns), QR to the app and the powered-by line, before the paper is fed and cut. */
+function v19EscFoot(rec, wide) {
+  const out = [], ESC = 0x1b, GS = 0x1d, txt = s => { for (const ch of escposAscii(s)) out.push(ch.charCodeAt(0)); out.push(0x0a); };
+  out.push(ESC, 0x61, 1);
+  if (rec && rec.no != null) {
+    const code = 'B' + rec.no, bc = escposBarcode(code);
+    out.push(GS, 0x68, 48, GS, 0x77, 2, GS, 0x48, 2, GS, 0x66, 0, GS, 0x6b, bc.m, bc.data.length, ...bc.data);
+    out.push(0x0a);
+  }
+  try {
+    const q = bzQRLib(0, 'M'); q.addData(v19AppUrl()); q.make();
+    const n = q.getModuleCount(), cell = wide ? 4 : 3, W = n * cell, wb = Math.ceil(W / 8), data = new Array(wb * W).fill(0);
+    for (let y = 0; y < W; y++) for (let x = 0; x < W; x++) if (q.isDark(Math.floor(y / cell), Math.floor(x / cell))) data[y * wb + (x >> 3)] |= 0x80 >> (x & 7);
+    out.push(GS, 0x76, 0x30, 0, wb & 0xff, wb >> 8, W & 0xff, W >> 8, ...data, 0x0a);
+  } catch (e) { /* no QR */ }
+  txt(`Powered by ${V19_BRAND.name}`);
+  txt(`Bills app for your shop - ${V19_BRAND.days} days free`);
+  txt(`Scan the QR · ${V19_BRAND.phone}`);
+  out.push(ESC, 0x61, 0);
+  return out;
+}
+const v19RcptEsc0 = receiptEscPos;
+receiptEscPos = function (rec, opts) {
+  const b = v19RcptEsc0.apply(this, arguments);
+  if (!(b instanceof Uint8Array)) return b;
+  let at = -1;
+  for (let i = b.length - 2; i >= 0; i--) if (b[i] === 0x1b && b[i + 1] === 0x64) { at = i; break; }   // ESC d n: final feed
+  if (at < 0) return b;
+  const foot = v19EscFoot(rec, ((opts && opts.cols) || ESCPOS_COLS) >= 48);
+  const out = new Uint8Array(b.length + foot.length);
+  out.set(b.subarray(0, at)); out.set(foot, at); out.set(b.subarray(at), at + foot.length);
+  return out;
+};
+// the e-invoice link carries "is this shop paid?" so the customer page shows the right strip
+const v19Payload0 = invoicePayload;
+invoicePayload = function (rec) { const p = v19Payload0.apply(this, arguments); if (v19Paid()) p.pl = 1; const r = v19RefCode(); if (r) p.rf = r; return p; };
+const v19Client0 = bootClientView;
+bootClientView = async function () {
+  await v19Client0.apply(this, arguments);
+  const wrap = document.querySelector('#clientView .cv-wrap');
+  if (!wrap) return;
+  let p = {};
+  try { const raw = location.hash.slice(5); let t = raw; try { t = decodeURIComponent(raw); } catch (e) { /* keep */ } p = await decodeInvoice(t); } catch (e) { /* plain strip */ }
+  const url = V19_BRAND.app + (p.rf ? '?ref=' + encodeURIComponent(p.rf) : '');
+  const wa = `https://wa.me/${V19_BRAND.wa}?text=${encodeURIComponent(`Assalam o Alaikum, I saw ${V19_BRAND.name} on a bill from ${S.shopName}. I want it for my shop.`)}`;
+  const foot = wrap.querySelector(':scope > p:last-child');
+  if (foot) foot.innerHTML = `Generated by ${esc(S.shopName)} · ${V19_BRAND.name}`;
+  const html = p.pl ? `<div class="v19-pl1"><span>⚡ Powered by <b>${V19_BRAND.name}</b></span><a href="${esc(url)}" rel="noopener">📲 Get the app</a><a href="${esc(wa)}" rel="noopener">💬 ${V19_BRAND.phone}</a></div>`
+    : `<div class="v19-strip"><div class="v19-st"><span class="v19-sl">B</span><div><b>Made with ${V19_BRAND.name}</b><i>Make bills like this for your own shop · <u>${V19_BRAND.days} days free</u></i></div></div>
+      <ul><li>🧾 Bills, Khata &amp; stock on your phone</li><li>📲 Works without internet</li><li>💬 Send bills on WhatsApp</li></ul>
+      <a class="v19-sdl" href="${esc(url)}" rel="noopener">📲 Download the app</a>
+      <div class="v19-s2"><a class="v19-swa" href="${esc(wa)}" rel="noopener">💬 WhatsApp us</a><a class="v19-scl" href="tel:+${V19_BRAND.wa}">📞 ${V19_BRAND.phone}</a></div></div>`;
+  if (foot) foot.insertAdjacentHTML('beforebegin', html); else wrap.insertAdjacentHTML('beforeend', html);
+};
+
+/* ---------------------------------------------------------------- 7. TRIAL: e-mail on the sign-up form, "days left" strip */
+const v19LicShow0 = licShow;
+licShow = function (state) {
+  v19LicShow0.apply(this, arguments);
+  const ph = $('lPhone');
+  if (state === 'REGISTER' && ph && !$('lEmail')) {
+    const lab = ph.closest('label');
+    const p = licLoad().profile || {};
+    lab.insertAdjacentHTML('afterend', `<label class="lic-in" for="lEmail">${LIC_ICO.user.replace('<circle cx="12" cy="8" r="4"/>', '<path d="M3 6h18v12H3z"/>').replace('<path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>', '<path d="m3 7 9 6 9-6"/>')}<input id="lEmail" type="email" maxlength="80" placeholder="E-mail (optional)" aria-label="E-mail" value="${esc(p.email || '')}" autocomplete="email" /></label>`);
+  }
+};
+const v19LicCall0 = licCall;
+licCall = function (action, extra) {
+  if (action === 'register' && extra && $('lEmail')) {
+    const em = $('lEmail').value.trim();
+    if (em) { extra = Object.assign({}, extra, { email: em.slice(0, 80) }); const s2 = licLoad(); s2.profile = Object.assign(s2.profile || {}, { email: em }); licSave(s2); }
+  }
+  return v19LicCall0.call(this, action, extra);
+};
+async function v19TrialStrip() {
+  if (!LICENSE.apiUrl || CLIENT_MODE) return;
+  const old = $('v19Trial'); if (old) old.remove();
+  let lic = null;
+  try { lic = await licCurrent(); } catch (e) { return; }
+  if (!lic || lic.status !== 'TRIAL' || !lic.trialEnds) return;
+  const days = Math.ceil((lic.trialEnds - licNow(lic)) / 86400000);
+  if (days > 5 || days < 0) return;
+  const today = new Date().toDateString();
+  if (S.v19TrialHide === today) return;
+  const wa = `https://wa.me/${V19_BRAND.wa}?text=${encodeURIComponent(licWhatsAppText(lic, 'buy'))}`;
+  const bar = document.createElement('div');
+  bar.id = 'v19Trial'; bar.className = 'v19-trial';
+  bar.innerHTML = `<span>⏳ Free trial: <b>${days} day${days === 1 ? '' : 's'} left</b></span><a href="${esc(wa)}" rel="noopener">💬 WhatsApp</a><a href="tel:+${V19_BRAND.wa}">📞 Call</a><button type="button" aria-label="Hide for today">✕</button>`;
+  bar.querySelector('button').onclick = () => { S.v19TrialHide = today; save(); bar.remove(); };
+  const app = $('app');
+  if (app) app.insertBefore(bar, app.firstChild);
+}
+
+/* ---------------------------------------------------------------- 8. SALE RETURN (scan the bill's barcode) */
+const V19_RET = / \(return #(\d+)( · not to stock)?\)$/;
+const v19BaseName = n => String(n || '').replace(V19_RET, '');
+/** Qty already returned per item of bill `no`: Map(name → qty) */
+function v19Returned(no) {
+  const m = new Map();
+  const add = (it) => { const x = V19_RET.exec(it.name || ''); if (!x || x[1] !== String(no)) return; const k = v19BaseName(it.name); m.set(k, round2((m.get(k) || 0) + num(it.qty))); };
+  S.history.forEach(r => (r.items || []).forEach(it => { if (it.type === 'SCRAP') add(it); }));
+  S.current.items.forEach(it => { if (isScrap(it)) add(it); });
+  return m;
+}
+function v19FindBill(q) {
+  q = String(q || '').trim().replace(/^[#Bb]/, '');
+  return /^\d+$/.test(q) ? S.history.find(r => String(r.no) === q) : null;
+}
+let v19RetQ = '';
+function v19ReturnStart(back) {
+  const self = () => v19ReturnStart(back);
+  const q = v19RetQ.trim().toLowerCase().replace(/^#/, '');
+  const list = q ? S.history.filter(r => String(r.no).includes(q.replace(/^b/, '')) || String(r.customerName || '').toLowerCase().includes(q) || ((getCustomer(r.customerId) || {}).phone || '').includes(q)).slice(0, 40) : S.history.slice(0, 15);
+  openModal({
+    title: '↩ Sale return',
+    back,
+    body: `<button type="button" class="btn full primary" id="v19RtScan">📷 Scan the bill's barcode</button>
+      <div class="v19-tpn" style="margin-top:10px"><input id="v19RtQ" type="search" autocomplete="off" placeholder="Bill no., customer name or phone…" value="${esc(v19RetQ)}" /><button type="button" class="btn" id="v19RtGo">Find</button></div>
+      <div class="hint" style="margin:0 0 6px">A hand scanner works too: scan into the box above.</div>
+      <div class="sec-title">${q ? 'MATCHING BILLS' : 'RECENT BILLS'}</div>
+      ${list.length ? list.map(r => `<button type="button" class="row" data-rt="${r.no}" style="width:100%;text-align:left"><div class="row-main"><div class="row-t">Bill #${r.no} · ${esc(r.customerName || 'Walking Customer')}</div><div class="row-s">${esc(fmtDate(r.date))} · ${(r.items || []).filter(i => i.type !== 'SCRAP').length} items</div></div><div class="row-r"><div class="v18-aamt">${fmt(r.net)}</div></div></button>`).join('') : '<div class="empty">No bill found.</div>'}`,
+    onMount: () => {
+      const go = v => { const r = v19FindBill(v); if (r) return v19ReturnBill(r, self); v19RetQ = v; self(); };
+      $('v19RtScan').onclick = () => openScanner({ title: 'Scan bill for return', onCode: code => {
+        const r = v19FindBill(code);
+        if (!r) { toast('No bill with this code: ' + code); return; }
+        if (typeof closeScanner === 'function') closeScanner();
+        v19ReturnBill(r, self);
+      } });
+      $('v19RtGo').onclick = () => go($('v19RtQ').value);
+      $('v19RtQ').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(e.target.value); } });
+      let tm; $('v19RtQ').addEventListener('input', e => { clearTimeout(tm); tm = setTimeout(() => { v19RetQ = e.target.value; const f = v19FindBill(v19RetQ); if (f && /^[Bb]\d+$/.test(v19RetQ.trim())) return v19ReturnBill(f, self); self(); const x = $('v19RtQ'); if (x) { x.focus(); x.setSelectionRange(x.value.length, x.value.length); } }, 450); });
+      $('mBody').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (b) { const r = S.history.find(h => String(h.no) === b.dataset.rt); if (r) v19ReturnBill(r, self); } });
+    }
+  });
+}
+function v19ReturnBill(rec, back) {
+  const done = v19Returned(rec.no);
+  const rows = (rec.items || []).filter(it => it.type !== 'SCRAP').map(it => {
+    const name = it.base || it.name, sold = round2(num(it.qty)), each = sold ? round2(num(it.total) / sold) : round2(num(it.rate));
+    return { name, sold, each, left: Math.max(0, round2(sold - (done.get(name) || 0))), q: 0 };
+  });
+  const cust = getCustomer(rec.customerId);
+  let mode = 'cash', restock = true, why = 'Damaged';
+  const total = () => round2(rows.reduce((s, r) => s + r.q * r.each, 0));
+  openModal({
+    title: `↩ Return · Bill #${rec.no}`,
+    back,
+    body: `<div class="v19-day" style="padding:8px 12px"><div class="row-t">${esc(rec.customerName || 'Walking Customer')}</div><div class="row-s">${esc(fmtDate(rec.date))} · paid ${fmt(rec.net)}</div></div>
+      <div class="sec-title">HOW MANY COME BACK?</div>
+      <div class="v19-dl">${rows.map((r, i) => `<div class="v19-di"><div class="row-main"><div class="row-t">${esc(r.name)}</div><div class="row-s">sold ${fmtQty(r.sold)} × ${fmtQty(r.each)}${r.left < r.sold ? ` · already returned ${fmtQty(r.sold - r.left)}` : ''}</div></div>
+        ${r.left > 0 ? `<div class="qty v19-q"><button type="button" data-rq="-1" data-i="${i}" aria-label="Less">−</button><input data-ri="${i}" type="text" inputmode="decimal" value="0" aria-label="Quantity" /><button type="button" data-rq="1" data-i="${i}" aria-label="More">+</button></div>` : '<span class="tag pay">returned</span>'}</div>`).join('')}</div>
+      <div class="field"><label>REASON</label><div class="chips" id="v19RtW">${['Damaged', 'Wrong item', 'Not needed', 'Expired', 'Other'].map(w => `<button type="button" class="chip ${w === why ? 'on' : ''}" data-w="${w}">${w}</button>`).join('')}</div></div>
+      <div class="field"><label>GIVE BACK AS</label><div class="seg v19-seg" id="v19RtM">${[['cash', '💵 Cash'], ['khata', '📒 Khata credit'], ['swap', '🔁 Exchange']].map(([k, l]) => `<button type="button" data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="hint" id="v19RtH"></div></div>
+      <label class="sw-row"><input type="checkbox" id="v19RtS" checked /> <span>Put the items back in stock</span></label>
+      <div class="v19-rtt"><span id="v19RtN">Nothing selected</span><b id="v19RtA">Rs. 0</b></div>`,
+    footer: `<button class="btn grow" id="v19RtNo">Cancel</button><button class="btn grow primary" id="v19RtOk">↩ Make return</button>`,
+    onMount: () => {
+      const hint = () => { $('v19RtH').textContent = mode === 'cash' ? 'You pay the money back now (cash or any account).' : mode === 'khata' ? (cust ? `Lowers ${cust.name}'s Khata — no cash given.` : 'Needs a named customer — choose Cash or Exchange for a walking customer.') : 'The returned items are deducted on a new bill: add what the customer takes instead, then Finalize.'; };
+      const upd = () => { const n = rows.filter(r => r.q > 0); $('v19RtN').textContent = n.length ? `Refund · ${n.length} item${n.length === 1 ? '' : 's'} · ${fmtQty(n.reduce((s, r) => s + r.q, 0))} pcs` : 'Nothing selected'; $('v19RtA').textContent = fmt(total()); };
+      const setQ = (i, v) => { const r = rows[i]; r.q = Math.max(0, Math.min(r.left, round2(v))); const inp = document.querySelector(`[data-ri="${i}"]`); if (inp && num(inp.value) !== r.q) inp.value = fmtQty(r.q); upd(); };
+      $('mBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-rq]'); if (b) return setQ(+b.dataset.i, rows[+b.dataset.i].q + num(b.dataset.rq));
+        const w = e.target.closest('[data-w]'); if (w) { why = w.dataset.w; $('v19RtW').querySelectorAll('[data-w]').forEach(x => x.classList.toggle('on', x === w)); return; }
+        const m = e.target.closest('[data-m]'); if (m && m.closest('#v19RtM')) { mode = m.dataset.m; $('v19RtM').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === m)); hint(); }
+      });
+      $('mBody').addEventListener('input', e => { const x = e.target.closest('[data-ri]'); if (x) setQ(+x.dataset.ri, num(x.value)); });
+      $('v19RtS').onchange = e => { restock = e.target.checked; };
+      $('v19RtNo').onclick = back;
+      $('v19RtOk').onclick = () => {
+        const pick = rows.filter(r => r.q > 0);
+        if (!pick.length) return toast('Choose what comes back first');
+        if (mode === 'khata' && !cust) return toast('A walking customer has no Khata — choose Cash or Exchange');
+        const go = () => {
+          if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
+          const b = S.current;
+          b.customerId = cust ? cust.id : null;
+          b.mode = 'SCRAP';
+          pick.forEach(r => b.items.push({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }));
+          b.payNote = `Return of bill #${rec.no} · ${why}`;
+          b.paid = mode === 'khata' ? 0 : mode === 'cash' ? total() : null;   // cash: the full refund is paid out now
+          save(); closeModal(); render();
+          if (mode === 'swap') { b.mode = 'SALE'; save(); render(); return toast('Return added as a deduction — now add the new items and Finalize'); }
+          if (mode === 'khata') return confirmDialog('Save return to Khata?', `${esc(cust.name)} gets ${fmt(total())} off the Khata for bill #${rec.no}.`, 'Save return', () => completeBill(), 'indigo');
+          finalizeBill();
+        };
+        go();
+      };
+      hint(); upd();
+    }
+  });
+}
+// returned items go back to stock when the return bill is finalized (re-opening that bill takes them out again)
+const v19ApplyStock0 = applyBillStock;
+applyBillStock = function (items) {
+  const moved = v19ApplyStock0.apply(this, arguments) || [];
+  items.forEach(it => {
+    const rm = it.type === 'SCRAP' ? V19_RET.exec(it.base || it.name || '') : null;
+    if (!rm || rm[2]) return;                      // not a return line, or kept out of stock
+    const nm = v19BaseName(it.base || it.name), q = round2(num(it.qty)), m = v18Infer(nm);
+    if (m && m.o.label) {
+      const { p, o } = m;
+      if (p.vt === 'units') { if (!isTracked(p)) return; const pcs = round2(q * o.q); p.stock = round2(p.stock + pcs); moved.push([productId(p), -pcs]); }
+      else { const had = v18StockOf(p, o.k); if (had == null) return; v18SetStock(p, o.k, had + q); v18Recount(p); moved.push([productId(p), -q, o.k]); }
+      return;
+    }
+    const p = getProduct(nm);
+    if (!isTracked(p)) return;
+    p.stock = round2(p.stock + q);
+    moved.push([productId(p), -q]);
+  });
+  return moved.length ? moved : undefined;
+};
+// entry points: Bill History (top button) and a bill's detail screen
+const v19OpenHistory0 = openHistory;
+openHistory = function () {
+  const r = v19OpenHistory0.apply(this, arguments);
+  const body = $('mBody');
+  if (body && !$('v19RtBtn')) {
+    body.insertAdjacentHTML('afterbegin', '<button type="button" class="btn full v19-rtb" id="v19RtBtn">↩ Sale return — scan the bill or pick it</button>');
+    $('v19RtBtn').onclick = () => v19ReturnStart(openHistory);
+  }
+  return r;
+};
+const v19BillDetail0 = showBillDetail;
+showBillDetail = function (rec, back) {
+  const r = v19BillDetail0.apply(this, arguments);
+  const foot = document.querySelector('#mFoot, .modal-foot, .m-foot');
+  if (rec && (rec.items || []).some(it => it.type !== 'SCRAP') && !$('v19RtOne')) {
+    const host = $('bEdit') ? $('bEdit').parentElement : foot;
+    if (host) {
+      host.insertAdjacentHTML('beforeend', '<button class="btn f3" id="v19RtOne">↩ Return</button>');
+      $('v19RtOne').onclick = () => v19ReturnBill(rec, () => showBillDetail(rec, back));
+    }
+  }
+  return r;
+};
+
 /* =====================================================================
    15. BOOT
    ===================================================================== */
@@ -16689,6 +18353,7 @@ if (location.hash.startsWith('#inv=')) {
   slipBoot();                          // shop phones + payment accounts for slips
   bz17Boot();                          // 1.7 designs: compact bill screen + motion
   v18Boot();                           // 1.8 variants, qty discounts, vendor documents, delivery challan
+  v19Boot();                           // 1.9 cost on bill, stock on tiles, accounts, reorder, labels
   // Bills live only on this device: ask the browser not to clear them when storage runs low
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
