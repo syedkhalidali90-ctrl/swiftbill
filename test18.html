@@ -17575,6 +17575,11 @@ const v19BnavGo0 = bnavGo;
 bnavGo = function (tab) { if (tab === 'accounts') { vibrate(); return v19Accounts(); } return v19BnavGo0.apply(this, arguments); };
 
 function v19Boot() {
+  // These buttons were bound once at start-up to the first version of the function, so the screens that
+  // 1.8/1.9 add to them never showed. Re-bind them so they always call the current function.
+  if ($('menuBtn')) $('menuBtn').onclick = () => openMenu();
+  if ($('historyBtn')) $('historyBtn').onclick = () => openHistory();
+  if ($('finalBtn')) $('finalBtn').onclick = () => finalizeBill();
   const nav = document.querySelector('.bnav');
   if (nav && !nav.querySelector('[data-nav="accounts"]')) {
     const rep = nav.querySelector('[data-nav="reports"]');
