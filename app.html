@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Babazon Invoicing — bills app for your shop</title>
+<meta name="description" content="Bills, Khata and stock on your phone. Works without internet. 15 days free.">
+<meta name="theme-color" content="#1f3c88">
+<link rel="icon" href="icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef2fc;color:#0f1e3d}
+  .wrap{max-width:460px;margin:0 auto;padding:18px 16px 40px}
+  .hero{border-radius:22px;padding:22px 18px;background:linear-gradient(160deg,#1f3c88,#142a63);color:#fff;text-align:center}
+  .hero img{width:76px;height:76px;border-radius:20px;background:#fff}
+  h1{margin:10px 0 4px;font-size:24px}
+  .sub{opacity:.9;font-size:14.5px;margin:0}
+  .free{display:inline-block;margin-top:10px;background:#ffd166;color:#3a2a00;font-weight:800;border-radius:999px;padding:4px 12px;font-size:13px}
+  ul{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+  li{background:#fff;border-radius:14px;padding:11px 13px;font-size:14.5px;box-shadow:0 1px 4px rgba(15,30,61,.06)}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:800;border-radius:16px;padding:15px;font-size:16.5px;margin-top:10px}
+  .dl{background:#1f3c88;color:#fff}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .wa{background:#1f9d55;color:#fff}.call{background:#fff;color:#1f3c88;border:1.5px solid #c9d3ea}
+  .how{background:#fff;border-radius:16px;padding:14px 16px;margin-top:16px;font-size:14px;line-height:1.6}
+  .how b{display:block;margin-bottom:4px}
+  .ur{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq",serif;font-size:15px;line-height:2}
+  .foot{text-align:center;color:#52607a;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="icon-192.png" alt="Babazon Invoicing">
+    <h1>Babazon Invoicing</h1>
+    <p class="sub">Bills, Khata and stock for your shop — on your phone</p>
+    <span class="free">15 days free</span>
+  </div>
+  <ul>
+    <li>🧾 Make a bill in seconds, print or send it on WhatsApp</li>
+    <li>📒 Khata of every customer and vendor</li>
+    <li>📦 Stock, low-stock alerts and purchase orders</li>
+    <li>📲 Works without internet · daily backup</li>
+  </ul>
+  <a class="btn dl" id="dl" href="babazon-invoicing.apk" download>📲 Download the app (Android)</a>
+  <div class="row">
+    <a class="btn wa" id="wa" href="#">💬 WhatsApp</a>
+    <a class="btn call" href="tel:+923343518687">📞 0334-3518687</a>
+  </div>
+  <div class="how">
+    <b>How to install</b>
+    1. Tap <i>Download the app</i>.<br>
+    2. Open the downloaded file. If Android says "unknown app", tap <i>Settings → Allow from this source</i>.<br>
+    3. Tap <i>Install</i>, open the app and register with your name and mobile number — the 15-day trial starts at once.
+    <div class="ur">۱۔ "Download the app" دبائیں۔<br>۲۔ فائل کھولیں۔ اگر "unknown app" لکھا آئے تو Settings میں جا کر Allow کریں۔<br>۳۔ Install دبائیں، ایپ کھولیں اور نام اور نمبر سے رجسٹر کریں — 15 دن کا ٹرائل فوراً شروع۔</div>
+  </div>
+  <p class="foot">Babazon Invoicing · 0334-3518687</p>
+</div>
+<script>
+  var ref = new URLSearchParams(location.search).get('ref') || '';
+  var msg = 'Assalam o Alaikum, I want Babazon Invoicing for my shop.' + (ref ? ' (ref ' + ref + ')' : '');
+  document.getElementById('wa').href = 'https://wa.me/923343518687?text=' + encodeURIComponent(msg);
+</script>
+</body>
+</html>
