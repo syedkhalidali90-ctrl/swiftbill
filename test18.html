@@ -2418,6 +2418,11 @@
   .v19-rtb { margin-bottom: 10px; }
   .v19-rtt { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fdecea; color: #8e1c12; font-weight: 700; margin-top: 8px; }
   .v19-rtt b { font-size: 20px; }
+
+  /* ===== 1.10.0: statements in date order ===== */
+  .v20-open { border-bottom: 1px solid var(--line); margin-bottom: 4px; padding-bottom: 8px; }
+  .v20-open span { color: var(--ink); font-weight: 700; }
+  .row-s.v20-neg { color: #c62828; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -6965,7 +6970,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.10.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -18338,6 +18343,219 @@ showBillDetail = function (rec, back) {
     }
   }
   return r;
+};
+
+/* =====================================================================
+   1.10.0 — licence 2.0 screens, cash statement in date order with Wi-Fi / Bluetooth print,
+   partner (brothers) statement. Nothing else changes.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- 1. LICENCE SCREENS
+   Server 2.0: one account = one phone. Another phone with the same Gmail / number gets a signed
+   PENDING licence with move: true -> "ask Babazon to move the licence here". A new mobile number
+   waits for approval (the free trial is only for Continue with Google). */
+function v20MoveWaText(lic) {
+  const st = licLoad();
+  return ['Assalam o Alaikum, please move my Babazon Invoicing licence to this new phone.',
+    `Shop: ${(lic && lic.shopName) || ''}`, `Account: ${(lic && lic.account) || ''}`, `New device code: ${licCode(st.deviceId)}`].join('\n');
+}
+const v20LicShow0 = licShow;
+licShow = function (state, lic) {
+  v20LicShow0.apply(this, arguments);
+  const root = $('licRoot');
+  if (!root) return;
+  if (state === 'REGISTER') {
+    const sm = root.querySelector('#licForm .lic-small');
+    if (sm) sm.textContent = 'Mobile number registration starts after Babazon approves it. For the free trial, use Continue with Google.';
+  }
+  if (state !== 'PENDING' || !lic || !lic.move) return;
+  const h = root.querySelector('h1'), sub = root.querySelector('.lic-sub'), note = root.querySelector('.lic-note');
+  if (h) h.textContent = 'This account is in use on another phone';
+  if (sub) sub.innerHTML = `One account works on one phone only. <b>${esc(lic.account || '')}</b> is active${lic.oldPhone ? ` on <b>${esc(lic.oldPhone)}</b>` : ' on another phone'}.
+    If this is your new phone (or the old one was cleared), ask Babazon to move the licence here.`;
+  if (note) note.remove();
+  const wa = $('licWa');
+  if (wa) {
+    wa.innerHTML = `${LIC_ICO.wa} Ask Babazon to move licence here`;
+    wa.href = 'https://wa.me/' + LICENSE.ownerWhatsApp.replace(/\D/g, '') + '?text=' + encodeURIComponent(v20MoveWaText(lic));
+  }
+  const retry = $('licRetry');
+  if (retry && !$('v20Other')) {
+    retry.insertAdjacentHTML('afterend', '<button type="button" class="btn lic-wide" id="v20Other">Use a different account</button>');
+    $('v20Other').onclick = () => licShow('REGISTER', null);
+  }
+};
+
+/* ---------------------------------------------------------------- 2. RANGES: "All" really means all time */
+const v20Range0 = rangeOf;
+rangeOf = function (id) {
+  if (id === 'all') return [0, todayStart() + 36500 * DAY];
+  return v20Range0.apply(this, arguments);
+};
+
+/* ---------------------------------------------------------------- 3. CASH / ACCOUNT STATEMENT
+   Same data and filters as 1.9; shown like a bank statement: opening at the top, then oldest to
+   newest with the running balance, closing at the bottom. Adds Wi-Fi / Bluetooth slip printing. */
+const v20Asc = s => String(s).replace(/ · /g, ' - ').replace(/[−–—]/g, '-');
+function v20StatementEsc(title, period, opening, openLabel, rows, inn, out, closing, opts) {
+  const d = escposDoc(opts), W = d.W;
+  d.header(title);
+  d.wrap('Period: ' + period);
+  d.wrap('Printed: ' + fmtDate(Date.now()));
+  d.rule('=');
+  d.bold(true); d.sum(openLabel, plain(opening)); d.bold(false);
+  d.rule('=');
+  if (!rows.length) { d.line('Nothing in this period'); d.rule(); }
+  rows.forEach(x => {
+    d.bold(true); d.wrap(shortDate(x.d) + '  ' + v20Asc(x.t)); d.bold(false);
+    if (x.s) d.wrap(v20Asc(x.s), '  ');
+    d.sum('  ' + (x.a > 0 ? 'In  +' : 'Out -') + plain(Math.abs(x.a)), x.bal != null ? 'Bal ' + plain(x.bal) : '');
+    d.rule();
+  });
+  d.sum('Total in', plain(inn));
+  d.sum('Total out', plain(out));
+  if (closing != null) {
+    d.rule('=');
+    d.bold(true); d.size(1, 2); d.sum('CLOSING BALANCE', plain(closing)); d.size(1, 1); d.bold(false);
+  }
+  d.rule('=');
+  d.align(1); d.wrap('Babazon Invoicing'); d.align(0);
+  d.raw(0x1b, 0x64, 4);
+  if (!opts || opts.cut !== false) d.raw(0x1d, 0x56, 0x42, 0);
+  return new Uint8Array(d.bytes);
+}
+
+v19Statement = function (name, back) {
+  const self = () => v19Statement(name, back);
+  const [from, to] = rangeOf(v19StR, repView.from, repView.to);
+  const P = v19Period(name, from, to);
+  const isSale = x => x.k === 'sale' || x.k === 'khata';
+  const all = v19StF === 'all';
+  let rows = [], bal = P.before;
+  if (v19StF === 'nosale') rows = P.rows.filter(x => !isSale(x));
+  else if (v19StF === 'sale') rows = P.rows.filter(isSale);
+  else {
+    const byDay = new Map();
+    P.rows.forEach(x => {
+      if (!isSale(x)) { rows.push(x); return; }
+      const d0 = new Date(x.d); d0.setHours(23, 59, 0, 0);
+      const key = d0.getTime(), g = byDay.get(key) || { d: key, t: 'Cash from sales', a: 0, n: 0, k: 'sale', grp: 1 };
+      g.a = round2(g.a + x.a); g.n++; byDay.set(key, g);
+    });
+    byDay.forEach(g => { g.s = g.n + ' bill' + (g.n === 1 ? '' : 's') + ' / receipts'; rows.push(g); });
+  }
+  rows.sort((a, b) => a.d - b.d);
+  if (all) rows = rows.map(x => { bal = round2(bal + x.a); return Object.assign({ bal }, x); });
+  const inn = round2(rows.filter(x => x.a > 0).reduce((s, x) => s + x.a, 0)), out = round2(rows.filter(x => x.a < 0).reduce((s, x) => s - x.a, 0));
+  const rl = v19StR === 'all' ? 'All time' : (RANGES.find(r => r[0] === v19StR) || [0, 'This month'])[1];
+  const tag = k => { const [l, c] = V19_KIND[k] || V19_KIND.paid; return `<span class="v19-tg ${c}">${l}</span>`; };
+  const filt = v19StF === 'nosale' ? ' · without sales' : v19StF === 'sale' ? ' · only sales' : '';
+  const head = `${S.shopName || 'SWIFTBILL POS'} — ${name} statement · ${rl}${filt}`;
+  const openLabel = P.op && P.op.date >= from ? 'Opening balance' : 'Balance at start';
+  const dm = t => new Date(t).toLocaleDateString(undefined, { day: '2-digit', month: 'short' });
+  openModal({
+    title: `${accIcon(name)} ${name} · Statement`,
+    back,
+    body: `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${v19StR === id ? 'on' : ''}" data-sr="${id}">${l}</button>`).join('')}<button type="button" class="chip ${v19StR === 'all' ? 'on' : ''}" data-sr="all">All</button></div>
+      <div class="seg v19-seg" id="v19StF">${[['all', 'All'], ['nosale', 'Without sales'], ['sale', 'Only sales']].map(([k, l]) => `<button type="button" data-f="${k}" class="${v19StF === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="v18-stats"><div><span>${P.op && P.op.date >= from ? 'Opening' : 'Start'}</span><b>${fmt(P.before)}</b></div><div><span>In</span><b class="ok">${fmt(inn)}</b></div><div><span>Out</span><b class="bad">${fmt(out)}</b></div></div>
+      <div class="v19-ln v20-open"><span>${openLabel}</span><b>${fmt(P.before)}</b></div>
+      ${rows.length ? rows.map(x => `<div class="row v19-sr" ${x.exp ? `data-exp="${esc(x.exp)}" role="button"` : x.cm ? `data-cm="${esc(x.cm)}" role="button"` : x.bill ? `data-bill="${x.bill}" role="button"` : ''}>
+        <div class="v19-sd">${esc(dm(x.d))}</div>
+        <div class="row-main"><div class="row-t">${esc(x.t)}</div><div class="row-s">${tag(x.k)}${x.s ? ' ' + esc(x.s) : ''}</div></div>
+        <div class="row-r"><div class="v18-aamt ${x.a > 0 ? 'ok' : 'bad'}">${x.a > 0 ? '+ ' : '− '}${fmtQty(Math.abs(x.a))}</div>${x.bal != null ? `<div class="row-s ${x.bal < 0 ? 'v20-neg' : ''}">bal ${fmtQty(x.bal)}</div>` : ''}</div></div>`).join('')
+        : '<div class="empty" style="margin:8px 0">Nothing in this period.</div>'}
+      ${all ? `<div class="v19-ln tot" style="margin-top:8px"><span>Closing balance</span><b>${fmt(P.end)}</b></div>` : ''}
+      <div class="hint">Oldest first, like a bank statement: opening at the top, closing at the bottom. "Without sales" shows only opening, expenses, money in / out, owner and payments. "All" adds one line a day for cash from sales.</div>`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v20StW')}${btPrintButtonHTML('v20StB')}<button class="btn f2" id="v19StP">🖨 Print / PDF</button><button class="btn f2 wa" id="v19StS">💬 Share</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-sr]'); if (r) { v19StR = r.dataset.sr; return self(); }
+        const f = e.target.closest('[data-f]'); if (f && f.closest('#v19StF')) { v19StF = f.dataset.f; return self(); }
+        const ex = e.target.closest('[data-exp]'); if (ex) return v18ExpenseForm(self, v18Exps().find(x => x.id === ex.dataset.exp));
+        const cm = e.target.closest('[data-cm]'); if (cm) { const m = v19CM().find(x => x.id === cm.dataset.cm); if (m) return v19MoneyForm(m.dir, self, m); }
+        const bl = e.target.closest('[data-bill]'); if (bl) { const rec = S.history.find(h => String(h.no) === bl.dataset.bill); if (rec) return showBillDetail(rec, self); }
+      });
+      $('v19StP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div><table class="rep-t items"><tr><th>Date</th><th>Detail</th><th>In</th><th>Out</th>${all ? '<th>Balance</th>' : ''}</tr>
+        <tr><td></td><td>${openLabel}</td><td></td><td></td>${all ? `<td>${fmt(P.before)}</td>` : ''}</tr>
+        ${rows.map(x => `<tr><td>${esc(fmtDate(x.d))}</td><td>${esc(x.t)}${x.s ? ' · ' + esc(x.s) : ''}</td><td>${x.a > 0 ? fmt(x.a) : ''}</td><td>${x.a < 0 ? fmt(-x.a) : ''}</td>${all ? `<td>${fmt(x.bal)}</td>` : ''}</tr>`).join('')}
+        <tr class="tot"><td></td><td>${all ? 'Closing balance' : 'Total'}</td><td>${fmt(inn)}</td><td>${fmt(out)}</td>${all ? `<td>${fmt(P.end)}</td>` : ''}</tr></table></div>`);
+      $('v19StS').onclick = () => {
+        const txt = [`*${head}*`, `${openLabel}: ${fmt(P.before)}`, ...rows.map(x => `${fmtDate(x.d)} ${x.t}${x.s ? ' (' + x.s + ')' : ''}: ${x.a > 0 ? '+' : '−'}${fmtQty(Math.abs(x.a))}${x.bal != null ? ' = ' + fmtQty(x.bal) : ''}`),
+          `In ${fmt(inn)} · Out ${fmt(out)}${all ? ' · Closing ' + fmt(P.end) : ''}`].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+      wireDirectPrint('v20StW', 'v20StB', name + ' statement', o => v20StatementEsc(name.toUpperCase() + ' STATEMENT' + v20Asc(filt).toUpperCase(),
+        rl, P.before, openLabel, rows, inn, out, all ? P.end : null, o));
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- 4. PARTNER (BROTHER) STATEMENT
+   Opening = his balance before the period. + his share of each bill, − his items returned,
+   − money given to him. Closing = what is still to give him. */
+let v20PtR = 'month';
+function v20PartnerStatement(pid, back) {
+  const p = ptById(pid); if (!p) return;
+  const self = () => v20PartnerStatement(pid, back);
+  const [from, to] = rangeOf(v20PtR, repView.from, repView.to);
+  const E = ptEntries(pid);
+  const before = round2(E.filter(e => e.t < from).reduce((a, e) => a + e.amt, 0));
+  let bal = before;
+  const rows = E.filter(e => e.t >= from && e.t < to).map(e => {
+    bal = round2(bal + e.amt);
+    const t = e.kind === 'PAY' ? `Given to ${p.name}${e.method ? ' · ' + e.method : ''}`
+      : (e.amt < 0 ? 'Return · Bill #' : 'Bill #') + e.billNo + (e.cust ? ' · ' + e.cust : '');
+    const s = [e.note || '', e.kind === 'BILL' && e.status && e.status !== 'PAID' ? e.status.toLowerCase() : ''].filter(Boolean).join(' · ');
+    return { d: e.t, t, s, a: round2(e.amt), bal, k: e.kind === 'PAY' ? 'pay' : e.amt < 0 ? 'ret' : 'bill' };
+  });
+  const share = round2(rows.filter(x => x.k !== 'pay').reduce((a, x) => a + x.a, 0));
+  const given = round2(-rows.filter(x => x.k === 'pay').reduce((a, x) => a + x.a, 0));
+  const inn = round2(rows.filter(x => x.a > 0).reduce((a, x) => a + x.a, 0)), out = round2(rows.filter(x => x.a < 0).reduce((a, x) => a - x.a, 0));
+  const rl = v20PtR === 'all' ? 'All time' : (RANGES.find(r => r[0] === v20PtR) || [0, 'This month'])[1];
+  const head = `${S.shopName || 'SWIFTBILL POS'} — ${p.name} · partner statement · ${rl}`;
+  const tg = { bill: ['Share', 'ok'], ret: ['Return', 'bad'], pay: ['Given', 'pur'] };
+  const dm = t => new Date(t).toLocaleDateString(undefined, { day: '2-digit', month: 'short' });
+  openModal({
+    title: `🤝 ${p.name} · Statement`,
+    back,
+    body: `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${v20PtR === id ? 'on' : ''}" data-pr="${id}">${l}</button>`).join('')}<button type="button" class="chip ${v20PtR === 'all' ? 'on' : ''}" data-pr="all">All</button></div>
+      <div class="v18-stats"><div><span>Opening</span><b>${fmt(before)}</b></div><div><span>Share</span><b class="ok">${fmt(share)}</b></div><div><span>Given</span><b class="bad">${fmt(given)}</b></div></div>
+      <div class="v19-ln v20-open"><span>Opening balance (to give)</span><b>${fmt(before)}</b></div>
+      ${rows.length ? rows.map(x => `<div class="row v19-sr">
+        <div class="v19-sd">${esc(dm(x.d))}</div>
+        <div class="row-main"><div class="row-t">${esc(x.t)}</div><div class="row-s"><span class="v19-tg ${tg[x.k][1]}">${tg[x.k][0]}</span>${x.s ? ' ' + esc(x.s) : ''}</div></div>
+        <div class="row-r"><div class="v18-aamt ${x.a > 0 ? 'ok' : 'bad'}">${x.a > 0 ? '+ ' : '− '}${fmtQty(Math.abs(x.a))}</div><div class="row-s ${x.bal < 0 ? 'v20-neg' : ''}">bal ${fmtQty(x.bal)}</div></div></div>`).join('')
+        : '<div class="empty" style="margin:8px 0">Nothing in this period.</div>'}
+      <div class="v19-ln tot" style="margin-top:8px"><span>Closing balance (to give)</span><b>${fmt(bal)}</b></div>
+      <div class="hint">+ his share of each bill with his items · − his items returned · − money given to him. Closing = still to give him (minus = he has taken more).</div>`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v20PtW')}${btPrintButtonHTML('v20PtB')}<button class="btn f2" id="v20PtP">🖨 Print / PDF</button><button class="btn f2 wa" id="v20PtS">💬 Share</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => { const r = e.target.closest('[data-pr]'); if (r) { v20PtR = r.dataset.pr; self(); } });
+      $('v20PtP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div><table class="rep-t items"><tr><th>Date</th><th>Detail</th><th>+ Share</th><th>− Given / return</th><th>Balance</th></tr>
+        <tr><td></td><td>Opening balance (to give)</td><td></td><td></td><td>${fmt(before)}</td></tr>
+        ${rows.map(x => `<tr><td>${esc(fmtDate(x.d))}</td><td>${esc(x.t)}${x.s ? ' · ' + esc(x.s) : ''}</td><td>${x.a > 0 ? fmt(x.a) : ''}</td><td>${x.a < 0 ? fmt(-x.a) : ''}</td><td>${fmt(x.bal)}</td></tr>`).join('')}
+        <tr class="tot"><td></td><td>Closing balance (to give)</td><td>${fmt(inn)}</td><td>${fmt(out)}</td><td>${fmt(bal)}</td></tr></table></div>`);
+      $('v20PtS').onclick = () => {
+        const txt = [`*${head}*`, `Opening (to give): ${fmt(before)}`, ...rows.map(x => `${fmtDate(x.d)} ${x.t}: ${x.a > 0 ? '+' : '−'}${fmtQty(Math.abs(x.a))} = ${fmtQty(x.bal)}`),
+          `Share ${fmt(share)} · Given ${fmt(given)}`, `*Closing (to give): ${fmt(bal)}*`].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+      wireDirectPrint('v20PtW', 'v20PtB', p.name + ' statement', o => v20StatementEsc('PARTNER STATEMENT - ' + v20Asc(p.name).toUpperCase(),
+        rl, before, 'Opening (to give)', rows, inn, out, bal, o));
+    }
+  });
+}
+const v20PtLedger0 = openPartnerLedger;
+openPartnerLedger = function (pid, onBack) {
+  v20PtLedger0.apply(this, arguments);
+  const pay = $('ptPay');
+  if (pay && !$('v20PtSt')) {
+    pay.insertAdjacentHTML('beforebegin', '<button class="btn grow" id="v20PtSt">📄 Statement</button>');
+    $('v20PtSt').onclick = () => v20PartnerStatement(pid, () => openPartnerLedger(pid, onBack));
+  }
 };
 
 /* =====================================================================
