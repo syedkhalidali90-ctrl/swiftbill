@@ -2423,6 +2423,47 @@
   .v20-open { border-bottom: 1px solid var(--line); margin-bottom: 4px; padding-bottom: 8px; }
   .v20-open span { color: var(--ink); font-weight: 700; }
   .row-s.v20-neg { color: #c62828; font-weight: 700; }
+/* ===== Auto layout for phones & small tablets held sideways (landscape) =====
+   Bill on the left, calculator on the right. Portrait screens and big tablets / PCs
+   keep their existing layouts. Pure layout change: no functions touched. */
+@media (orientation: landscape) and (min-width: 480px) and (max-width: 899px), (orientation: landscape) and (min-width: 480px) and (max-height: 600px) {
+  #app{display:grid !important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+       grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:10px;
+       height:100vh;height:100dvh;overflow:hidden;padding:6px 10px 0;box-sizing:border-box}
+  #app > :first-child{grid-column:1;grid-row:1;margin:0 !important;min-width:0}
+  #app > header.hdr{grid-column:1;grid-row:2;margin:4px 0 !important;min-width:0}
+  #app > main#itemsList{grid-column:1;grid-row:3;overflow-y:auto;min-height:0;min-width:0;margin:0 !important;padding-bottom:8px}
+  #app > section.pad{grid-column:2;grid-row:1 / 4;min-height:0;min-width:0;overflow-y:auto;margin:0 !important;
+       position:static !important;border-radius:22px;padding-top:8px !important;display:flex;flex-direction:column}
+  #app > section.pad > *{flex:0 0 auto}
+  #app > section.pad #keys{flex:1 1 auto !important;min-height:0;grid-auto-rows:1fr}
+  #app > section.pad #keys .k{height:auto !important;min-height:38px}
+  #app > nav.bnav{grid-column:1 / 3;grid-row:4;position:static !important;margin:6px 0 !important}
+}
+/* short screens (most phones sideways): tighten spacing so every key fits */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 500px) {
+  #app > section.pad{padding-top:4px !important}
+  #app > section.pad #bzTabs{margin-bottom:4px !important}
+  #app > section.pad .note-row{margin:0 0 4px !important}
+  #app > section.pad .note-row input,#app > section.pad .note-row button{height:32px !important;min-height:32px !important}
+  #app > section.pad .display{min-height:44px;margin:0 0 4px !important;padding-top:2px !important;padding-bottom:2px !important}
+  #app > section.pad #keys{gap:4px !important;min-height:116px}
+  #app > section.pad #keys .k{min-height:26px}
+  #app > section.pad .actions button{height:40px !important;min-height:40px !important}
+  #app > nav.bnav{margin:4px 0 !important}
+}
+/* very short screens (small phones sideways) */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 400px) {
+  #app{padding-top:4px}
+  #app > section.pad{padding-bottom:4px !important}
+  #app > section.pad #bzTabs{height:28px;min-height:28px;padding-top:1px !important;padding-bottom:1px !important}
+  #app > section.pad #bzTabs button{height:26px !important;min-height:26px !important}
+  #app > section.pad .display{min-height:36px;height:36px}
+  #app > section.pad .display .back-btn{height:32px !important;width:32px !important}
+  #app > section.pad .actions button{height:36px !important;min-height:36px !important}
+  #app > nav.bnav{margin:2px 0 !important;padding-top:2px !important;padding-bottom:2px !important}
+  #app > nav.bnav button{min-height:0 !important;height:40px !important}
+}
 </style>
 </head>
 <body>
