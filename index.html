@@ -2464,6 +2464,97 @@
   #app > nav.bnav{margin:2px 0 !important;padding-top:2px !important;padding-bottom:2px !important}
   #app > nav.bnav button{min-height:0 !important;height:40px !important}
 }
+/* ===== 1.11: compact bill screen — slim top bar + side menu (Settings can switch back) ===== */
+.v21-top, .v21-dw { display: none; }
+.v21-top [hidden], .v21-dw [hidden] { display: none !important; }
+body.v21c #heldBar, body.v21c header.hdr, body.v21c nav.bnav, body.v21c #bzTabs { display: none !important; }
+body.v21c .v21-top { display: block; grid-area: held; min-width: 0; z-index: 3; }
+.v21-bar { display: flex; align-items: center; gap: 6px; padding: 7px 8px; color: #fff; background: var(--ac-grad, var(--g1, #1f3c88)); }
+body[data-look="multani"] .v21-bar { background: #1f3c88; }
+.v21-ib { flex: none; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,.16); color: #fff; display: grid; place-items: center; position: relative; }
+.v21-ib svg { width: 22px; height: 22px; }
+.v21-ib i { position: absolute; top: 3px; right: 3px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: #f59e0b; color: #1f1300; font-size: 10px; font-weight: 900; font-style: normal; display: grid; place-items: center; }
+.v21-cust { flex: 1; min-width: 0; height: 44px; border-radius: 12px; background: rgba(255,255,255,.12); color: #fff; display: flex; align-items: center; gap: 8px; padding: 0 10px; text-align: left; }
+.v21-cust svg { flex: none; width: 18px; height: 18px; }
+.v21-cust span { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.15; }
+.v21-cust b { font-size: 14px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v21-cust small { font-size: 11px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v21-mode { flex: none; height: 30px; padding: 0 10px; border-radius: 15px; background: #fff; color: var(--g1, #1f3c88); font-size: 12px; font-weight: 900; letter-spacing: .04em; }
+.v21-mode.scrap { background: #f59e0b; color: #1f1300; }
+.v21-sum { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 14px; background: var(--sf-card, #fff); border-bottom: 1px solid var(--line, #dde3ee); }
+.v21-cnt { font-size: 13px; font-weight: 700; color: var(--muted, #4a5578); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v21-net { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.1; }
+.v21-net b { font-size: 22px; font-weight: 900; color: var(--ink, #0f1b3d); white-space: nowrap; }
+.v21-net small { font-size: 11.5px; font-weight: 700; color: var(--muted, #4a5578); white-space: nowrap; }
+.v21-own { height: 30px; padding: 0 10px; border-radius: 15px; background: var(--g-soft, #eef2f6); color: var(--ink, #0f1b3d); font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.v21-own i { width: 10px; height: 10px; border-radius: 5px; background: var(--pc, #999); }
+/* more items on screen: tighter cards and keypad (portrait phones only) */
+@media (max-width: 899px) and (orientation: portrait) {
+  body.v21c[data-look] .item { padding-top: 3px; padding-bottom: 3px; border-radius: 14px; }
+  body.v21c .items { padding-top: 6px; gap: 5px; }
+  body.v21c[data-look] .item .qty { height: 30px; }
+  body.v21c .pad { padding-top: 8px; gap: 6px; }
+  body.v21c .k { height: 42px; }
+  body.v21c .display { min-height: 46px; }
+  body.v21c .note-row input, body.v21c .hold-btn { height: 38px; }
+}
+/* side menu */
+.v21-dw { position: fixed; inset: 0; z-index: 60; }
+.v21-dw.open { display: flex; }
+.v21-dw-p { width: min(320px, 86vw); height: 100%; overflow-y: auto; background: var(--sf-card, #fff); color: var(--ink, #0f1b3d); box-shadow: 8px 0 30px rgba(15,27,61,.25); display: flex; flex-direction: column; animation: v21In .2s ease-out; }
+@keyframes v21In { from { transform: translateX(-30px); opacity: .4; } }
+@media (prefers-reduced-motion: reduce) { .v21-dw-p { animation: none; } }
+.v21-dw-x { flex: 1; background: rgba(15,27,61,.45); border: 0; }
+.v21-dh { display: flex; align-items: center; gap: 10px; padding: 12px; color: #fff; background: var(--ac-grad, var(--g1, #1f3c88)); }
+body[data-look="multani"] .v21-dh { background: #1f3c88; }
+.v21-dh b { flex: 1; font-size: 16px; font-weight: 900; }
+.v21-sec { padding: 10px 12px 0; display: flex; flex-direction: column; gap: 6px; }
+.v21-sec > label, .v21-st { font-size: 11px; font-weight: 900; letter-spacing: .12em; color: var(--muted, #4a5578); }
+.v21-row { min-height: 46px; border-radius: 12px; border: 1px solid var(--line, #cfd7e6); background: var(--g-soft, #f5f7fb); color: var(--ink, #0f1b3d); display: flex; align-items: center; gap: 8px; padding: 0 12px; text-align: left; font-size: 14px; font-weight: 700; }
+.v21-row span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v21-row small { font-size: 12px; color: var(--g1, #1f3c88); font-weight: 800; }
+.v21-row.cur { background: var(--g1, #1f3c88); color: #fff; border-color: transparent; }
+.v21-row.cur small { color: #fff; }
+.v21-row.held { background: #fff8e6; border-color: #f3d38a; }
+.v21-x { width: 36px; height: 36px; border-radius: 10px; background: rgba(0,0,0,.06); color: #b42318; font-size: 18px; font-weight: 900; flex: none; }
+.v21-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 12px; background: var(--g-soft, #eef2f7); }
+.v21-seg button { height: 40px; border-radius: 9px; font-size: 14px; font-weight: 800; color: var(--g1, #1f3c88); }
+.v21-seg button.on { background: var(--g1, #1f3c88); color: #fff; }
+.v21-seg button.on.scrap { background: #f59e0b; color: #1f1300; }
+.v21-g2, .v21-g3 { display: grid; gap: 6px; }
+.v21-g2 { grid-template-columns: 1fr 1fr; } .v21-g3 { grid-template-columns: repeat(3, 1fr); }
+.v21-t { min-height: 52px; border-radius: 12px; border: 1px solid var(--line, #cfd7e6); background: var(--sf-card, #fff); color: var(--g1, #1f3c88); font-size: 12px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px; }
+.v21-t svg { width: 20px; height: 20px; }
+.v21-t.on { background: var(--g1, #1f3c88); color: #fff; border-color: transparent; }
+.v21-nav .v21-t { background: var(--g-soft, #f1f4fa); border-color: transparent; }
+.v21-pad { height: 14px; flex: none; }
+body.dark .v21-row.held { background: #3a2f12; border-color: #6b5520; }
+/* 1.11 · Customer / Vendor Book */
+.v21-book { background: #e9edf5; border-radius: 12px; padding: 10px; perspective: 1400px; }
+.v21-pg { background: #fff; border-radius: 8px; padding: 14px; box-shadow: 0 2px 10px rgba(15,23,42,.18); min-height: 340px; transform-origin: left center; }
+.v21-pg.v21-fr { animation: v21fr .32s ease-out; }
+.v21-pg.v21-fl { animation: v21fl .32s ease-out; transform-origin: right center; }
+@keyframes v21fr { from { transform: rotateY(-70deg); opacity: .3; } to { transform: none; opacity: 1; } }
+@keyframes v21fl { from { transform: rotateY(70deg); opacity: .3; } to { transform: none; opacity: 1; } }
+.v21-bk-nav { display: flex; align-items: center; gap: 6px; width: 100%; }
+.v21-bk-nav span { flex: 1; text-align: center; font-weight: 800; color: var(--muted); }
+.v21-cover { text-align: center; padding: 26px 6px; border: 3px double var(--g1); border-radius: 10px; }
+.v21-cover .inv-logo { max-height: 70px; margin-bottom: 8px; }
+.v21-cv-t { margin-top: 26px; font-weight: 900; letter-spacing: .18em; color: var(--muted); font-size: 13px; }
+.v21-cv-n { font-size: 26px; font-weight: 900; margin-top: 6px; color: var(--ink); }
+.v21-cv-p { color: var(--muted); margin-top: 2px; }
+.v21-cv-d { margin-top: 14px; font-weight: 700; }
+.v21-cv-s { margin: 18px auto 0; border-collapse: collapse; min-width: 220px; }
+.v21-cv-s td { padding: 7px 10px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+.v21-cv-s td + td { text-align: right; font-weight: 800; }
+.v21-cv-f { margin-top: 22px; font-size: 11px; color: var(--muted); }
+.v21-index tr[data-go] { cursor: pointer; }
+.v21-index .sub { font-size: 10px; color: var(--muted); }
+.v21-index .r { text-align: right; }
+.pdf-host.v21-bk-pdf .v21-cover { margin-top: 120px; font-size: 18px; }
+.pdf-host.v21-bk-pdf .v21-cv-n { font-size: 40px; }
+#v21Open[hidden] { display: none !important; }
+.lic-card .v21-hide { display: none !important; }
 </style>
 </head>
 <body>
@@ -18600,6 +18691,466 @@ openPartnerLedger = function (pid, onBack) {
 };
 
 /* =====================================================================
+   1.11.0 — damaged sale returns reach the vendor's breakage list.
+   A customer return marked "not to stock" stays out of stock (as before) and now also shows
+   in the product's vendor scrap / breakage, ready to send back. Nothing else changes.
+   ===================================================================== */
+const v21ScrapLines0 = scrapLines;
+scrapLines = function (c) {
+  const out = v21ScrapLines0.apply(this, arguments);
+  if (!isVendor(c)) return out;
+  S.history.forEach(r => (r.items || []).forEach(it => {
+    if (it.type !== 'SCRAP') return;
+    const m = V19_RET.exec(it.base || it.name || '');
+    if (!m || !m[2]) return;                         // only returns kept out of stock (damaged)
+    const nm = v19BaseName(it.base || it.name);
+    let p = getProduct(nm);
+    if (!p && typeof v18Infer === 'function') { const x = v18Infer(nm); if (x && x.p) p = x.p; }
+    if (!p || p.vendorId !== c.id) return;
+    out.push({ date: r.date, no: r.no, from: r.customerName, name: p.name || nm, qty: num(it.qty), rate: num(it.rate), total: num(it.total) });
+  }));
+  return out.sort((a, b) => b.date - a.date);
+};
+
+/* =====================================================================
+   1.11.0 — compact bill screen: a slim top bar (menu, customer, Sales/Scrap, keypad) and a side
+   menu holding held bills, customer, input mode and the pages. Every button only presses the
+   app's own existing buttons, so billing, totals, printing and Khata work exactly as before.
+   Settings → Bill screen can switch back to the previous design.
+   ===================================================================== */
+const V21_I = {
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  down: '<path d="m6 9 6 6 6-6"/>', up: '<path d="m6 15 6-6 6 6"/>', x: '<path d="M6 6l12 12M18 6 6 18"/>',
+  calc: '<path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/>',
+  prod: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>',
+  scan: '<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/>',
+  pause: '<path d="M9 5v14M15 5v14"/>', plus: '<path d="M12 5v14M5 12h14"/>',
+  hist: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  box: '<path d="M12 3 3.5 7.5 12 12l8.5-4.5z"/><path d="M3.5 7.5v9L12 21l8.5-4.5v-9M12 12v9"/>', khata: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2.2.6 3.5 2.6 3.5 6"/>',
+  truck: '<path d="M2.5 6h11v10h-11zM13.5 9.5h4l3 3.5V16h-7"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/>',
+  acct: '<path d="M3 7h18v12H3zM3 7l3-3h12M16 13h.01"/>', rep: '<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>'
+};
+const v21Svg = (k, w = 22) => `<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${V21_I[k]}</svg>`;
+const v21cOn = () => !CLIENT_MODE && bzOn() && S.v21Classic !== true;
+const v21PadHidden = () => document.body.classList.contains('bz-padhide');
+
+function v21cApply() {
+  document.body.classList.toggle('v21c', v21cOn());
+  if (!v21cOn()) v21CloseDrawer();
+  v21Sync();
+}
+
+function v21Sync() {
+  if (!$('v21Top') || !v21cOn()) return;
+  const b = S.current, t = calcTotals(b);
+  const sale = b.items.filter(it => !isScrap(it)), scr = b.items.length - sale.length;
+  const pcs = round2(sale.reduce((s, it) => s + num(it.qty), 0));
+  $('v21CustName').textContent = t.cust ? t.cust.name : 'Walking Customer';
+  $('v21BillNo').textContent = `Bill #${b.no}${b.reopened ? ' · editing' : ''}`;
+  const m = $('v21Mode'); m.textContent = b.mode === 'SCRAP' ? 'SCRAP' : 'SALES'; m.classList.toggle('scrap', b.mode === 'SCRAP');
+  m.setAttribute('aria-label', `Bill mode ${m.textContent}, tap to switch`);
+  const hn = $('v21HeldN'); hn.textContent = S.held.length; hn.hidden = !S.held.length;
+  $('v21Kp').innerHTML = v21Svg(v21PadHidden() ? 'up' : 'calc');
+  $('v21Kp').setAttribute('aria-label', v21PadHidden() ? 'Show keypad' : 'Hide keypad');
+  $('v21Cnt').textContent = b.items.length ? `${sale.length} item${sale.length === 1 ? '' : 's'} · ${fmtQty(pcs)} pcs${scr ? ` · ${scr} scrap` : ''}` : 'New bill';
+  $('v21Net').textContent = fmt(t.net);
+  const sub = $('netSub') ? $('netSub').textContent : '';
+  $('v21Sub').textContent = /\bpcs\b/.test(sub) && !/·.*·/.test(sub) ? '' : sub;   // the item count is already on the left
+  const own = $('v21Own');
+  if (partnersOn()) { const id = ptCur(); own.hidden = false; own.style.setProperty('--pc', ptColor(id)); own.innerHTML = `<i></i>${esc(id ? ptName(id) : 'Owner')} ▾`; }
+  else own.hidden = true;
+  if ($('v21Dw') && $('v21Dw').classList.contains('open')) v21DrawDrawer();
+}
+
+function v21DrawDrawer() {
+  const b = S.current, t = calcTotals(b), sc = b.mode === 'SCRAP', hid = v21PadHidden(), prod = document.body.classList.contains('pad-prod');
+  const tile = (act, icon, label, on) => `<button type="button" class="v21-t ${on ? 'on' : ''}" data-v21="${act}">${v21Svg(icon, 20)}${label}</button>`;
+  $('v21Dw').innerHTML = `<div class="v21-dw-p" role="dialog" aria-label="Bill menu">
+    <div class="v21-dh"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b><button type="button" class="v21-ib" data-v21="close" aria-label="Close menu">${v21Svg('x')}</button></div>
+    <div class="v21-sec"><label>CUSTOMER</label>
+      <button type="button" class="v21-row" data-v21="cust">${v21Svg('user', 20)}<span>${esc(t.cust ? t.cust.name : 'Walking Customer')}</span><small>Change</small></button>
+      ${t.cust ? `<div class="v21-cnt">Previous balance ${esc(fmtBal(t.prev))}</div>` : ''}</div>
+    <div class="v21-sec"><label>BILL TYPE</label>
+      <div class="v21-seg"><button type="button" class="${sc ? '' : 'on'}" data-v21="sales">Sales</button><button type="button" class="scrap ${sc ? 'on' : ''}" data-v21="scrap">Scrap</button></div>
+      ${partnersOn() ? `<button type="button" class="v21-row" data-v21="owner"><span>Owner of new items: ${esc(ptCur() ? ptName(ptCur()) : 'Owner')}</span><small>Change</small></button>` : ''}</div>
+    <div class="v21-sec"><label>BILLS</label>
+      <div class="v21-row cur"><span>Bill #${b.no}${b.reopened ? ' · editing' : ''} · open now</span><small>${fmt(t.net)}</small></div>
+      ${S.held.map(h => `<div class="v21-row held"><button type="button" data-v21="switch" data-no="${h.no}" style="flex:1;min-width:0;display:flex;gap:8px;align-items:center;text-align:left;min-height:44px">
+          <span>Held · Bill #${h.no}${h.reopened ? ' ✎' : ''}</span><small>${fmt(calcTotals(h).net)}</small></button>
+          <button type="button" class="v21-x" data-v21="drop" data-no="${h.no}" aria-label="Discard held bill ${h.no}">×</button></div>`).join('')}
+      <div class="v21-g2">${tile('hold', 'pause', 'Hold bill')}${tile('new', 'plus', 'New bill')}</div></div>
+    <div class="v21-sec"><label>ADD ITEMS WITH</label>
+      <div class="v21-g3">${tile('calc', 'calc', 'Calc', !prod && !hid)}${tile('prod', 'prod', 'Products', prod && !hid)}${tile('scan', 'scan', 'Scan')}</div>
+      <button type="button" class="v21-row" data-v21="kp">${v21Svg(hid ? 'up' : 'down', 20)}<span>${hid ? 'Show the keypad' : 'Hide the keypad'}</span></button></div>
+    <div class="v21-sec v21-nav"><label>GO TO</label>
+      <div class="v21-g3">${tile('nav:products', 'box', 'Products')}${tile('nav:khata', 'khata', 'Khata')}${tile('nav:vendors', 'truck', 'Vendors')}
+        ${tile('nav:accounts', 'acct', 'Accounts')}${tile('nav:reports', 'rep', 'Reports')}${tile('hist', 'hist', 'Bill history')}</div>
+      <button type="button" class="v21-row" data-v21="menu">${v21Svg('gear', 20)}<span>Settings &amp; backup</span></button></div>
+    <div class="v21-pad"></div></div>
+    <button type="button" class="v21-dw-x" data-v21="close" aria-label="Close menu"></button>`;
+}
+
+function v21OpenDrawer() {
+  if (!v21cOn()) return;
+  vibrate();
+  v21DrawDrawer();
+  $('v21Dw').classList.add('open');
+}
+function v21CloseDrawer() { const d = $('v21Dw'); if (d) d.classList.remove('open'); }
+
+/** Each menu choice presses the app's own button, then the screen refreshes. */
+function v21Act(act, el) {
+  const press = sel => { const e = typeof sel === 'string' ? document.querySelector(sel) : sel; if (e) e.click(); };
+  const keep = ['sales', 'scrap', 'kp'].includes(act);
+  if (!keep) v21CloseDrawer();
+  if (act === 'close') return;
+  if (act === 'cust') return press('#custBtn');
+  if (act === 'sales') press('#modeSales');
+  else if (act === 'scrap') press('#modeScrap');
+  else if (act === 'owner') return bzOwnerSheet();
+  else if (act === 'switch') press(`#heldBar [data-act="switch"][data-no="${el.dataset.no}"]`);
+  else if (act === 'drop') press(`#heldBar [data-act="drop"][data-no="${el.dataset.no}"]`);
+  else if (act === 'hold') press('#holdBtn');
+  else if (act === 'new') press('#heldBar [data-act="new"]');
+  else if (act === 'calc' || act === 'prod' || act === 'scan') { if (act !== 'scan' && v21PadHidden()) press('#bzTabs [data-bzt="hide"]'); press(`#bzTabs [data-bzt="${act}"]`); }
+  else if (act === 'kp') press('#bzTabs [data-bzt="hide"]');
+  else if (act === 'hist') return press('#historyBtn');
+  else if (act === 'menu') return press('#menuBtn');
+  else if (act.startsWith('nav:')) return press(`nav.bnav [data-nav="${act.slice(4)}"]`);
+  v21Sync();
+}
+
+function v21ChromeBoot() {
+  if (CLIENT_MODE || $('v21Top')) return;
+  $('app').insertAdjacentHTML('afterbegin', `<div class="v21-top" id="v21Top">
+    <div class="v21-bar">
+      <button type="button" class="v21-ib" id="v21Menu" aria-label="Open bill menu">${v21Svg('menu')}<i id="v21HeldN" hidden></i></button>
+      <button type="button" class="v21-cust" id="v21Cust" aria-label="Choose customer">${v21Svg('user')}<span><b id="v21CustName">Walking Customer</b><small id="v21BillNo"></small></span>${v21Svg('down', 18)}</button>
+      <button type="button" class="v21-mode" id="v21Mode">SALES</button>
+      <button type="button" class="v21-ib" id="v21Kp" aria-label="Hide keypad"></button>
+    </div>
+    <div class="v21-sum"><span class="v21-cnt" id="v21Cnt"></span><button type="button" class="v21-own" id="v21Own" hidden></button><span class="v21-net"><b id="v21Net"></b><small id="v21Sub"></small></span></div>
+  </div>`);
+  document.body.insertAdjacentHTML('beforeend', '<div class="v21-dw" id="v21Dw"></div>');
+  $('v21Menu').onclick = v21OpenDrawer;
+  $('v21Cust').onclick = () => { vibrate(); $('custBtn').click(); };
+  $('v21Mode').onclick = () => { vibrate(); $(S.current.mode === 'SCRAP' ? 'modeSales' : 'modeScrap').click(); v21Sync(); };
+  $('v21Kp').onclick = () => { vibrate(); const t = document.querySelector('#bzTabs [data-bzt="hide"]'); if (t) t.click(); v21Sync(); };
+  $('v21Own').onclick = () => bzOwnerSheet();
+  $('v21Dw').addEventListener('click', e => { const a = e.target.closest('[data-v21]'); if (a) v21Act(a.dataset.v21, a); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('v21Dw').classList.contains('open')) v21CloseDrawer(); });
+  // keep the bar in step with every screen update
+  const r0 = render, h0 = renderHeader, b0 = bzRenderChrome;
+  render = function () { const r = r0.apply(this, arguments); v21Sync(); return r; };
+  renderHeader = function () { const r = h0.apply(this, arguments); v21Sync(); return r; };
+  bzRenderChrome = function () { const r = b0.apply(this, arguments); v21Sync(); return r; };
+  // Settings: choose the bill screen design
+  const m0 = openMenu;
+  openMenu = function () {
+    const r = m0.apply(this, arguments);
+    const body = $('mBody');
+    if (body && bzOn() && !$('v21Design')) {
+      body.insertAdjacentHTML('afterbegin', `<div class="field" id="v21Design" style="margin-bottom:12px"><label>BILL SCREEN</label>
+        <div class="v21-seg"><button type="button" data-v21d="new" class="${S.v21Classic ? '' : 'on'}">New compact</button><button type="button" data-v21d="old" class="${S.v21Classic ? 'on' : ''}">Previous design</button></div>
+        <div class="hint">New compact: slim top bar and a ☰ side menu, so more items fit on the screen.</div></div>`);
+      $('v21Design').onclick = e => {
+        const d = e.target.closest('[data-v21d]'); if (!d) return;
+        S.v21Classic = d.dataset.v21d === 'old'; save();
+        $('v21Design').querySelectorAll('[data-v21d]').forEach(x => x.classList.toggle('on', x === d));
+        v21cApply(); render();
+        toast(S.v21Classic ? 'Previous bill screen' : 'New compact bill screen');
+      };
+    }
+    return r;
+  };
+  v21cApply();
+}
+/* =====================================================================
+   1.11 · CUSTOMER / VENDOR BOOK
+   A read-only flip book of everything with one customer or vendor:
+   cover → index → every bill / purchase → every payment slip → statement.
+   It only READS existing data and reuses the app's own invoice, slip and
+   statement layouts; nothing is saved or changed.
+   ===================================================================== */
+function v21BookPages(c) {
+  const vend = isVendor(c);
+  const pages = [];
+  // Bills made to this customer/vendor (sales, returns, scrap)
+  S.history.filter(r => r.customerId === c.id).forEach(r => pages.push({
+    kind: 'BILL', date: r.date, ref: 'Invoice #' + r.no,
+    amt: num(r.net), html: () => invoiceHTML(r), pdf: () => invoicePDFPages(r), rec: r
+  }));
+  // Purchases (vendors): the order document when there is one, otherwise the Khata line
+  (c.ledger || []).filter(e => e.type === 'PURCHASE').forEach(e => {
+    const o = e.orderNo && (S.orders || []).find(x => x.no === e.orderNo);
+    pages.push({
+      kind: 'PURCHASE', date: e.date, ref: e.orderNo || 'Purchase', amt: Math.abs(num(e.delta)),
+      html: () => (o && typeof v18DocHTML === 'function') ? v18DocHTML(o, false) : v21PurchaseHTML(c, e)
+    });
+  });
+  // Payment receipts / vouchers
+  (c.ledger || []).filter(isPayment).forEach(e => pages.push({
+    kind: e.type === 'PAYMENT IN' ? 'RECEIVED' : 'PAID', date: e.date, ref: receiptLabel(e),
+    amt: Math.abs(num(e.delta)), html: () => depositSlipHTML(c, e)
+  }));
+  pages.sort((a, b) => a.date - b.date);
+  pages.unshift(
+    { kind: 'COVER', ref: 'Cover', html: () => v21CoverHTML(c, pages) },
+    { kind: 'INDEX', ref: 'Index', html: () => v21IndexHTML(c, pages) }
+  );
+  pages.push({ kind: 'STATEMENT', ref: 'Statement', date: Date.now(),
+    html: () => statementHTML(c, statementData(c), 'All transactions') });
+  void vend;
+  return pages;
+}
+
+function v21BalText(c) {
+  return isVendor(c) ? fmtBalVendor(c.balance) : fmtBal(c.balance);
+}
+
+function v21CoverHTML(c, pages) {
+  const docs = pages.filter(p => p.date && p.kind !== 'STATEMENT');
+  const first = docs.length ? docs[0].date : null, last = docs.length ? docs[docs.length - 1].date : null;
+  const n = k => pages.filter(p => p.kind === k).length;
+  const vend = isVendor(c);
+  return `<div class="inv v21-cover">
+    ${!CLIENT_MODE && S.logo ? `<img class="inv-logo" src="${S.logo}" alt=""/>` : ''}
+    <div class="inv-shop">${esc(S.shopName || 'SWIFTBILL POS')}</div>
+    ${!CLIENT_MODE && S.shopLine ? `<div class="inv-line">${esc(S.shopLine)}</div>` : ''}
+    <div class="v21-cv-t">${vend ? 'VENDOR BOOK' : 'CUSTOMER BOOK'}</div>
+    <div class="v21-cv-n">${esc(c.name)}</div>
+    ${c.phone ? `<div class="v21-cv-p">${esc(c.phone)}</div>` : ''}
+    <div class="v21-cv-d">${first ? shortDate(first) + ' – ' + shortDate(last) : 'No entries yet'}</div>
+    <table class="v21-cv-s"><tbody>
+      ${vend ? `<tr><td>Purchases</td><td>${n('PURCHASE')}</td></tr>` : ''}
+      <tr><td>Bills</td><td>${n('BILL')}</td></tr>
+      <tr><td>Payments</td><td>${n('RECEIVED') + n('PAID')}</td></tr>
+      <tr><td>Balance</td><td>${esc(v21BalText(c))}</td></tr>
+    </tbody></table>
+    <div class="v21-cv-f">Made on ${fmtDate(Date.now())}</div>
+  </div>`;
+}
+
+function v21IndexHTML(c, pages) {
+  const rows = pages.map((p, i) => ({ p, i })).filter(x => x.p.kind !== 'COVER' && x.p.kind !== 'INDEX');
+  return `<div class="inv v21-index">
+    <div class="inv-sec">INDEX · ${esc(c.name)}</div>
+    <table class="inv-t"><thead><tr><th>Page</th><th>Date</th><th>Entry</th><th class="r">Amount</th></tr></thead><tbody>
+    ${rows.map(x => `<tr data-go="${x.i}"><td>${x.i + 1}</td><td>${x.p.kind === 'STATEMENT' ? '' : shortDate(x.p.date)}</td>
+      <td><b>${esc(x.p.ref)}</b><div class="sub">${v21KindLabel(x.p.kind)}</div></td>
+      <td class="r">${x.p.amt != null ? plain(x.p.amt) : ''}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function v21KindLabel(k) {
+  return { BILL: 'Bill', PURCHASE: 'Purchase', RECEIVED: 'Payment received', PAID: 'Payment paid', STATEMENT: 'Full statement' }[k] || k;
+}
+
+function v21PurchaseHTML(c, e) {
+  return `<div class="inv">
+    <div class="inv-head"><div class="inv-shop">${esc(S.shopName || 'SWIFTBILL POS')}</div>
+      <div class="inv-title">PURCHASE (CREDIT)</div></div>
+    <table class="inv-t"><tbody>
+      <tr><td>Vendor</td><td class="r"><b>${esc(c.name)}</b></td></tr>
+      <tr><td>Date</td><td class="r">${fmtDate(e.date)}</td></tr>
+      ${e.orderNo ? `<tr><td>Order</td><td class="r">${esc(e.orderNo)}</td></tr>` : ''}
+      <tr><td>Note</td><td class="r">${esc(e.note || '')}</td></tr>
+      <tr><td><b>Amount</b></td><td class="r"><b>${fmt(Math.abs(num(e.delta)))}</b></td></tr>
+      <tr><td>Balance after</td><td class="r">${esc(fmtBalVendor(e.balance))}</td></tr>
+    </tbody></table></div>`;
+}
+
+function openBook(id, onBack, start) {
+  const c = getCustomer(id);
+  if (!c) return toast('Not found');
+  const pages = v21BookPages(c);
+  let at = Math.min(Math.max(start || 0, 0), pages.length - 1);
+  const self = () => openBook(id, onBack, at);
+  openModal({
+    title: (isVendor(c) ? 'Vendor Book · ' : 'Customer Book · ') + c.name,
+    back: onBack,
+    body: `<div class="v21-book" id="v21Book"><div class="v21-pg" id="v21Pg"></div></div>`,
+    footer: `<div class="v21-bk-nav"><button class="btn sm" id="v21Prev">◀</button>
+      <button class="btn sm" id="v21Idx">☰ Index</button><span id="v21No"></span>
+      <button class="btn sm" id="v21Next">▶</button></div>
+      <button class="btn f2" id="v21Open" hidden>Open bill</button>
+      <button class="btn f2 primary" id="v21Pdf">⬇ Book PDF</button>`,
+    footerClass: 'wrap',
+    onMount: () => {
+      const show = (dir) => {
+        const p = pages[at], el = $('v21Pg');
+        el.innerHTML = p.html();
+        el.classList.remove('v21-fl', 'v21-fr');
+        if (dir) { void el.offsetWidth; el.classList.add(dir > 0 ? 'v21-fr' : 'v21-fl'); }
+        $('v21No').textContent = `${at + 1} / ${pages.length}`;
+        $('v21Prev').disabled = at === 0; $('v21Next').disabled = at === pages.length - 1;
+        $('v21Open').hidden = !p.rec;
+        $('v21Book').scrollTop = 0;
+        el.querySelectorAll('[data-go]').forEach(r => r.onclick = () => { at = +r.dataset.go; show(1); });
+      };
+      const go = d => { const n = at + d; if (n < 0 || n >= pages.length) return; at = n; show(d); };
+      $('v21Prev').onclick = () => go(-1);
+      $('v21Next').onclick = () => go(1);
+      $('v21Idx').onclick = () => { at = 1; show(-1); };
+      $('v21Open').onclick = () => { const r = pages[at].rec; if (r) showBillDetail(r, self); };
+      $('v21Pdf').onclick = ev => v21BookPDF(c, pages, ev.currentTarget);
+      let x0 = null, y0 = null;
+      const bk = $('v21Book');
+      bk.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+      bk.addEventListener('touchend', e => {
+        if (x0 == null) return;
+        const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+        x0 = null;
+        if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+      }, { passive: true });
+      show(0);
+    }
+  });
+}
+
+/** One A4 PDF: bills use the app's own A4 invoice pages; other pages are
+    drawn at A4 width and split across as many A4 pages as they need. */
+async function v21BookPDF(c, pages, btn) {
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Creating PDF…'; }
+  try {
+    const doc = await v21BuildBookPDF(c, pages, n => { if (btn) btn.textContent = `Creating PDF… ${n}/${pages.length}`; });
+    doc.save(`Book-${c.name.replace(/[^\w-]+/g, '_')}.pdf`);
+    toast(`Book PDF downloaded — ${doc.getNumberOfPages()} A4 pages`);
+  } catch (e) {
+    console.error(e);
+    toast('Could not create PDF: ' + (e && e.message ? e.message : e));
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = label; }
+  }
+}
+
+async function v21BuildBookPDF(c, pages, progress) {
+  await ensurePdfLibs();
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: 'pt', format: 'a4', orientation: 'portrait', compress: true });
+  const pw = doc.internal.pageSize.getWidth(), ph = doc.internal.pageSize.getHeight();
+  let first = true;
+  const add = canvas => {
+    if (!first) doc.addPage('a4', 'portrait');
+    first = false;
+    doc.addImage(canvas.toDataURL('image/jpeg', 0.88), 'JPEG', 0, 0, pw, ph, undefined, 'FAST');
+  };
+  const shot = async (html, cls) => {
+    const host = document.createElement('div');
+    host.className = 'pdf-host pdf-a4 ' + cls;
+    host.innerHTML = html;
+    document.body.appendChild(host);
+    try {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const h = Math.max(A4_H, Math.ceil(host.scrollHeight));
+      return await window.html2canvas(host, { scale: 1.5, backgroundColor: '#ffffff', logging: false,
+        width: A4_W, height: h, windowWidth: A4_W, windowHeight: h });
+    } finally { host.remove(); }
+  };
+  for (let i = 0; i < pages.length; i++) {
+    const p = pages[i];
+    if (progress) progress(i + 1);
+    if (p.pdf) {
+      const parts = await p.pdf();
+      for (const html of parts) add(await shot(html, 'pdf-page' + (pdfModern() ? ' pdf-modern' : '')));
+      continue;
+    }
+    const cv = await shot(p.html(), 'v21-bk-pdf');
+    // split a tall page into A4 slices
+    const sliceH = Math.round(cv.width * A4_H / A4_W);
+    for (let y = 0; y < cv.height; y += sliceH) {
+      if (y > 0 && cv.height - y < 40) break;           // skip an empty sliver
+      const part = document.createElement('canvas');
+      part.width = cv.width; part.height = sliceH;
+      const g = part.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, part.width, part.height);
+      g.drawImage(cv, 0, y, cv.width, Math.min(sliceH, cv.height - y), 0, 0, cv.width, Math.min(sliceH, cv.height - y));
+      add(part);
+    }
+  }
+  return doc;
+}
+
+function v21BookBoot() {
+  const addBtn = (afterId, id, onclick) => {
+    const ref = $(afterId);
+    if (!ref || $(id)) return;
+    const b = document.createElement('button');
+    b.className = 'btn sm indigo'; b.id = id; b.textContent = '📖 Book';
+    b.onclick = onclick;
+    ref.after(b);
+  };
+  const k0 = openKhata;
+  openKhata = function (id, onBack) {
+    const r = k0.apply(this, arguments);
+    try { addBtn('kStmt', 'kBook', () => openBook(id, () => openKhata(id, onBack))); } catch (e) { console.error(e); }
+    return r;
+  };
+  const v0 = openVendor;
+  openVendor = function (id) {
+    const args = arguments;
+    const r = v0.apply(this, args);
+    try { addBtn('v18Stmt', 'v18Book', () => openBook(id, () => openVendor.apply(null, args))); } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   1.11 · WELCOME BACK
+   On a phone that has signed in before, the sign-in screen shows one
+   "Login" step instead of the full form. It uses the SAME sign-in that
+   was there before (Google button, or the saved mobile number sent
+   through the existing Register form) — the licence server is unchanged.
+   "Use a different account" brings back the full screen.
+   ===================================================================== */
+let v21LicOther = false;
+const v21LicShow0 = licShow;
+licShow = function (state, lic) {
+  v21LicShow0.apply(this, arguments);
+  try { if (state === 'REGISTER') v21WelcomeBack(); } catch (e) { console.error(e); }
+};
+function v21WelcomeBack() {
+  const root = $('licRoot');
+  if (!root || v21LicOther || CLIENT_MODE) return;
+  const st = licLoad(), acc = st.account || {}, p = st.profile || {};
+  const google = !!$('gBtn') && !!acc.email;
+  const phone = !google && $('licForm') && p.shopName && p.ownerName && String(p.phone || '').replace(/\D/g, '').length >= 10;
+  if (!google && !phone) return;
+  const card = root.querySelector('.lic-card');
+  const h = card.querySelector('h1'), sub = card.querySelector('.lic-sub');
+  const shop = p.shopName || (S.shopName && S.shopName !== 'SWIFTBILL POS' ? S.shopName : '') || acc.name || '';
+  card.classList.add('v21-wb');
+  if (h) h.textContent = 'Welcome back';
+  if (sub) sub.innerHTML = `${shop ? `<b>${esc(shop)}</b><br>` : ''}${esc(google ? acc.email : p.phone)}`;
+  const hide = el => el && el.classList.add('v21-hide');
+  if (google) {
+    hide(card.querySelector('.lic-gwrap + .lic-small'));
+    hide(card.querySelector('.lic-or'));
+    hide($('licPhoneBtn'));
+    hide($('licForm'));
+  } else {
+    const f = $('licForm');
+    f.classList.remove('hidden');
+    f.querySelectorAll('.lic-in, .lic-small').forEach(hide);
+    hide($('licPhoneBtn')); hide(card.querySelector('.lic-or')); hide(card.querySelector('.lic-gwrap'));
+    hide(card.querySelector('.lic-gwrap + .lic-small'));
+    const go = $('licGo');
+    if (go) go.querySelector('span').textContent = 'Login';
+  }
+  const later = $('licLater');
+  const link = document.createElement('button');
+  link.type = 'button'; link.className = 'lic-link'; link.id = 'v21Other';
+  link.textContent = 'Use a different account / New shop? Register';
+  link.onclick = () => { v21LicOther = true; licShow('REGISTER', null); };
+  if (later) later.before(link); else (google ? card.querySelector('.lic-gwrap') : $('licForm')).after(link);
+}
+
+function v21Boot() {
+  try { v21ChromeBoot(); } catch (e) { console.error('1.11 bill screen', e); }
+  try { if (typeof v21BookBoot === 'function') v21BookBoot(); } catch (e) { console.error('1.11 book', e); }
+}
+
+/* =====================================================================
    15. BOOT
    ===================================================================== */
 driveHandleRedirect();                 // coming back from Google's Drive permission page
@@ -18618,6 +19169,7 @@ if (location.hash.startsWith('#inv=')) {
   bz17Boot();                          // 1.7 designs: compact bill screen + motion
   v18Boot();                           // 1.8 variants, qty discounts, vendor documents, delivery challan
   v19Boot();                           // 1.9 cost on bill, stock on tiles, accounts, reorder, labels
+  v21Boot();                           // 1.11 compact bill screen, customer / vendor book, login screens
   // Bills live only on this device: ask the browser not to clear them when storage runs low
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
