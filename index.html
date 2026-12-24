@@ -2555,6 +2555,94 @@ body.dark .v21-row.held { background: #3a2f12; border-color: #6b5520; }
 .pdf-host.v21-bk-pdf .v21-cv-n { font-size: 40px; }
 #v21Open[hidden] { display: none !important; }
 .lic-card .v21-hide { display: none !important; }
+/* 1.12 · price list rates in the product form */
+.v21-plr { display: flex; flex-direction: column; gap: 6px; }
+.v21-plr-r { display: flex; align-items: center; gap: 10px; }
+.v21-plr-r > span { flex: 1; min-width: 0; }
+.v21-plr-r > span i { font-style: normal; color: var(--muted); font-size: 12px; }
+.v21-plr-r input { width: 110px; flex: none; text-align: right; }
+.v21-plr-v { min-width: 90px; text-align: right; }
+/* 1.12 · customer card (screen, print, picture) */
+.v21-card { border: 2px solid #1f2a5a; border-radius: 14px; padding: 14px 14px 10px; background: #fff; color: #111; text-align: center; max-width: 340px; margin: 0 auto; }
+.v21-card-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 14px; }
+.v21-card-h span { font-size: 11px; font-weight: 800; letter-spacing: .06em; border: 1.5px solid #111; border-radius: 6px; padding: 2px 6px; text-transform: uppercase; }
+.v21-card-n { font-size: 22px; font-weight: 900; margin-top: 10px; }
+.v21-card-p { font-size: 13px; margin-top: 2px; }
+.v21-card-bc { margin-top: 10px; }
+.v21-card-bc svg { width: 100%; max-width: 300px; height: 60px; }
+.v21-card-bc div { font-weight: 800; letter-spacing: .2em; font-size: 13px; }
+.v21-card-f { font-size: 11px; margin-top: 6px; color: #444; }
+.slip .v21-card { border-width: 1.5px; max-width: none; }
+.v21-card-shot { width: 380px !important; padding: 10px; }
+/* 1.12 · return terms */
+.v21-ded { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.v21-ded > div { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.v21-ded span { font-size: 11px; color: var(--muted); font-weight: 700; }
+.v21-ded input { text-align: right; width: 100%; min-width: 0; box-sizing: border-box; }
+.v21-why { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.v21-why button { display: flex; align-items: center; gap: 10px; text-align: left; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line, #d8deea); background: var(--card, #fff); color: inherit; font: inherit; }
+.v21-why button.on { border-color: var(--g1, #22398a); box-shadow: 0 0 0 1px var(--g1, #22398a) inset; }
+.v21-why i { font-style: normal; font-size: 20px; }
+.v21-why span { display: flex; flex-direction: column; }
+.v21-why small { color: var(--muted); font-size: 12px; }
+.v21-rtsum { border-radius: 12px; background: var(--card, #fff); padding: 8px 12px; border: 1px solid var(--line, #e3e8f2); }
+.v21-rtsum > div { display: flex; justify-content: space-between; padding: 4px 0; }
+.v21-rtsum .bad { color: #b42318; }
+.v21-rtsum .tot { font-size: 16px; font-weight: 800; border-top: 1px solid var(--line, #e3e8f2); margin-top: 4px; padding-top: 6px; }
+/* 1.12 · reports */
+.v21-repx { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 10px; }
+.v21-repx .btn { min-height: 44px; }
+/* 1.12 · lots */
+.v21-repx { grid-template-columns: 1fr 1fr 1fr; }
+.v21-repx .btn { padding-left: 6px; padding-right: 6px; font-size: 13px; }
+.v21-lotpre { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.v21-lot { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--line, #e3e8f2); background: var(--card, #fff); color: inherit; font: inherit; }
+.v21-lot-h { display: flex; justify-content: space-between; gap: 8px; }
+.v21-lot-h span { font-weight: 800; color: #0f766e; }
+.v21-lbar { height: 8px; border-radius: 4px; background: #e9edf5; overflow: hidden; }
+.v21-lbar i { display: block; height: 100%; background: #0f766e; border-radius: 4px; }
+.v21-lotg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--card, #fff); border-radius: 14px; padding: 12px; border: 1px solid var(--line, #e3e8f2); }
+.v21-lotg span { display: block; font-size: 11px; font-weight: 800; letter-spacing: .06em; color: var(--muted); text-transform: uppercase; }
+.v21-lotg b { font-size: 18px; }
+.v21-lotg i { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+.v21-lotnow { margin: 10px 0; border-radius: 16px; padding: 14px; background: #0f766e; color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.v21-lotnow span { font-size: 11px; font-weight: 800; letter-spacing: .08em; opacity: .85; }
+.v21-lotnow b { font-size: 28px; }
+.v21-lotnow i { font-style: normal; font-size: 13px; opacity: .9; }
+/* 2.0 · shelf price labels */
+.v21-lk { margin-bottom: 4px; }
+.lb.v21-sh { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; overflow: hidden; color: #000; background: #fff; box-sizing: border-box; }
+.v21-sh-n { font-weight: 800; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; word-break: break-word; }
+.v21-sh-p { font-weight: 900; letter-spacing: -.02em; white-space: nowrap; }
+.v21-sh-s { opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* 2.0 · price check mode */
+#v21PC { position: fixed; inset: 0; z-index: 80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+#v21PC.idle { background: #22398a; color: #fff; }
+#v21PC.res, #v21PC.pin { background: #fff; color: #0f1b3d; }
+.v21-pc-top { font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.v21-pc-ico { width: 120px; height: 120px; border-radius: 30px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; font-size: 56px; }
+.v21-pc-big { font-size: clamp(26px, 6vw, 48px); font-weight: 900; line-height: 1.15; }
+.v21-pc-ur { font-size: clamp(15px, 3.5vw, 24px); opacity: .9; }
+.v21-pc-cam { margin-top: 10px; border: 2px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 14px; padding: 10px 18px; font: inherit; font-weight: 700; }
+.v21-pc-exit { position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 12px; border: 0; background: rgba(255,255,255,.12); color: rgba(255,255,255,.7); font-size: 22px; }
+.v21-pc-name { font-size: clamp(24px, 6vw, 46px); font-weight: 800; line-height: 1.2; margin-top: 10px; }
+.v21-pc-price { font-size: clamp(64px, 18vw, 150px); font-weight: 900; color: #22398a; line-height: 1; letter-spacing: -.03em; }
+.v21-pc-sub { font-size: 18px; color: #4a5578; }
+.v21-pc-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+.v21-pc-chips > div { background: #eef2f7; border-radius: 14px; padding: 10px 16px; display: flex; flex-direction: column; }
+.v21-pc-chips span { font-size: 13px; color: #4a5578; }
+.v21-pc-chips b { font-size: 22px; }
+#v21PC.none .v21-pc-name { color: #b42318; }
+#v21PC.pin input { font-size: 28px; text-align: center; letter-spacing: .4em; width: 220px; padding: 10px; border-radius: 14px; border: 2px solid #cfd7e6; }
+.v21-pc-pinb { display: flex; gap: 10px; }
+.v21-pc-pinb button { min-width: 110px; height: 48px; border-radius: 14px; border: 0; font: inherit; font-weight: 800; background: #eef2f7; color: #0f1b3d; }
+.v21-pc-pinb button + button { background: #22398a; color: #fff; }
+#v21PC.sess { background: #0f766e; color: #fff; }
+.v21-pc-who { font-size: clamp(22px, 5vw, 36px); font-weight: 800; display: flex; flex-direction: column; gap: 4px; }
+.v21-pc-who small { font-size: 16px; font-weight: 600; opacity: .85; }
+.v21-pc-done { margin-top: 12px; border: 0; background: #fff; color: #0f766e; border-radius: 16px; padding: 14px 32px; font: inherit; font-size: 20px; font-weight: 800; }
+#v21PC.res.cust .v21-pc-top { color: #0f766e; opacity: 1; }
+#v21PC.res.cust .v21-pc-price { color: #0f766e; }
 </style>
 </head>
 <body>
@@ -5248,7 +5336,7 @@ function qtyOnBill(p) {
 function addProductToBill(p) {
   const type = S.current.mode === 'SCRAP' ? 'SCRAP' : 'SALE';
   const base = round2(num(p.rate));
-  const rate = plRate(base, plById(S.current.priceListId));   // price list of this bill (Retail = normal rate)
+  const rate = v21Rate(base, plById(S.current.priceListId), p);   // price list of this bill (Retail = normal rate)
   const owner = typeof ptCur === 'function' ? ptCur() : '';   // partner of new lines ('' = partners off)
   const line = S.current.items.find(it => it.type === type && sameText(it.name, p.name) && round2(num(it.rate)) === rate && (it.owner || '') === owner);
   if (line) line.qty = round2(num(line.qty) + 1);
@@ -5328,7 +5416,7 @@ function openProductPOS() {
             <div class="pt-name">${esc(p.name)}</div>
             <div class="pt-cat">${esc(cat || (p.type === 'SCRAP' ? 'Scrap' : ' '))}</div>
             ${stockLabel(p)}
-            <div class="pt-rate ${p.rate ? '' : 'none'}">${p.rate ? fmt(plRate(p.rate, plById(S.current.priceListId))) : 'Set rate'}</div>${expBadge(p)}
+            <div class="pt-rate ${p.rate ? '' : 'none'}">${p.rate ? fmt(v21Rate(p.rate, plById(S.current.priceListId), p)) : 'Set rate'}</div>${expBadge(p)}
             <button type="button" class="pt-ed" data-edit="${esc(p.key)}" aria-label="Edit ${esc(p.name)}">✎</button>
             ${q ? `<span class="pt-qty ${S.current.mode === 'SCRAP' ? 'scrap' : ''}">${q}</span>` : ''}
           </div>`;
@@ -7102,7 +7190,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '1.10.0';
+const APP_VERSION = '2.0.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -8145,14 +8233,14 @@ function wireThemeSettings() {
 /* ---------------------------------------------------------------- price lists */
 const plById = id => (id ? (S.priceLists || []).find(l => l.id === id) : null) || null;
 const plRate = (base, pl) => round2(pl ? num(base) * (1 + num(pl.pct) / 100) : num(base));
-const plLabel = pl => (pl ? `${pl.name} (${num(pl.pct) > 0 ? '+' : ''}${round2(num(pl.pct))}%)` : 'Retail (normal rate)');
+const plLabel = pl => (pl ? (pl.basis === 'cost' ? `${pl.name} (cost +${round2(num(pl.pct))}%)` : `${pl.name} (${num(pl.pct) > 0 ? '+' : ''}${round2(num(pl.pct))}%)`) : 'Retail (normal rate)');
 
 /** Use a price list on the bill on screen: lines added from products are re-priced. */
 function setBillPriceList(id, quiet) {
   const b = S.current, pl = plById(id);
   b.priceListId = pl ? pl.id : '';
   let n = 0;
-  b.items.forEach(it => { if (it.base != null) { it.rate = plRate(it.base, pl); n++; } });
+  b.items.forEach(it => { if (it.base != null) { it.rate = v21LineRate(it, pl); n++; } });
   save(); render();
   if (!quiet) toast(`💲 ${plLabel(pl)}${n ? ` · ${n} line${n > 1 ? 's' : ''} re-priced` : ''}`);
 }
@@ -8693,7 +8781,7 @@ function drawPadProducts() {
     const n = qtyOnBill(p), cat = catOf(p);
     return `<button type="button" class="pg ${n ? 'in' : ''} ${isTracked(p) && p.stock <= 0 ? 'out' : ''}" data-pk="${esc(p.key)}" style="${cat ? '--c:' + catColor(cat) : ''}">
       <span class="pg-n">${esc(p.name)}</span>
-      <span class="pg-r">${p.rate ? fmt(plRate(p.rate, pl)) : 'Set rate'}</span>${expBadge(p)}
+      <span class="pg-r">${p.rate ? fmt(v21Rate(p.rate, pl, p)) : 'Set rate'}</span>${expBadge(p)}
       ${n ? `<span class="pg-q">${n}</span>` : ''}</button>`;
   }).join('') : `<div class="pg-empty">${S.products.length ? 'No product found.' : 'No products yet — add them in <b>Products</b> below.'}</div>`;
 }
@@ -13226,7 +13314,7 @@ addProductToBill = function (p) {
 function bzWeigh(p) {
   const U = UNITS[p.unit];
   const type = S.current.mode === 'SCRAP' ? 'SCRAP' : 'SALE';
-  const base = round2(num(p.rate)), rate = plRate(base, plById(S.current.priceListId));
+  const base = round2(num(p.rate)), rate = v21Rate(base, plById(S.current.priceListId), p);
   let mode = 'small';
   const quick = { small: [100, 250, 500, 750], big: [1, 1.5, 2, 5], rs: [50, 100, 200, 500] };
   const lbl = { small: U.small, big: U.big, rs: 'Rs' };
@@ -15066,13 +15154,13 @@ function v18ApplyQD() {
       if (it.qdoff || it.type === 'SCRAP' || it.base == null || it.unit) return;
       const p0 = getProduct(it.name);
       if (!p0 || !p0.qd || vtOf(p0) === 'sizes' || vtOf(p0) === 'matrix' || UNITS[p0.unit]) return;
-      const f0 = plRate(round2(num(it.base)), pl), c0 = round2(num(it.rate));
+      const f0 = v21Rate(round2(num(it.base)), pl, p0), c0 = round2(num(it.rate));
       if (c0 !== f0 && c0 !== v18QDRate(p0, f0, num(it.qty))) return;
       it.qdp = productId(p0);
     }
     const p = productById(it.qdp);
     if (!p || !p.qd || it.type === 'SCRAP') { delete it.qdp; delete it.qdr; delete it.qdf; return; }
-    const full = plRate(round2(num(it.base != null ? it.base : p.rate)), pl);
+    const full = v21Rate(round2(num(it.base != null ? it.base : p.rate)), pl, p);
     const cur = round2(num(it.rate));
     if (it.qdr != null && cur !== it.qdr && cur !== full) { delete it.qdp; delete it.qdr; delete it.qdf; it.qdoff = 1; return; }   // rate typed by hand: keep it
     const r = v18QDRate(p, full, num(it.qty));
@@ -15091,7 +15179,7 @@ function v18AddLine(p, o, qty, vendor) {
   const b = S.current;
   const type = vendor ? 'SALE' : (b.mode === 'SCRAP' ? 'SCRAP' : 'SALE');
   const list = round2(vendor ? num(o.cost) : num(o.rate));
-  const rate = vendor ? list : plRate(list, plById(b.priceListId));
+  const rate = vendor ? list : v21Rate(list, plById(b.priceListId), p, o);
   const owner = !vendor && typeof ptCur === 'function' ? ptCur() : '';
   const name = v18LineName(p, o);
   const qdLine = !vendor && type === 'SALE' && !!p.qd && !o.label;
@@ -15130,7 +15218,7 @@ function v18Pick(p, fromPos, vendor) {
   if (!opts.length) { toast('Add sizes / colours to this product first (✎)'); return openProductForm(p); }
   const back = () => (fromPos ? openProductPOS() : closeModal());
   const pl = plById(S.current.priceListId);
-  const rateOf = o => (vendor ? round2(num(o.cost)) : plRate(round2(num(o.rate)), pl));
+  const rateOf = o => (vendor ? round2(num(o.cost)) : v21Rate(round2(num(o.rate)), pl, p, o));
   const colors = vt === 'matrix' ? (p.colors || []) : [];
   const sizes = vt === 'units' ? [] : (p.sizes || []);
   let sel = opts[0], qty = 1, colour = colors[0] ? colors[0].n : '';
@@ -15688,7 +15776,7 @@ function v18Rerate(b, vendor) {
     if (vendor) { it.rate = round2(num(o.cost)); delete it.base; delete it.qdp; delete it.qdr; delete it.qdf; delete it.cost; }
     else {
       const list = round2(num(o.rate));
-      it.base = list; it.rate = plRate(list, pl);
+      it.base = list; it.rate = v21Rate(list, pl, p, o);
       if (p.qd && !o.label && !UNITS[p.unit]) it.qdp = productId(p);
       if (o.label && num(o.cost) > 0) it.cost = round2(num(o.cost));
     }
@@ -16942,6 +17030,7 @@ openScanner = function (opts) {
 /* handheld scanner / search boxes (Enter): runs before the app's own key handler */
 const v18Kb = { buf: '', at: 0, fast: true };
 function v18KeyScan(e) {
+  if (window.v21PCOn) return;
   if (CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
   const now = performance.now();
   if (e.key === 'Enter') {
@@ -18222,7 +18311,7 @@ function v19QRsvg(text, cell = 3) {
   try { const q = bzQRLib(0, 'M'); q.addData(text); q.make(); return q.createSvgTag(cell, 0); } catch (e) { return ''; }
 }
 function v19InvFoot(rec) {
-  const bc = rec && rec.no != null ? code128SVG('B' + rec.no, { module: 2, height: 40, quiet: 0 }) : '';
+  const bc = rec && rec.no != null && S.retBc !== false ? code128SVG('B' + rec.no, { module: 2, height: 40, quiet: 0 }) : '';
   return `<div class="v19-if">
     ${bc ? `<div class="v19-ifb"><div class="v19-ifbc">${bc}</div><span>B${esc(rec.no)} · scan for return</span></div>` : ''}
     <div class="v19-ifq"><div class="v19-qr">${v19QRsvg(v19AppUrl())}</div>
@@ -18242,7 +18331,7 @@ receiptText = function (rec) {
 function v19EscFoot(rec, wide) {
   const out = [], ESC = 0x1b, GS = 0x1d, txt = s => { for (const ch of escposAscii(s)) out.push(ch.charCodeAt(0)); out.push(0x0a); };
   out.push(ESC, 0x61, 1);
-  if (rec && rec.no != null) {
+  if (rec && rec.no != null && S.retBc !== false) {
     const code = 'B' + rec.no, bc = escposBarcode(code);
     out.push(GS, 0x68, 48, GS, 0x77, 2, GS, 0x48, 2, GS, 0x66, 0, GS, 0x6b, bc.m, bc.data.length, ...bc.data);
     out.push(0x0a);
@@ -19144,10 +19233,1480 @@ function v21WelcomeBack() {
   link.onclick = () => { v21LicOther = true; licShow('REGISTER', null); };
   if (later) later.before(link); else (google ? card.querySelector('.lic-gwrap') : $('licForm')).after(link);
 }
+/* =====================================================================
+   1.12 · PRICE LISTS FROM COST + CUSTOMER CARD
+   · A price list can now be "cost + %" (new) or "normal rate ± %" (as before).
+     Old lists keep working exactly as they did.
+   · A product can have its own fixed rate for a cost list (p.plf[listId]).
+   · Sizes / cartons use their own cost.
+   · Optional: Retail = cost + % fills the sale rate in the product form.
+   · Customer card: a barcode (C000001…) that opens the bill for that customer.
+   ===================================================================== */
+const v21Round = x => (x >= 10 ? Math.round(x) : round2(x));
+const v21IsCost = pl => !!(pl && pl.basis === 'cost');
 
+/** Rate of one product (or one size / carton) on a price list. */
+function v21Rate(base, pl, p, o) {
+  if (!v21IsCost(pl)) return plRate(base, pl);
+  const isUnit = !o || String(o.k || 'u:').startsWith('u:');
+  const q = o ? (num(o.q) || 1) : 1;
+  const fx = p && p.plf ? num(p.plf[pl.id]) : 0;
+  if (fx > 0 && isUnit) return round2(fx * q);
+  const cost = o ? num(o.cost) : num(p && p.cost);
+  if (cost > 0) return v21Round(cost * (1 + num(pl.pct) / 100));
+  return round2(num(base));                       // no cost yet → normal rate
+}
+/** A line already on the bill, re-priced for a price list. */
+function v21LineRate(it, pl) {
+  if (!v21IsCost(pl)) return plRate(it.base, pl);
+  const m = typeof v18Infer === 'function' ? v18Infer(it.name) : null;
+  const p = m ? m.p : getProduct(it.name);
+  return v21Rate(it.base, pl, p, m ? m.o : null);
+}
+const v21PlText = l => (v21IsCost(l) ? `Cost + ${round2(num(l.pct))}%`
+  : num(l.pct) < 0 ? round2(-l.pct) + '% below normal rate' : round2(l.pct) + '% above normal rate');
+
+/* ---------------------------------------------------------------- price list screens */
+pickPriceList = function () {
+  const lists = S.priceLists || [];
+  const cur = S.current.priceListId || '';
+  openModal({
+    title: '💲 Price for this bill',
+    body: `<div class="pl-list">
+      <button type="button" class="row ${cur ? '' : 'on'}" data-pl=""><div class="row-main"><div class="row-t">Retail</div><div class="row-s">Normal product rates</div></div>${cur ? '' : '✓'}</button>
+      ${lists.map(l => `<button type="button" class="row ${cur === l.id ? 'on' : ''}" data-pl="${esc(l.id)}">
+        <div class="row-main"><div class="row-t">${esc(l.name)}</div><div class="row-s">${esc(v21PlText(l))}</div></div>${cur === l.id ? '✓' : ''}</button>`).join('')}
+      </div>${lists.length ? '' : '<p class="muted" style="font-size:13px">No price lists yet. Make one for wholesale or special customers.</p>'}`,
+    footer: `<button class="btn grow" id="plManage">Manage lists</button><button class="btn grow primary" id="plClose">Close</button>`,
+    onMount: () => {
+      document.querySelector('.pl-list').addEventListener('click', e => {
+        const r = e.target.closest('[data-pl]');
+        if (!r) return;
+        closeModal(); setBillPriceList(r.dataset.pl);
+      });
+      $('plManage').onclick = () => openPriceLists(pickPriceList);
+      $('plClose').onclick = closeModal;
+    }
+  });
+};
+
+openPriceLists = function (onBack) {
+  if (!Array.isArray(S.priceLists)) S.priceLists = [];
+  const self = () => openPriceLists(onBack);
+  const ex = num(S.retailPct) > 0 ? ` · cost 100 → ${fmt(v21Round(100 * (1 + num(S.retailPct) / 100)))}` : '';
+  const rows = S.priceLists.length ? S.priceLists.map(l => `
+      <div class="row" data-pl="${esc(l.id)}" role="button" tabindex="0">
+        <div class="avatar">💲</div>
+        <div class="row-main"><div class="row-t">${esc(l.name)}</div>
+          <div class="row-s">${esc(v21PlText(l))}${v21IsCost(l) ? ` · cost 100 → ${fmt(v21Round(100 * (1 + num(l.pct) / 100)))}` : ''} · ${S.customers.filter(c => c.priceListId === l.id).length} customer(s)</div></div>
+        <span class="muted">✎</span></div>`).join('')
+    : '<div class="empty"><div class="big">💲</div><b>No price lists yet</b><br>Example: <b>Wholesale = cost + 10%</b>, <b>Diamond = cost + 5%</b>.<br>Link a list to a customer and their bills use it automatically.</div>';
+  openModal({
+    title: 'Price lists',
+    back: onBack,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">Make as many lists as you need. A list can be <b>cost + %</b> or <b>normal rate ± %</b>. Link it to customers (in their profile) or choose it on any bill.</p>
+      <div class="field"><label>RETAIL RATE FROM COST (OPTIONAL)</label>
+        <div class="two" style="align-items:center"><input id="v21RetPct" type="text" inputmode="decimal" autocomplete="off" value="${num(S.retailPct) > 0 ? round2(num(S.retailPct)) : ''}" placeholder="e.g. 20" /><span class="muted" style="font-size:13px">% on cost${ex}</span></div>
+        <div class="hint">When set, typing a cost price in a product fills its sale rate. Leave empty to type sale rates yourself.</div></div>
+      <div id="plRows">${rows}</div>`,
+    footer: `<button class="btn grow primary" id="plNew">+ New price list</button>`,
+    onMount: () => {
+      $('plNew').onclick = () => editPriceList(null, self);
+      $('plRows').addEventListener('click', e => {
+        const r = e.target.closest('[data-pl]');
+        const l = r && plById(r.dataset.pl);
+        if (l) editPriceList(l, self);
+      });
+      $('v21RetPct').addEventListener('change', e => {
+        const v = round2(num(e.target.value));
+        if (v > 0 && v <= 1000) S.retailPct = v; else delete S.retailPct;
+        if (!(v > 0) && e.target.value.trim()) toast('Enter a percent like 20');
+        save();
+      });
+    }
+  });
+};
+
+editPriceList = function (l, onBack) {
+  let basis = l ? (v21IsCost(l) ? 'cost' : 'rate') : 'cost';
+  let dir = l && !v21IsCost(l) && num(l.pct) > 0 ? 1 : -1;
+  openModal({
+    title: l ? 'Edit price list' : 'New price list',
+    back: onBack,
+    body: `
+      <div class="field"><label>NAME *</label><input id="plName" maxlength="30" value="${esc(l ? l.name : '')}" placeholder="e.g. Wholesale" autocomplete="off"/></div>
+      <div class="field"><label>MADE FROM</label>
+        <div class="seg" id="plBasis"><button type="button" data-b="cost">COST PRICE + %</button><button type="button" data-b="rate">NORMAL RATE ± %</button></div></div>
+      <div class="field" id="plDirBox"><label>CHANGE</label>
+        <div class="seg" id="plDir"><button type="button" data-d="-1">− LESS (discount)</button><button type="button" data-d="1">+ MORE (markup)</button></div></div>
+      <div class="field"><label>PERCENT %</label><input id="plPct" type="text" inputmode="decimal" value="${l ? round2(Math.abs(num(l.pct))) : ''}" placeholder="10" autocomplete="off"/>
+        <div class="hint" id="plEx"></div></div>`,
+    footer: `${l ? '<button class="btn danger" id="plDel">Delete</button>' : '<button class="btn grow" id="plCancel">Cancel</button>'}<button class="btn grow primary" id="plSave">Save</button>`,
+    onMount: () => {
+      const paint = () => {
+        $('plBasis').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.b === basis));
+        $('plDir').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.d === dir));
+        $('plDirBox').style.display = basis === 'cost' ? 'none' : '';
+        const p = num($('plPct').value);
+        $('plEx').innerHTML = !p ? '' : basis === 'cost'
+          ? `Cost Rs. 100 → sells at <b>${fmt(v21Round(100 * (1 + p / 100)))}</b>. Products without a cost price use their normal rate.`
+          : `A product of Rs. 1,000 becomes ${fmt(plRate(1000, { pct: dir * p }))}`;
+      };
+      $('plBasis').addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) { basis = b.dataset.b; paint(); } });
+      $('plDir').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (b) { dir = +b.dataset.d; paint(); } });
+      $('plPct').addEventListener('input', paint); paint();
+      setTimeout(() => $('plName').focus(), 50);
+      if ($('plCancel')) $('plCancel').onclick = onBack;
+      $('plSave').onclick = () => {
+        const name = cleanName($('plName').value).slice(0, 30), pct = round2(num($('plPct').value));
+        if (!name) return toast('Enter a name');
+        if (basis === 'cost' ? !(pct >= 0 && pct <= 1000 && $('plPct').value.trim()) : !(pct > 0 && pct < 100))
+          return toast(basis === 'cost' ? 'Percent must be between 0 and 1000' : 'Percent must be between 0 and 100');
+        if (S.priceLists.some(x => x !== l && sameText(x.name, name))) return toast('A list with this name already exists');
+        const t = l || { id: uid() };
+        t.name = name;
+        if (basis === 'cost') { t.basis = 'cost'; t.pct = pct; } else { delete t.basis; t.pct = dir * pct; }
+        if (!l) S.priceLists.push(t);
+        if (S.current.priceListId === t.id) setBillPriceList(t.id, true);
+        save(); toast('Price list saved'); onBack();
+      };
+      if ($('plDel')) $('plDel').onclick = () => confirmDialog('Delete price list?', `<b>${esc(l.name)}</b> is removed. Customers linked to it go back to normal rates. Saved bills don't change.`, 'Delete', () => {
+        S.priceLists = S.priceLists.filter(x => x !== l);
+        S.customers.forEach(c => { if (c.priceListId === l.id) delete c.priceListId; });
+        S.products.forEach(p => { if (p.plf) { delete p.plf[l.id]; if (!Object.keys(p.plf).length) delete p.plf; } });
+        if (S.current.priceListId === l.id) setBillPriceList('', true);
+        save(); onBack();
+      }, 'danger');
+    }
+  });
+};
+
+/* ---------------------------------------------------------------- product form: rates per list */
+function v21ProductRates(p) {
+  const nameEl = $('pfName'), rateEl = $('pfRate'), costEl = $('pfCost');
+  if (!nameEl || !rateEl || !costEl || $('v21Pl')) return;
+  const lists = S.priceLists || [];
+  const retPct = num(S.retailPct);
+  const anchor = $('pfMargin') && $('pfMargin').closest('.hint');
+  if (anchor && lists.length) {
+    const box = document.createElement('div');
+    box.className = 'field'; box.id = 'v21Pl';
+    const vt = p && typeof vtOf === 'function' ? vtOf(p) : '';
+    box.innerHTML = `<label>PRICE LIST RATES</label><div class="v21-plr" id="v21PlRows"></div>
+      <div class="hint">${vt === 'sizes' || vt === 'matrix' ? 'Sizes / colours use their own cost. ' : vt === 'units' ? 'Cartons / packs use their own cost. ' : ''}Cost lists fill themselves from the cost price. Type a rate only to fix this product's rate on that list.</div>`;
+    anchor.after(box);
+    const fixed = Object.assign({}, p && p.plf ? p.plf : {});
+    const draw = () => {
+      const c = num(costEl.value), r = num(rateEl.value);
+      $('v21PlRows').innerHTML = lists.map(l => {
+        if (!v21IsCost(l)) return `<div class="v21-plr-r"><span><b>${esc(l.name)}</b> <i>${esc(v21PlText(l))}</i></span><b class="v21-plr-v">${r > 0 ? fmt(plRate(r, l)) : '—'}</b></div>`;
+        const auto = c > 0 ? v21Round(c * (1 + num(l.pct) / 100)) : 0;
+        return `<div class="v21-plr-r"><span><b>${esc(l.name)}</b> <i>cost + ${round2(num(l.pct))}%</i></span>
+          <input data-plf="${esc(l.id)}" type="text" inputmode="decimal" autocomplete="off" value="${num(fixed[l.id]) > 0 ? round2(fixed[l.id]) : ''}" placeholder="${auto ? round2(auto) : (r > 0 ? round2(r) : 'Set cost')}" /></div>`;
+      }).join('');
+    };
+    draw();
+    box.addEventListener('input', e => {
+      const i = e.target.closest('[data-plf]');
+      if (!i) return;
+      const v = round2(num(i.value));
+      if (v > 0) fixed[i.dataset.plf] = v; else delete fixed[i.dataset.plf];
+    });
+    costEl.addEventListener('input', () => { if (!box.contains(document.activeElement)) draw(); });
+    rateEl.addEventListener('input', () => { if (!box.contains(document.activeElement)) draw(); });
+    costEl.addEventListener('change', draw); rateEl.addEventListener('change', draw);
+    // Remember fixed rates when Save is pressed (read before the form closes, applied after it saved)
+    const foot = $('pfSave') && $('pfSave').parentElement;
+    if (foot) foot.addEventListener('click', e => {
+      if (!e.target.closest('#pfSave')) return;
+      const name = cleanName(nameEl.value), t0 = Date.now(), want = Object.assign({}, fixed);
+      setTimeout(() => {
+        const prod = S.products.find(x => sameText(x.name, name));
+        if (!prod || num(prod.updatedAt) < t0) return;          // not saved (e.g. a field was wrong)
+        const keep = {};
+        Object.keys(want).forEach(k => { if (plById(k) && num(want[k]) > 0) keep[k] = round2(num(want[k])); });
+        if (Object.keys(keep).length) prod.plf = keep; else delete prod.plf;
+        save();
+      }, 0);
+    }, true);
+  }
+  // Retail from cost: fill the sale rate while it is empty or still the filled-in value
+  if (retPct > 0) {
+    costEl.addEventListener('input', () => {
+      const c = num(costEl.value);
+      if (!(c > 0)) return;
+      if (rateEl.value.trim() && rateEl.value !== rateEl.dataset.auto) return;
+      const v = String(v21Round(c * (1 + retPct / 100)));
+      rateEl.value = v; rateEl.dataset.auto = v;
+      rateEl.dispatchEvent(new Event('input'));
+    });
+  }
+}
+
+/* ---------------------------------------------------------------- customer card */
+const V21_CARD = /^C(\d{6})$/i;
+function v21CardCode(c, make) {
+  if (!c) return '';
+  if (!c.card && make) {
+    let seq = num(S.cardSeq);
+    let code;
+    do { seq += 1; code = 'C' + String(seq).padStart(6, '0'); } while (S.customers.some(x => x.card === code));
+    S.cardSeq = seq; c.card = code; save();
+  }
+  return c.card || '';
+}
+const v21CardCust = code => {
+  const m = V21_CARD.exec(String(code || '').trim());
+  return m ? S.customers.find(c => c.card && c.card.toUpperCase() === ('C' + m[1])) || null : null;
+};
+/** A card was scanned on the bill screen. */
+function v21UseCard(c) {
+  if (typeof v18DocOn === 'function' && v18DocOn(S.current)) { toast('Finish the vendor document first'); return false; }
+  if (S.current.customerId === c.id) { toast('Customer: ' + c.name); return true; }
+  pickCustomer(c.id);
+  const pl = plById(c.priceListId);
+  toast(`👤 ${c.name}${pl ? ' · ' + pl.name + ' rates' : ''}`);
+  return true;
+}
+
+function v21CardHTML(c) {
+  const pl = plById(c.priceListId);
+  return `<div class="v21-card">
+    <div class="v21-card-h"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b>${pl ? `<span>${esc(pl.name)}</span>` : ''}</div>
+    <div class="v21-card-n">${esc(c.name)}</div>
+    ${c.phone ? `<div class="v21-card-p">${esc(c.phone)}</div>` : ''}
+    <div class="v21-card-bc">${code128SVG(c.card, { module: 2, height: 56, quiet: 10 })}<div>${esc(c.card)}</div></div>
+    <div class="v21-card-f">Show this card at the counter</div>
+  </div>`;
+}
+
+function openCustomerCard(id, onBack) {
+  const c = getCustomer(id);
+  if (!c) return toast('Not found');
+  v21CardCode(c, true);
+  openModal({
+    title: '🪪 Customer card',
+    back: onBack,
+    body: `${v21CardHTML(c)}
+      <div class="hint" style="margin-top:10px">Scan this card on the bill screen (hand scanner or 📷) and the bill opens for <b>${esc(c.name)}</b>${plById(c.priceListId) ? ' with <b>' + esc(plById(c.priceListId).name) + '</b> rates' : ''}.</div>`,
+    footer: `<button class="btn f2" id="v21CdPrint">🖨 Print / PDF</button><button class="btn f2 primary" id="v21CdShare">💬 Share</button>`,
+    footerClass: 'wrap',
+    onMount: () => {
+      $('v21CdPrint').onclick = () => printHTML(v21CardHTML(c));
+      $('v21CdShare').onclick = async ev => {
+        const btn = ev.currentTarget, label = btn.textContent;
+        btn.disabled = true; btn.textContent = 'Preparing…';
+        try {
+          await ensurePdfLibs();
+          const host = document.createElement('div');
+          host.className = 'pdf-host v21-card-shot';
+          host.innerHTML = v21CardHTML(c);
+          document.body.appendChild(host);
+          let blob;
+          try {
+            const cv = await window.html2canvas(host.firstElementChild, { scale: 2, backgroundColor: '#ffffff', logging: false });
+            blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+          } finally { host.remove(); }
+          const file = new File([blob], `Card-${c.name.replace(/[^\w-]+/g, '_')}.png`, { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], text: `${S.shopName || ''} customer card · ${c.name}` });
+          } else {
+            const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+            toast('Card picture downloaded');
+          }
+        } catch (e) {
+          if (!(e && e.name === 'AbortError')) toast('Could not share: ' + (e && e.message ? e.message : e));
+        } finally { btn.disabled = false; btn.textContent = label; }
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v21PriceBoot() {
+  // product form
+  const pf0 = openProductForm;
+  openProductForm = function (p) {
+    const r = pf0.apply(this, arguments);
+    try { v21ProductRates(p); } catch (e) { console.error(e); }
+    return r;
+  };
+  // Khata: 🪪 Card button (customers only)
+  const k0 = openKhata;
+  openKhata = function (id, onBack) {
+    const r = k0.apply(this, arguments);
+    try {
+      const c = getCustomer(id), ref = $('kBook') || $('kStmt');
+      if (c && !isVendor(c) && ref && !$('kCard')) {
+        const b = document.createElement('button');
+        b.className = 'btn sm indigo'; b.id = 'kCard'; b.textContent = '🪪 Card';
+        b.onclick = () => openCustomerCard(id, () => openKhata(id, onBack));
+        ref.after(b);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // camera: "Scan to bill" also takes customer cards
+  const sc0 = openScanner;
+  openScanner = function (opts) {
+    if (opts && typeof opts.onCode === 'function' && opts.title === 'Scan to bill') {
+      const f = opts.onCode;
+      opts = Object.assign({}, opts, {
+        onCode: (code, api) => {
+          const c = v21CardCust(code);
+          if (!c) return f(code, api);
+          if (v21UseCard(c) && api && api.status) api.status(`👤 <b>${esc(c.name)}</b>${plById(c.priceListId) ? ' · ' + esc(plById(c.priceListId).name) + ' rates' : ''} · now scan the items`);
+        }
+      });
+    }
+    return sc0.call(this, opts);
+  };
+  // hand scanner: a card scanned anywhere on the bill screen (also into the search boxes)
+  const kb = { buf: '', at: 0, fast: true };
+  window.addEventListener('keydown', e => {
+    if (window.v21PCOn || CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
+    const now = performance.now();
+    if (e.key === 'Enter') {
+      const id = e.target && e.target.id;
+      const inBox = id === 'ppSearch' || id === 'padSearch' || id === 'noteInput';
+      const code = inBox && V21_CARD.test(String(e.target.value || '').trim()) ? e.target.value.trim()
+        : (kb.buf.length >= 7 && kb.fast ? kb.buf.slice(-7) : '');
+      kb.buf = '';
+      const c = code && v21CardCust(code);
+      if (!c) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (!inBox && (tag === 'input' || tag === 'textarea')) return;
+      if (!inBox && modalOpen()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (inBox) { e.target.value = ''; if (id === 'ppSearch') posView.q = ''; if (id === 'padSearch') padView.q = ''; }
+      else { calc.expr = ''; renderDisplay(); }
+      if ($('ppGrid')) closeModal();
+      v21UseCard(c);
+      return;
+    }
+    if (e.key && e.key.length === 1) {
+      kb.fast = kb.buf ? kb.fast && now - kb.at < 45 : true;
+      kb.buf = (now - kb.at > 300 ? '' : kb.buf) + e.key;
+      if (kb.buf.length === 1) kb.fast = true;
+      kb.at = now;
+    }
+  }, true);
+}
+/* =====================================================================
+   1.12 · SALE RETURN TERMS + EDIT LOCK
+   · Customer profile: deduction % for Return / Didn't like / Breakage.
+     Only named customers with terms see the new return screen; everyone else
+     gets the return screen exactly as before.
+   · A bill with a stock-counted item can't be edited — it goes through Sale return.
+   · Return barcode on slips: on by default (as before), can be turned off in Settings.
+   · Scanning a slip's barcode on the bill screen opens its return.
+   ===================================================================== */
+const V21_REASONS = [
+  { k: 'ret', label: 'Return (no money / rate dropped)', short: 'Return', icon: '↩️', stock: true },
+  { k: 'like', label: "Didn't like it", short: "Didn't like", icon: '👎', stock: true },
+  { k: 'brk', label: 'Breakage / damaged', short: 'Breakage', icon: '💥', stock: false }
+];
+const V21_DED_LINE = /^Return deduction ([\d.]+)% · (.+) \(bill #(\d+)\)$/;
+const v21Ded = c => (c && !isVendor(c) && c.ded) ? c.ded : null;
+const v21HasDed = c => { const d = v21Ded(c); return !!d && V21_REASONS.some(r => num(d[r.k]) > 0); };
+
+/* ---------------------------------------------------------------- edit lock */
+function v21LineCounted(name) {
+  const nm = v19BaseName(name);
+  const m = typeof v18Infer === 'function' ? v18Infer(nm) : null;
+  if (m && m.o && m.o.label) {
+    if (m.p.vt === 'units') return isTracked(m.p);
+    return typeof v18StockOf === 'function' && v18StockOf(m.p, m.o.k) != null;
+  }
+  return isTracked(getProduct(nm));
+}
+function v21BillLocked(rec) {
+  return !!rec && (rec.items || []).some(it => {
+    if (it.type === 'SCRAP' && !V19_RET.exec(it.base || it.name || '')) return false;   // customer's own scrap
+    return v21LineCounted(it.base || it.name);
+  });
+}
+
+/* ---------------------------------------------------------------- customer form: deduction terms */
+function v21CustomerTerms(id) {
+  const c = getCustomer(id);
+  if (!$('fName') || !$('fSave') || $('v21Ded')) return;
+  const d = (c && c.ded) || {};
+  const box = document.createElement('div');
+  box.className = 'field'; box.id = 'v21Ded';
+  box.innerHTML = `<label>RETURN DEDUCTION % (THIS CUSTOMER)</label>
+    <div class="v21-ded">${V21_REASONS.map(r => `<div><span>${r.short}</span><input data-ded="${r.k}" type="text" inputmode="decimal" autocomplete="off" value="${num(d[r.k]) > 0 ? round2(num(d[r.k])) : ''}" placeholder="0" /></div>`).join('')}</div>
+    <div class="hint">Cut automatically when this customer brings goods back. Empty = no deduction.</div>`;
+  const after = $('fPlBox') || $('fPhone').closest('.field');
+  after.after(box);
+  const isV = () => { const on = document.querySelector('#fKind [data-kind].on'); return on ? on.dataset.kind === 'VENDOR' : !!(c && isVendor(c)); };
+  const vis = () => { box.style.display = isV() ? 'none' : ''; };
+  vis();
+  if ($('fKind')) $('fKind').addEventListener('click', () => setTimeout(vis, 0));
+  $('fSave').parentElement.addEventListener('click', e => {
+    if (!e.target.closest('#fSave')) return;
+    const want = {}, t0 = Date.now(), name = cleanName($('fName').value), vendor = isV();
+    box.querySelectorAll('[data-ded]').forEach(i => { const v = round2(num(i.value)); if (v > 0 && v <= 100) want[i.dataset.ded] = v; });
+    setTimeout(() => {
+      const x = c ? getCustomer(c.id) : S.customers.filter(y => sameText(y.name, name) && num(y.createdAt) >= t0).pop();
+      if (!x) return;
+      if (!vendor && Object.keys(want).length) x.ded = want; else delete x.ded;
+      save();
+    }, 0);
+  }, true);
+}
+
+/* ---------------------------------------------------------------- return screen with the customer's terms */
+function v21ReturnBill(rec, back) {
+  const done = v19Returned(rec.no);
+  const rows = (rec.items || []).filter(it => it.type !== 'SCRAP' && !V21_DED_LINE.test(it.name || '')).map(it => {
+    const name = it.base || it.name, sold = round2(num(it.qty)), each = sold ? round2(num(it.total) / sold) : round2(num(it.rate));
+    return { name, sold, each, left: Math.max(0, round2(sold - (done.get(name) || 0))), q: 0 };
+  });
+  const cust = getCustomer(rec.customerId), terms = v21Ded(cust) || {};
+  let mode = 'khata', why = V21_REASONS[0], restock = why.stock;
+  const total = () => round2(rows.reduce((s, r) => s + r.q * r.each, 0));
+  const pct = () => round2(num(terms[why.k]));
+  const ded = () => round2(total() * pct() / 100);
+  openModal({
+    title: `↩ Return · Bill #${rec.no}`,
+    back,
+    body: `<div class="v19-day" style="padding:8px 12px"><div class="row-t">${esc(rec.customerName || cust.name)}</div><div class="row-s">${esc(fmtDate(rec.date))} · paid ${fmt(rec.net)}</div></div>
+      <div class="sec-title">HOW MANY COME BACK?</div>
+      <div class="v19-dl">${rows.map((r, i) => `<div class="v19-di"><div class="row-main"><div class="row-t">${esc(r.name)}</div><div class="row-s">sold ${fmtQty(r.sold)} × ${fmtQty(r.each)}${r.left < r.sold ? ` · already returned ${fmtQty(r.sold - r.left)}` : ''}</div></div>
+        ${r.left > 0 ? `<div class="qty v19-q"><button type="button" data-rq="-1" data-i="${i}" aria-label="Less">−</button><input data-ri="${i}" type="text" inputmode="decimal" value="0" aria-label="Quantity" /><button type="button" data-rq="1" data-i="${i}" aria-label="More">+</button></div>` : '<span class="muted">all returned</span>'}</div>`).join('')}</div>
+      <div class="sec-title">WHY? · ${esc(cust.name)}'S TERMS</div>
+      <div class="v21-why" id="v21Why">${V21_REASONS.map(r => `<button type="button" data-why="${r.k}"><i>${r.icon}</i><span><b>${esc(r.label)}</b><small>${r.stock ? 'Back to stock' : 'Not to stock · to vendor breakage'} · deduction ${round2(num(terms[r.k]))}%</small></span></button>`).join('')}</div>
+      <div class="field"><label>GIVE BACK AS</label><div class="seg v19-seg" id="v19RtM">${[['khata', '📒 Khata credit'], ['cash', '💵 Cash'], ['swap', '🔁 Exchange']].map(([k, l]) => `<button type="button" data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div>
+        <div class="hint" id="v19RtH"></div></div>
+      <label class="sw-row"><input type="checkbox" id="v19RtS" /> <span>Put the items back in stock</span></label>
+      <div class="v21-rtsum"><div><span>Return value</span><b id="v21RtV">Rs. 0</b></div><div class="bad"><span id="v21RtDL">Deduction</span><b id="v21RtD">Rs. 0</b></div><div class="tot"><span id="v21RtTL">Credit to Khata</span><b id="v21RtT">Rs. 0</b></div></div>`,
+    footer: `<button class="btn grow" id="v19RtNo">Cancel</button><button class="btn grow primary" id="v19RtOk">↩ Make return</button>`,
+    onMount: () => {
+      const hint = () => { $('v19RtH').textContent = mode === 'cash' ? 'You pay the money back now (cash or any account).' : mode === 'khata' ? `Lowers ${cust.name}'s Khata — no cash given.` : 'The return is taken off the next bill — add the new items, then Finalize.'; upd(); };
+      const upd = () => {
+        $('v21RtV').textContent = fmt(total());
+        $('v21RtDL').textContent = `${why.short} deduction ${pct()}%`;
+        $('v21RtD').textContent = (ded() ? '− ' : '') + fmt(ded());
+        $('v21RtTL').textContent = mode === 'cash' ? 'Cash to give back' : mode === 'khata' ? 'Credit to Khata' : 'Off the next bill';
+        $('v21RtT').textContent = fmt(round2(total() - ded()));
+      };
+      const paintWhy = () => { $('v21Why').querySelectorAll('[data-why]').forEach(b => b.classList.toggle('on', b.dataset.why === why.k)); restock = why.stock; $('v19RtS').checked = restock; upd(); };
+      const setQ = (i, v) => { const r = rows[i]; r.q = Math.max(0, Math.min(r.left, round2(v))); const inp = document.querySelector(`[data-ri="${i}"]`); if (inp && num(inp.value) !== r.q) inp.value = fmtQty(r.q); upd(); };
+      $('mBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-rq]'); if (b) return setQ(+b.dataset.i, rows[+b.dataset.i].q + num(b.dataset.rq));
+        const w = e.target.closest('[data-why]'); if (w) { why = V21_REASONS.find(r => r.k === w.dataset.why); return paintWhy(); }
+        const m = e.target.closest('[data-m]'); if (m && m.closest('#v19RtM')) { mode = m.dataset.m; $('v19RtM').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === m)); hint(); }
+      });
+      $('mBody').addEventListener('input', e => { const x = e.target.closest('[data-ri]'); if (x) setQ(+x.dataset.ri, num(x.value)); });
+      $('v19RtS').onchange = e => { restock = e.target.checked; };
+      $('v19RtNo').onclick = back;
+      $('v19RtOk').onclick = () => {
+        const pick = rows.filter(r => r.q > 0);
+        if (!pick.length) return toast('Choose what comes back first');
+        if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
+        const b = S.current, cut = ded(), refund = round2(total() - cut);
+        b.customerId = cust.id;
+        b.mode = 'SCRAP';
+        pick.forEach(r => b.items.push({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }));
+        if (cut > 0) b.items.push({ id: uid(), name: `Return deduction ${pct()}% · ${why.short} (bill #${rec.no})`, rate: cut, qty: 1, type: 'SALE' });
+        b.payNote = `Return of bill #${rec.no} · ${why.short}`;
+        b.paid = mode === 'khata' ? 0 : mode === 'cash' ? refund : null;
+        save(); closeModal(); render();
+        if (mode === 'swap') { b.mode = 'SALE'; save(); render(); return toast('Return added as a deduction — now add the new items and Finalize'); }
+        if (mode === 'khata') return confirmDialog('Save return to Khata?', `${esc(cust.name)} gets ${fmt(refund)} off the Khata for bill #${rec.no}${cut ? ` (${fmt(cut)} ${why.short.toLowerCase()} deduction kept)` : ''}.`, 'Save return', () => completeBill(), 'indigo');
+        finalizeBill();
+      };
+      paintWhy(); hint();
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v21ReturnBoot() {
+  // customer form
+  const cf0 = openCustomerForm;
+  openCustomerForm = function (id) {
+    const r = cf0.apply(this, arguments);
+    try { v21CustomerTerms(id); } catch (e) { console.error(e); }
+    return r;
+  };
+  // return screen: customers with terms get the new screen, everyone else the old one
+  const rb0 = v19ReturnBill;
+  v19ReturnBill = function (rec, back) {
+    if (rec && v21HasDed(getCustomer(rec.customerId))) return v21ReturnBill(rec, back);
+    return rb0.apply(this, arguments);
+  };
+  // edit lock
+  const ro0 = reopenBill;
+  reopenBill = function (rec) {
+    if (!v21BillLocked(rec)) return ro0.apply(this, arguments);
+    confirmDialog(`Bill #${rec.no} can't be edited`,
+      'This bill has items whose <b>stock is counted</b>. To change it, make a <b>Sale return</b> — stock, Khata and the customer\'s deduction terms stay correct.',
+      '↩ Sale return', () => setTimeout(() => v19ReturnBill(rec, closeModal), 0), 'indigo');
+  };
+  // Settings → receipt: return barcode switch (on unless turned off)
+  const wr0 = wireReceiptSettings;
+  wireReceiptSettings = function () {
+    const r = wr0.apply(this, arguments);
+    try {
+      const f = $('sFooter') && $('sFooter').closest('.field');
+      if (f && !$('v21RetBc')) {
+        f.insertAdjacentHTML('afterend', `<label class="sw-row" style="margin:4px 0 12px"><input type="checkbox" id="v21RetBc" ${S.retBc === false ? '' : 'checked'} /> <span>Return barcode on slips (scan it to open the bill's return)</span></label>`);
+        $('v21RetBc').onchange = e => { if (e.target.checked) delete S.retBc; else S.retBc = false; save(); toast(e.target.checked ? 'Return barcode will print on slips' : 'Return barcode turned off'); };
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // scanning a slip's barcode on the bill screen opens its return
+  const openRet = rec => { if ($('ppGrid')) closeModal(); v19ReturnBill(rec, closeModal); };
+  const sc0 = openScanner;
+  openScanner = function (opts) {
+    if (opts && typeof opts.onCode === 'function' && opts.title === 'Scan to bill') {
+      const f = opts.onCode;
+      opts = Object.assign({}, opts, { onCode: (code, api) => {
+        const rec = /^B\d+$/i.test(String(code).trim()) ? v19FindBill(code) : null;
+        if (!rec) return f(code, api);
+        if (typeof closeScanner === 'function') closeScanner();
+        setTimeout(() => openRet(rec), 0);
+      } });
+    }
+    return sc0.call(this, opts);
+  };
+  const kb = { buf: '', at: 0, fast: true };
+  window.addEventListener('keydown', e => {
+    if (window.v21PCOn || CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
+    const now = performance.now();
+    if (e.key === 'Enter') {
+      const id = e.target && e.target.id;
+      const inBox = id === 'ppSearch' || id === 'padSearch' || id === 'noteInput';
+      const val = String(inBox ? e.target.value : '').trim();
+      const code = inBox && /^B\d+$/i.test(val) ? val : (kb.fast && /^B\d+$/i.test(kb.buf) ? kb.buf : '');
+      kb.buf = '';
+      const rec = code && v19FindBill(code);
+      if (!rec) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (!inBox && (tag === 'input' || tag === 'textarea')) return;
+      if (!inBox && modalOpen()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (inBox) { e.target.value = ''; if (id === 'ppSearch') posView.q = ''; if (id === 'padSearch') padView.q = ''; }
+      else { calc.expr = ''; renderDisplay(); }
+      openRet(rec);
+      return;
+    }
+    if (e.key && e.key.length === 1) {
+      kb.fast = kb.buf ? kb.fast && now - kb.at < 45 : true;
+      kb.buf = (now - kb.at > 300 ? '' : kb.buf) + e.key;
+      if (kb.buf.length === 1) kb.fast = true;
+      kb.at = now;
+    }
+  }, true);
+}
+/* =====================================================================
+   1.12 · STATEMENTS & REPORTS
+   · Account statement: "Each bill" shows every bill / receipt on its own line
+     with time and running balance (default for EasyPaisa, bank, JazzCash…;
+     Cash keeps one line a day as before).
+   · Khata report: credit given, Khata received, every customer's balance.
+   · Return deductions report: deduction income by reason and by customer.
+   Profit and every existing report stay exactly as they were.
+   ===================================================================== */
+const v21StEach = name => { const m = S.v21StEach || {}; return name in m ? !!m[name] : !sameText(name, 'Cash'); };
+V19_KIND.sale1 = V19_KIND.sale;
+V19_KIND.khata1 = V19_KIND.khata;
+const v21Time = t => new Date(t).toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+
+function v21StatementSeg(name, back, each) {
+  const seg = $('v19StF');
+  if (!seg || seg.querySelector('[data-f="each"]')) return;
+  seg.insertAdjacentHTML('beforeend', `<button type="button" data-f="each" class="${each ? 'on' : ''}">Each bill</button>`);
+  if (each) { const a = seg.querySelector('[data-f="all"]'); if (a) a.classList.remove('on'); }
+  seg.addEventListener('click', e => {
+    const f = e.target.closest('[data-f]');
+    if (!f) return;
+    if (f.dataset.f === 'each' || f.dataset.f === 'all') {
+      e.stopImmediatePropagation();
+      S.v21StEach = Object.assign({}, S.v21StEach, { [name]: f.dataset.f === 'each' });
+      save(); v19StF = 'all'; v19Statement(name, back);
+    }
+  }, true);
+  if (each) {
+    const h = [...document.querySelectorAll('#mBody .hint')].pop();
+    if (h) h.textContent = 'Oldest first, like a bank statement: every bill and receipt on its own line with its time and the balance after it. Tap "All" for one line a day.';
+  }
+}
+
+/* ---------------------------------------------------------------- khata report */
+function v21KhataData(from, to) {
+  const rows = [];
+  let given = 0, got = 0, nGiven = 0, nGot = 0;
+  S.customers.filter(c => !isVendor(c)).forEach(c => {
+    const r = { c, given: 0, got: 0, bills: [] };
+    (c.ledger || []).forEach(e => {
+      if (e.date < from || e.date >= to) return;
+      if (e.type === 'BILL' && num(e.delta) > 0.005) { r.given = round2(r.given + num(e.delta)); r.bills.push(e.billNo); nGiven++; }
+      else if (e.type === 'PAYMENT IN' && num(e.paid) > 0) { r.got = round2(r.got + num(e.paid)); nGot++; }
+    });
+    given = round2(given + r.given); got = round2(got + r.got);
+    if (r.given || r.got || Math.abs(num(c.balance)) > 0.005) rows.push(r);
+  });
+  rows.sort((a, b) => (b.given + b.got) - (a.given + a.got) || num(b.c.balance) - num(a.c.balance));
+  const out = round2(S.customers.filter(c => !isVendor(c) && num(c.balance) > 0).reduce((s, c) => s + num(c.balance), 0));
+  const owe = round2(S.customers.filter(c => !isVendor(c) && num(c.balance) < 0).reduce((s, c) => s - num(c.balance), 0));
+  return { rows, given, got, nGiven, nGot, out, owe };
+}
+function v21RangeLabel() {
+  const [a, b] = rangeOf(repView.id, repView.from, repView.to);
+  return repView.id === 'custom' && repView.from ? `${fmtDate(a, false)} – ${fmtDate(b - DAY, false)}` : (RANGES.find(x => x[0] === repView.id) || RANGES[0])[1];
+}
+function v21RangeChips(attr) {
+  return `<div class="chips v18-vf">${RANGES.filter(r => r[0] !== 'custom').map(([id, l]) => `<button type="button" class="chip ${repView.id === id ? 'on' : ''}" data-${attr}="${id}">${l}</button>`).join('')}</div>`;
+}
+function openKhataReport(back) {
+  const self = () => openKhataReport(back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const K = v21KhataData(from, to), rl = v21RangeLabel();
+  const head = `${S.shopName || 'SWIFTBILL POS'} — Khata report · ${rl}`;
+  const active = K.rows.filter(r => r.given || r.got);
+  openModal({
+    title: '📒 Khata report',
+    back,
+    body: `${v21RangeChips('kr')}
+      <div class="v18-stats"><div><span>Credit given</span><b class="bad">${fmt(K.given)}</b><i class="muted" style="font-size:11px;font-style:normal">${K.nGiven} bill${K.nGiven === 1 ? '' : 's'}</i></div><div><span>Khata received</span><b class="ok">${fmt(K.got)}</b><i class="muted" style="font-size:11px;font-style:normal">${K.nGot} payment${K.nGot === 1 ? '' : 's'}</i></div><div><span>Out on Khata</span><b>${fmt(K.out)}</b></div></div>
+      <div class="sec-title">THIS PERIOD</div>
+      ${active.length ? active.map(r => `<div class="row" data-kc="${esc(r.c.id)}" role="button"><div class="row-main"><div class="row-t">${esc(r.c.name)}</div>
+        <div class="row-s">${r.given ? `given ${fmt(r.given)}${r.bills.length ? ' · bill ' + r.bills.map(n => '#' + n).join(', ') : ''}` : ''}${r.given && r.got ? ' · ' : ''}${r.got ? `received ${fmt(r.got)}` : ''}</div></div>
+        <div class="row-r"><b class="${num(r.c.balance) > 0 ? 'bad' : ''}">${fmt(Math.abs(num(r.c.balance)))}</b><div class="row-s">${num(r.c.balance) > 0 ? 'owes now' : num(r.c.balance) < 0 ? 'advance' : 'clear'}</div></div></div>`).join('')
+        : '<div class="empty" style="margin:8px 0">No credit given or received in this period.</div>'}
+      <div class="sec-title">EVERY CUSTOMER WITH A BALANCE</div>
+      ${K.rows.filter(r => Math.abs(num(r.c.balance)) > 0.005).sort((a, b) => num(b.c.balance) - num(a.c.balance)).map(r => `<div class="row" data-kc="${esc(r.c.id)}" role="button"><div class="row-main"><div class="row-t">${esc(r.c.name)}</div><div class="row-s">${esc(r.c.phone || '')}</div></div><div class="row-r"><b class="${num(r.c.balance) > 0 ? 'bad' : 'ok'}">${esc(fmtBal(r.c.balance))}</b></div></div>`).join('') || '<div class="empty" style="margin:8px 0">Nobody owes anything.</div>'}
+      <div class="v19-ln tot" style="margin-top:8px"><span>Total out on Khata</span><b>${fmt(K.out)}</b></div>
+      ${K.owe ? `<div class="v19-ln"><span>Advance held for customers</span><b>${fmt(K.owe)}</b></div>` : ''}`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v21KrW')}${btPrintButtonHTML('v21KrB')}<button class="btn f2" id="v21KrP">🖨 Print / PDF</button><button class="btn f2 wa" id="v21KrS">💬 Share</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-kr]'); if (r) { repView.id = r.dataset.kr; return self(); }
+        const c = e.target.closest('[data-kc]'); if (c) return openKhata(c.dataset.kc, self);
+      });
+      const bal = K.rows.filter(r => Math.abs(num(r.c.balance)) > 0.005).sort((a, b) => num(b.c.balance) - num(a.c.balance));
+      $('v21KrP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div>
+        <table class="rep-t"><tr><td>Credit given (${K.nGiven} bills)</td><td>${fmt(K.given)}</td></tr><tr><td>Khata received (${K.nGot})</td><td>${fmt(K.got)}</td></tr></table>
+        <table class="rep-t items"><tr><th>Customer</th><th>Given</th><th>Received</th><th>Balance</th></tr>
+        ${active.map(r => `<tr><td>${esc(r.c.name)}</td><td>${r.given ? fmt(r.given) : ''}</td><td>${r.got ? fmt(r.got) : ''}</td><td>${fmt(num(r.c.balance))}</td></tr>`).join('')}</table>
+        <table class="rep-t items"><tr><th>Customer</th><th>Balance now</th></tr>${bal.map(r => `<tr><td>${esc(r.c.name)}</td><td>${fmt(num(r.c.balance))}</td></tr>`).join('')}
+        <tr class="tot"><td>Total out on Khata</td><td>${fmt(K.out)}</td></tr></table></div>`);
+      $('v21KrS').onclick = () => {
+        const txt = [`*${head}*`, `Credit given: ${fmt(K.given)} (${K.nGiven} bills)`, `Khata received: ${fmt(K.got)} (${K.nGot})`, '',
+          ...active.map(r => `${r.c.name}: ${r.given ? 'given ' + fmt(r.given) : ''}${r.given && r.got ? ', ' : ''}${r.got ? 'received ' + fmt(r.got) : ''} → balance ${fmt(num(r.c.balance))}`),
+          '', `Total out on Khata: ${fmt(K.out)}`].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+      wireDirectPrint('v21KrW', 'v21KrB', 'Khata report', o => {
+        const d = escposDoc(o);
+        d.header('KHATA REPORT');
+        d.wrap('Period: ' + rl); d.wrap('Printed: ' + fmtDate(Date.now())); d.rule('=');
+        d.sum('Credit given (' + K.nGiven + ')', plain(K.given)); d.sum('Khata received (' + K.nGot + ')', plain(K.got)); d.rule('=');
+        active.forEach(r => { d.bold(true); d.wrap(r.c.name); d.bold(false); if (r.given) d.sum('  Given', plain(r.given)); if (r.got) d.sum('  Received', plain(r.got)); d.sum('  Balance', plain(num(r.c.balance))); d.rule(); });
+        d.bold(true); d.line('BALANCES'); d.bold(false);
+        bal.forEach(r => d.sum(r.c.name, plain(num(r.c.balance))));
+        d.rule('='); d.bold(true); d.sum('TOTAL OUT ON KHATA', plain(K.out)); d.bold(false); d.rule('=');
+        d.raw(0x1b, 0x64, 4); if (!o || o.cut !== false) d.raw(0x1d, 0x56, 0x42, 0);
+        return new Uint8Array(d.bytes);
+      });
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- return deductions report */
+function v21DedData(from, to) {
+  const by = new Map(), cust = new Map(), list = [];
+  let total = 0;
+  S.history.forEach(r => {
+    if (r.date < from || r.date >= to) return;
+    (r.items || []).forEach(it => {
+      if (it.type === 'SCRAP') return;
+      const m = V21_DED_LINE.exec(it.name || '');
+      if (!m) return;
+      const amt = round2(num(it.total != null ? it.total : num(it.rate) * num(it.qty)));
+      total = round2(total + amt);
+      const k = m[2], g = by.get(k) || { reason: k, amt: 0, n: 0 }; g.amt = round2(g.amt + amt); g.n++; by.set(k, g);
+      const cn = r.customerName || 'Walking Customer', h = cust.get(cn) || { name: cn, amt: 0, n: 0 }; h.amt = round2(h.amt + amt); h.n++; cust.set(cn, h);
+      list.push({ d: r.date, no: r.no, of: m[3], pct: m[1], reason: k, name: cn, amt });
+    });
+  });
+  return { total, by: [...by.values()].sort((a, b) => b.amt - a.amt), cust: [...cust.values()].sort((a, b) => b.amt - a.amt), list: list.sort((a, b) => b.d - a.d) };
+}
+function openDeductionReport(back) {
+  const self = () => openDeductionReport(back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const D = v21DedData(from, to), R = reportData(from, to), rl = v21RangeLabel();
+  const head = `${S.shopName || 'SWIFTBILL POS'} — Return deductions · ${rl}`;
+  openModal({
+    title: '💹 Return deductions',
+    back,
+    body: `${v21RangeChips('dr')}
+      <div class="v19-day">
+        <div class="v19-ln"><span>Profit on sales</span><b>${R.costedSale ? fmt(R.profit) : '—'}</b></div>
+        <div class="v19-ln"><span>+ Deduction income</span><b class="ok">${fmt(D.total)}</b></div>
+        <div class="v19-ln tot"><span>Together</span><b>${R.costedSale ? fmt(round2(R.profit + D.total)) : fmt(D.total)}</b></div>
+        ${R.costedSale ? '' : '<div class="hint" style="margin:6px 0 0">Add cost prices to products to see sale profit.</div>'}
+      </div>
+      <div class="sec-title">BY REASON</div>
+      ${D.by.length ? D.by.map(g => `<div class="v19-ln"><span>${esc(g.reason)} · ${g.n} return${g.n === 1 ? '' : 's'}</span><b>${fmt(g.amt)}</b></div>`).join('') : '<div class="empty" style="margin:8px 0">No return deductions in this period.</div>'}
+      ${D.cust.length ? `<div class="sec-title">BY CUSTOMER</div>${D.cust.map(g => `<div class="v19-ln"><span>${esc(g.name)} · ${g.n}</span><b>${fmt(g.amt)}</b></div>`).join('')}` : ''}
+      ${D.list.length ? `<div class="sec-title">EVERY RETURN</div>${D.list.map(x => `<div class="row" data-bill="${x.no}" role="button"><div class="row-main"><div class="row-t">${esc(x.name)} · ${esc(x.reason)} ${x.pct}%</div><div class="row-s">${esc(fmtDate(x.d))} · return bill #${x.no} for bill #${x.of}</div></div><div class="row-r"><b class="ok">${fmt(x.amt)}</b></div></div>`).join('')}` : ''}
+      <div class="hint">The deducted money is shown on its own. Product cost, rates and the profit in Reports do not change.</div>`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v21DrW')}${btPrintButtonHTML('v21DrB')}<button class="btn f2" id="v21DrP">🖨 Print / PDF</button><button class="btn f2 wa" id="v21DrS">💬 Share</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const r = e.target.closest('[data-dr]'); if (r) { repView.id = r.dataset.dr; return self(); }
+        const b = e.target.closest('[data-bill]'); if (b) { const rec = S.history.find(h => String(h.no) === b.dataset.bill); if (rec) return showBillDetail(rec, self); }
+      });
+      $('v21DrP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div>
+        <table class="rep-t"><tr><td>Profit on sales</td><td>${R.costedSale ? fmt(R.profit) : '—'}</td></tr><tr><td>Deduction income</td><td>${fmt(D.total)}</td></tr></table>
+        <table class="rep-t items"><tr><th>Reason</th><th>Returns</th><th>Amount</th></tr>${D.by.map(g => `<tr><td>${esc(g.reason)}</td><td>${g.n}</td><td>${fmt(g.amt)}</td></tr>`).join('')}</table>
+        <table class="rep-t items"><tr><th>Customer</th><th>Returns</th><th>Amount</th></tr>${D.cust.map(g => `<tr><td>${esc(g.name)}</td><td>${g.n}</td><td>${fmt(g.amt)}</td></tr>`).join('')}</table></div>`);
+      $('v21DrS').onclick = () => {
+        const txt = [`*${head}*`, `Deduction income: ${fmt(D.total)}`, ...D.by.map(g => `${g.reason}: ${fmt(g.amt)} (${g.n})`), '', ...D.cust.map(g => `${g.name}: ${fmt(g.amt)}`)].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+      wireDirectPrint('v21DrW', 'v21DrB', 'Return deductions', o => {
+        const d = escposDoc(o);
+        d.header('RETURN DEDUCTIONS');
+        d.wrap('Period: ' + rl); d.rule('=');
+        if (R.costedSale) d.sum('Profit on sales', plain(R.profit));
+        d.bold(true); d.sum('Deduction income', plain(D.total)); d.bold(false); d.rule();
+        D.by.forEach(g => d.sum(g.reason + ' (' + g.n + ')', plain(g.amt))); d.rule();
+        D.cust.forEach(g => d.sum(g.name, plain(g.amt))); d.rule('=');
+        d.raw(0x1b, 0x64, 4); if (!o || o.cut !== false) d.raw(0x1d, 0x56, 0x42, 0);
+        return new Uint8Array(d.bytes);
+      });
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v21ReportsBoot() {
+  const st0 = v19Statement;
+  v19Statement = function (name, back) {
+    const each = v19StF === 'all' && v21StEach(name);
+    if (!each) { const r = st0.apply(this, arguments); try { v21StatementSeg(name, back, false); } catch (e) { console.error(e); } return r; }
+    const P0 = v19Period;
+    v19Period = function () {
+      const P = P0.apply(this, arguments);
+      P.rows = P.rows.map(x => (x.k === 'sale' || x.k === 'khata') ? Object.assign({}, x, { k: x.k + '1', s: [v21Time(x.d), x.s].filter(Boolean).join(' · ') }) : x);
+      return P;
+    };
+    let r;
+    try { r = st0.apply(this, arguments); } finally { v19Period = P0; }
+    try { v21StatementSeg(name, back, true); } catch (e) { console.error(e); }
+    return r;
+  };
+  const rp0 = openReports;
+  openReports = function () {
+    const r = rp0.apply(this, arguments);
+    try {
+      const rb = $('repBody');
+      if (rb && !$('v21RepX')) {
+        rb.insertAdjacentHTML('beforebegin', `<div class="v21-repx" id="v21RepX"><button type="button" class="btn" id="v21KR">📒 Khata report</button><button type="button" class="btn" id="v21DR">💹 Return deductions</button></div>`);
+        $('v21KR').onclick = () => openKhataReport(openReports);
+        $('v21DR').onclick = () => openDeductionReport(openReports);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   1.12 · ADD STOCK + LOTS (CARTONS)
+   · Add stock: "Old stock (counted)" or "New purchase" → stock goes up and a lot is made.
+     Goods received from a vendor (Receive) make a lot too.
+   · Sales take pieces from the oldest lot first; the money they bring is counted
+     against that lot, so each lot shows what one piece costs you now.
+   · Only products that have lots are affected. Sizes / colours products keep working
+     as before (no lots).
+   ===================================================================== */
+const v21LotsOf = p => (S.lots || []).filter(l => l.pid === productId(p));
+const v21LotOk = p => !!p && !(vtOf(p) === 'sizes' || vtOf(p) === 'matrix');
+const v21LotPaid = l => round2(num(l.qty) * num(l.cost));
+const v21LotOut = l => round2(v21LotPaid(l) - num(l.back));               // cost still not back
+const v21LotNow = l => (num(l.left) > 0 ? round2(Math.max(0, v21LotOut(l)) / num(l.left)) : 0);
+const v21LotName = l => (l.kind === 'open' ? 'Old stock (counted)' : l.kind === 'pre' ? 'Stock before lots' : ((getVendor(l.vendorId) || {}).name || 'Purchase')) + ' · ' + shortDate(l.date);
+function v21NewLot(p, kind, qty, cost, vendorId, note) {
+  if (!Array.isArray(S.lots)) S.lots = [];
+  const l = { id: uid(), pid: productId(p), kind, date: Date.now(), qty: round2(qty), cost: round2(cost), left: round2(qty), back: 0, sales: [] };
+  if (vendorId) l.vendorId = vendorId;
+  if (note) l.note = note;
+  S.lots.push(l);
+  return l;
+}
+/** Current lot (oldest with pieces left) and what a piece of it costs now. */
+function v21LotCurrent(p) {
+  const l = v21LotsOf(p).filter(x => num(x.left) > 0).sort((a, b) => a.date - b.date)[0];
+  return l ? { lot: l, now: v21LotNow(l) } : null;
+}
+
+/* ---------------------------------------------------------------- sales and returns move through the lots */
+function v21LotTake(p, pcs, amt, no) {
+  let need = round2(pcs);
+  const per = pcs > 0 ? amt / pcs : 0;
+  const lots = v21LotsOf(p).filter(l => num(l.left) > 0).sort((a, b) => a.date - b.date);
+  for (const l of lots) {
+    if (need <= 0) break;
+    const q = Math.min(need, num(l.left));
+    const a = round2(per * q);
+    l.left = round2(num(l.left) - q); l.back = round2(num(l.back) + a);
+    (l.sales = l.sales || []).push({ no, q: round2(q), amt: a, d: Date.now() });
+    need = round2(need - q);
+  }
+}
+function v21LotGiveBack(p, pcs, amt, no) {
+  const lots = v21LotsOf(p).filter(l => (l.sales || []).length).sort((a, b) => b.date - a.date);
+  const l = lots.find(x => num(x.left) < num(x.qty)) || lots[0];
+  if (!l) return;
+  const q = Math.min(round2(pcs), round2(num(l.qty) - num(l.left)));
+  if (q <= 0) return;
+  const a = round2(pcs > 0 ? amt / pcs * q : 0);
+  l.left = round2(num(l.left) + q); l.back = round2(num(l.back) - a);
+  l.sales.push({ no, q: -q, amt: -a, d: Date.now() });
+}
+function v21LineProduct(name) {
+  const nm = v19BaseName(name);
+  const m = typeof v18Infer === 'function' ? v18Infer(nm) : null;
+  if (m && m.o && m.o.label) return m.p.vt === 'units' ? { p: m.p, q: num(m.o.q) || 1 } : null;
+  const p = getProduct(nm);
+  return p ? { p, q: 1 } : null;
+}
+function v21LotsForBill(items, no) {
+  if (!(S.lots || []).length) return;
+  items.forEach(it => {
+    const ret = it.type === 'SCRAP' ? V19_RET.exec(it.base || it.name || '') : null;
+    if (it.type === 'SCRAP' && (!ret || ret[2])) return;           // customer's scrap, or damaged (not to stock)
+    const x = v21LineProduct(it.base || it.name);
+    if (!x || !v21LotOk(x.p) || !v21LotsOf(x.p).length) return;
+    const pcs = round2(num(it.qty) * x.q), amt = round2(num(it.total != null ? it.total : num(it.rate) * num(it.qty)));
+    if (ret) v21LotGiveBack(x.p, pcs, amt, no); else v21LotTake(x.p, pcs, amt, no);
+  });
+}
+function v21LotsUndoBill(no) {
+  (S.lots || []).forEach(l => {
+    const mine = (l.sales || []).filter(s => s.no === no);
+    if (!mine.length) return;
+    mine.forEach(s => { l.left = round2(Math.min(num(l.qty), Math.max(0, num(l.left) + num(s.q)))); l.back = round2(num(l.back) - num(s.amt)); });
+    l.sales = l.sales.filter(s => s.no !== no);
+  });
+}
+
+/* ---------------------------------------------------------------- add stock */
+function openAddStock(p, back) {
+  if (!p) return;
+  if (!v21LotOk(p)) return toast('Sizes / colours: add stock from the product (✎) as before');
+  const vendors = allVendors().sort((a, b) => a.name.localeCompare(b.name));
+  let kind = 'buy';
+  const tracked = isTracked(p);
+  openModal({
+    title: '📦 Add stock',
+    back,
+    body: `<div class="v19-day" style="padding:8px 12px"><div class="row-t">${esc(p.name)}</div><div class="row-s">${tracked ? 'In stock now: ' + fmtQty(p.stock) + ' pcs' : 'Stock not counted yet'}${num(p.cost) > 0 ? ' · cost ' + fmt(p.cost) : ''}</div></div>
+      <div class="field"><label>WHAT IS THIS?</label><div class="seg" id="v21AsK"><button type="button" data-k="open">OLD STOCK (COUNTED)</button><button type="button" data-k="buy">NEW PURCHASE</button></div>
+        <div class="hint" id="v21AsH"></div></div>
+      <div class="field" id="v21AsVb"><label>VENDOR</label><select id="v21AsV"><option value="">No vendor</option>${vendors.map(v => `<option value="${esc(v.id)}" ${v.id === p.vendorId ? 'selected' : ''}>${esc(v.name)}</option>`).join('')}</select></div>
+      <div class="two"><div class="field"><label>PIECES</label><input id="v21AsQ" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /></div>
+        <div class="field"><label>COST / PIECE</label><input id="v21AsC" type="text" inputmode="decimal" autocomplete="off" value="${num(p.cost) > 0 ? round2(p.cost) : ''}" placeholder="0" /></div></div>
+      <div class="field"><label>TOTAL PAID</label><input id="v21AsT" type="text" inputmode="decimal" autocomplete="off" placeholder="0" /></div>
+      <label class="sw-row" id="v21AsCostRow"><input type="checkbox" id="v21AsSetCost" checked /> <span>Use this as the product's cost price</span></label>
+      <label class="sw-row" id="v21AsKhRow"><input type="checkbox" id="v21AsKh" /> <span>Add the total to the vendor's Khata (bought on credit)</span></label>
+      <div class="v21-lotpre" id="v21AsPre"></div>`,
+    footer: `<button class="btn grow" id="v21AsLots">📦 Lots</button><button class="btn grow primary" id="v21AsOk">Save stock</button>`,
+    onMount: () => {
+      const q = () => num($('v21AsQ').value), c = () => num($('v21AsC').value);
+      const paint = () => {
+        $('v21AsK').querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+        $('v21AsH').textContent = kind === 'open' ? (v21LotsOf(p).length ? 'These pieces are added to the stock as their own lot.' : 'Count what is on the shelf now and enter it once: the stock becomes this count, and it is the first lot that sells first.') : 'Each purchase is its own lot. Enter the full quantity that came, even if some old pieces are still there.';
+        $('v21AsKhRow').style.display = kind === 'buy' && $('v21AsV').value ? '' : 'none';
+        const n = kind === 'open' && !v21LotsOf(p).length ? round2(q()) : round2((tracked ? num(p.stock) : 0) + q());
+        $('v21AsPre').innerHTML = q() > 0 ? `After saving: <b>${fmtQty(n)} pcs</b> in stock · new lot ${fmtQty(q())} pcs × ${fmt(c())} = <b>${fmt(round2(q() * c()))}</b>` : '';
+      };
+      $('v21AsK').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) { kind = b.dataset.k; paint(); } });
+      $('v21AsV').onchange = paint;
+      $('v21AsQ').addEventListener('input', () => { if (c() > 0) $('v21AsT').value = String(round2(q() * c())); paint(); });
+      $('v21AsC').addEventListener('input', () => { if (q() > 0) $('v21AsT').value = String(round2(q() * c())); paint(); });
+      $('v21AsT').addEventListener('input', () => { const t = num($('v21AsT').value); if (q() > 0) $('v21AsC').value = String(round2(t / q())); paint(); });
+      $('v21AsLots').onclick = () => openLots(() => openAddStock(p, back), p);
+      $('v21AsOk').onclick = () => {
+        const n = round2(q()), cost = round2(c());
+        if (!(n > 0)) return toast('Enter how many pieces');
+        if (!(cost > 0)) return toast('Enter the cost of one piece');
+        const vid = $('v21AsV').value;
+        const first = !v21LotsOf(p).length;
+        if (!tracked) { p.stock = 0; p.minStock = num(p.minStock); }
+        if (first && kind === 'open') p.stock = 0;                                   // the count is the stock
+        else if (first && tracked && num(p.stock) > 0) v21NewLot(p, 'pre', num(p.stock), num(p.cost) > 0 ? num(p.cost) : cost);
+        p.stock = round2(num(p.stock) + n);
+        v21NewLot(p, kind, n, cost, vid);
+        if ($('v21AsSetCost').checked) p.cost = cost;
+        if (kind === 'buy' && vid && $('v21AsKh').checked) { const v = getVendor(vid); if (v) addPurchaseEntry(v, round2(n * cost), 'Stock · ' + p.name); }
+        p.updatedAt = Date.now();
+        save(); if (typeof renderStockBadge === 'function') renderStockBadge();
+        toast(`${fmtQty(n)} pcs added · ${p.name} now ${fmtQty(p.stock)}`);
+        openLots(back, p);
+      };
+      paint();
+      setTimeout(() => { const el = $('v21AsQ'); if (el) el.focus(); }, 60);
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- lots folder */
+function v21LotCard(l, p) {
+  const paid = v21LotPaid(l), pct = paid > 0 ? Math.min(100, Math.round(num(l.back) / paid * 100)) : 0, out = v21LotOut(l);
+  return `<button type="button" class="v21-lot" data-lot="${esc(l.id)}"><div class="v21-lot-h"><b>${esc(p ? p.name : '?')}</b><span>${pct}%</span></div>
+    <div class="row-s">${esc(v21LotName(l))} · ${fmtQty(l.qty)} pcs × ${fmt(l.cost)} = ${fmt(paid)}</div>
+    <div class="v21-lbar"><i style="width:${pct}%"></i></div>
+    <div class="row-s">${fmt(l.back)} back · ${num(l.left) <= 0 ? 'all sold' : out <= 0 ? `<b class="ok">cost fully back · every piece is profit</b> · ${fmtQty(l.left)} left` : `now <b>${fmt(v21LotNow(l))}</b> a piece · ${fmtQty(l.left)} left`}</div></button>`;
+}
+function openLots(back, only) {
+  const self = () => openLots(back, only);
+  const lots = (S.lots || []).filter(l => !only || l.pid === productId(only)).map(l => ({ l, p: productById(l.pid) })).filter(x => x.p)
+    .sort((a, b) => (num(b.l.left) > 0) - (num(a.l.left) > 0) || b.l.date - a.l.date);
+  openModal({
+    title: only ? `📦 Lots · ${only.name}` : '📦 Lots (cartons)',
+    back,
+    body: `${lots.length ? lots.map(x => v21LotCard(x.l, x.p)).join('') : `<div class="empty"><div class="big">📦</div><b>No lots yet</b><br>Open a product (✎) and tap <b>📦 Add stock</b>, or receive goods from a vendor.</div>`}
+      <div class="hint">A lot is made each time you add stock or receive goods. Sales take pieces from the oldest lot first, and the money they bring is counted against it.</div>`,
+    footer: only ? `<button class="btn grow primary" id="v21LtAdd">📦 Add stock</button>` : `<button class="btn grow primary" id="v21LtClose">Close</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => { const b = e.target.closest('[data-lot]'); if (b) openLot(b.dataset.lot, self); });
+      if ($('v21LtAdd')) $('v21LtAdd').onclick = () => openAddStock(only, self);
+      if ($('v21LtClose')) $('v21LtClose').onclick = closeModal;
+    }
+  });
+}
+function openLot(id, back) {
+  const l = (S.lots || []).find(x => x.id === id), p = l && productById(l.pid);
+  if (!l || !p) return toast('Lot not found');
+  const self = () => openLot(id, back);
+  const out = v21LotOut(l), left = num(l.left), sold = round2(num(l.qty) - left);
+  const rates = [['Retail', num(p.rate)]].concat((S.priceLists || []).map(pl => [pl.name, v21Rate(num(p.rate), pl, p)])).filter(r => r[1] > 0);
+  const gain = r => round2(r * left - out);
+  const sales = (l.sales || []).slice().reverse();
+  openModal({
+    title: `📦 ${p.name}`,
+    back,
+    body: `<div class="row-s" style="margin:-4px 0 8px">${esc(v21LotName(l))}</div>
+      <div class="v21-lotg"><div><span>Bought</span><b>${fmtQty(l.qty)} pcs</b><i>${fmt(v21LotPaid(l))} · ${fmt(l.cost)} each</i></div><div><span>Sold</span><b>${fmtQty(sold)} pcs</b><i>${fmt(l.back)} back</i></div>
+        <div><span>Cost still out</span><b class="${out > 0 ? 'bad' : 'ok'}">${fmt(Math.max(0, out))}</b></div><div><span>Pieces left</span><b>${fmtQty(left)}</b></div></div>
+      ${left > 0 ? `<div class="v21-lotnow">${out > 0 ? `<span>EACH PIECE NOW COSTS YOU</span><b>${fmt(v21LotNow(l))}</b><i>Sell above this and the lot stays in profit${num(l.cost) > v21LotNow(l) ? `, even below the buy price of ${fmt(l.cost)}` : ''}.</i>` : `<span>COST FULLY BACK</span><b>${fmt(round2(-out))} profit so far</b><i>Every piece you sell now is profit.</i>`}</div>
+        <div class="sec-title">IF YOU SELL THE ${fmtQty(left)} LEFT AT…</div>
+        ${rates.map(([n, r]) => `<div class="v19-ln"><span>${esc(n)} ${fmt(r)}</span><b class="${gain(r) >= 0 ? 'ok' : 'bad'}">${gain(r) >= 0 ? '+ ' : '− '}${fmt(Math.abs(gain(r)))}</b></div>`).join('')}
+        <div class="v19-ln"><span><input id="v21LtTry" type="text" inputmode="decimal" placeholder="Try a rate" style="width:120px" /></span><b id="v21LtTryR"></b></div>
+        <div class="hint" style="margin-top:4px">Profit of the whole lot after what is already sold.</div>` : ''}
+      <div class="sec-title">SALES FROM THIS LOT</div>
+      ${sales.length ? sales.map(s => `<div class="row" ${s.no != null ? `data-bill="${s.no}" role="button"` : ''}><div class="row-main"><div class="row-t">${num(s.q) < 0 ? 'Return' : 'Bill'} #${esc(s.no)}</div><div class="row-s">${esc(fmtDate(s.d))} · ${fmtQty(Math.abs(num(s.q)))} pcs</div></div><div class="row-r"><b class="${num(s.amt) < 0 ? 'bad' : ''}">${fmt(s.amt)}</b></div></div>`).join('') : '<div class="empty" style="margin:8px 0">Nothing sold from this lot yet.</div>'}`,
+    footer: `<button class="btn grow primary" id="v21LtOk">Close</button>`,
+    onMount: () => {
+      if ($('v21LtTry')) $('v21LtTry').addEventListener('input', e => { const r = num(e.target.value); const g = gain(r); $('v21LtTryR').innerHTML = r > 0 ? `<span class="${g >= 0 ? 'ok' : 'bad'}">${g >= 0 ? '+ ' : '− '}${fmt(Math.abs(g))}</span>` : ''; });
+      $('mBody').addEventListener('click', e => { const b = e.target.closest('[data-bill]'); if (b) { const rec = S.history.find(h => String(h.no) === b.dataset.bill); if (rec) showBillDetail(rec, self); } });
+      $('v21LtOk').onclick = back || closeModal;
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- below-cost warning on the bill */
+function v21CostWarn(p, rate) {
+  if (!p || !(rate > 0)) return;
+  const cur = v21LotsOf(p).length ? v21LotCurrent(p) : null;
+  if (cur && cur.now > 0 && rate < cur.now) return toast(`🔴 ${p.name}: ${fmt(rate)} is below what it costs you now (${fmt(cur.now)})`);
+  if (num(p.cost) > 0 && rate < num(p.cost)) toast(`🟡 ${p.name}: ${fmt(rate)} is below the buying price ${fmt(p.cost)}${cur ? ` · lot cost now ${fmt(cur.now)}` : ''}`);
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v21LotsBoot() {
+  // bills: finalizing takes from lots; re-opening puts it back
+  const ap0 = applyBillStock;
+  applyBillStock = function (items) {
+    const r = ap0.apply(this, arguments);
+    try { v21LotsForBill(items, S.current && S.current.no); } catch (e) { console.error(e); }
+    return r;
+  };
+  const rs0 = restoreBillStock;
+  restoreBillStock = function (rec) {
+    const r = rs0.apply(this, arguments);
+    try { if (rec && (S.lots || []).length) v21LotsUndoBill(rec.no); } catch (e) { console.error(e); }
+    return r;
+  };
+  // goods received from a vendor make a lot (only for products already using lots, or with a cost)
+  if (typeof v18ReceiveLine === 'function') {
+    const rl0 = v18ReceiveLine;
+    v18ReceiveLine = function (it, setCost) {
+      let x = null, before = 0, had = false;
+      try { x = v21LineProduct(it.name); if (x && v21LotOk(x.p)) { before = num(x.p.stock); had = isTracked(x.p); } } catch (e) { x = null; }
+      const r = rl0.apply(this, arguments);
+      try {
+        if (x && v21LotOk(x.p) && num(it.qty) > 0) {
+          const p = x.p, pcs = round2(num(it.qty) * x.q), cost = num(it.rate) > 0 ? round2(num(it.rate) / x.q) : num(p.cost);
+          if (v21LotsOf(p).length || cost > 0) {
+            if (!v21LotsOf(p).length && had && before > 0) v21NewLot(p, 'pre', before, num(p.cost) > 0 ? num(p.cost) : cost);
+            const ven = S.current && isVendor(getCustomer(S.current.customerId)) ? S.current.customerId : (p.vendorId || '');
+            v21NewLot(p, 'buy', pcs, cost, ven);
+          }
+        }
+      } catch (e) { console.error(e); }
+      return r;
+    };
+  }
+  // product form: 📦 Add stock (saved products without sizes / colours)
+  const pf0 = openProductForm;
+  openProductForm = function (p) {
+    const r = pf0.apply(this, arguments);
+    try {
+      if (p && v21LotOk(p) && $('pfSave') && !$('v21PfStock')) {
+        const b = document.createElement('button');
+        b.className = 'btn'; b.id = 'v21PfStock'; b.textContent = '📦 Stock';
+        const args = arguments;
+        b.onclick = () => openAddStock(p, () => openProductForm.apply(null, args));
+        $('pfSave').before(b);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // Reports: 📦 Lots
+  const rp0 = openReports;
+  openReports = function () {
+    const r = rp0.apply(this, arguments);
+    try {
+      const x = $('v21RepX');
+      if (x && !$('v21LR')) {
+        x.insertAdjacentHTML('beforeend', '<button type="button" class="btn" id="v21LR">📦 Lots</button>');
+        $('v21LR').onclick = () => openLots(openReports);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // below-cost warning when a product is added to the bill
+  const ad0 = addProductToBill;
+  addProductToBill = function (p) {
+    const r = ad0.apply(this, arguments);
+    try {
+      if (p && r && S.current.mode !== 'SCRAP' && !(typeof v18DocOn === 'function' && v18DocOn(S.current))) {
+        const line = S.current.items.filter(it => it.type === 'SALE' && sameText(it.name, p.name)).pop();
+        if (line) v21CostWarn(p, round2(num(line.rate)));
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   2.0 · SHELF PRICE LABELS + PRICE CHECK MODE
+   · Print labels → "Shelf price label": big name + big price, no barcode, for the rack edge.
+     Same label printer and label size as barcode stickers (TSPL, ESC/POS or 🖨 Print).
+   · Price check mode: the device only shows prices of scanned products. Leaving needs the PIN.
+   ===================================================================== */
+const v21PlOf = id => (id ? plById(id) : null);
+const v21PriceFor = (p, plId, o) => v21Rate(o ? num(o.rate) : num(p.rate), v21PlOf(plId), p, o);
+const v21UnitWord = p => (UNITS[p.unit] ? 'per ' + UNITS[p.unit].big : 'per ' + String(vtOf(p) === 'units' ? (p.baseUnit || 'piece') : 'piece').toLowerCase());
+
+/* ---------------------------------------------------------------- shelf labels */
+function v21ShelfBoxHTML(p, c, plId) {
+  const k = Math.max(0.8, Math.min(2.2, c.h / 25)), pad = 1;
+  const price = v21PriceFor(p, plId);
+  const nameH = 3.4 * k, priceH = Math.min(c.h - 2 * pad - 2 * nameH * 0.9 - 2.6 * k, 9 * k), smallH = 2.4 * k;
+  return `<div class="lb v21-sh" style="width:${c.w}mm;height:${c.h}mm;padding:${pad}mm">
+    <div class="v21-sh-n" style="font-size:${nameH.toFixed(2)}mm;line-height:${(nameH * 1.05).toFixed(2)}mm;max-height:${(nameH * 2.1).toFixed(2)}mm">${esc(p.name)}</div>
+    <div class="v21-sh-p" style="font-size:${Math.max(4, priceH).toFixed(2)}mm;line-height:${Math.max(4, priceH).toFixed(2)}mm">${price ? esc(fmt(price)) : ''}</div>
+    <div class="v21-sh-s" style="font-size:${smallH.toFixed(2)}mm;line-height:${(smallH * 1.1).toFixed(2)}mm">${esc(v21UnitWord(p))}${catOf(p) ? ' · ' + esc(catOf(p)) : ''}</div></div>`;
+}
+function v21ShelfRowHTML(row, c, plId) {
+  return `<div class="lrow" style="width:${labelRowW(c)}mm;height:${c.h}mm;gap:${c.colGap}mm">${row.map(p => v21ShelfBoxHTML(p, c, plId)).join('')}</div>`;
+}
+function v21ShelfPrintPages(jobs, c, plId) {
+  if (printPending) return;
+  printPending = true;
+  const W = labelRowW(c), pa = $('printArea');
+  pa.style.width = W + 'mm';
+  pa.innerHTML = `<div class="lsheet">${labelRows(jobs, c).map(r => v21ShelfRowHTML(r, c, plId)).join('')}</div>`;
+  let st = $('pageSizeStyle');
+  if (!st) { st = document.createElement('style'); st.id = 'pageSizeStyle'; document.head.appendChild(st); }
+  st.textContent = `@page { size: ${W}mm ${c.h}mm; margin: 0; }`;
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    try { window.print(); } finally { setTimeout(() => { printPending = false; }, 800); }
+  }));
+}
+function v21ShelfTSPL(jobs, c, plId) {
+  const bytes = [], put = s => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i) & 0xff); }, cmd = s => put(s + '\r\n');
+  const dots = mm => Math.round(mm * 8), lw = dots(c.w), pad = dots(1);
+  const pic = (x0, y, hDots, s, bold) => { if (!s || hDots < 8) return; const bm = tsplTextBitmap(s, lw - 2 * pad, hDots, bold); put(`BITMAP ${x0 + pad},${y},${bm.wb},${bm.h},0,`); bm.data.forEach(b => bytes.push(b)); put('\r\n'); };
+  cmd(`SIZE ${labelRowW(c)} mm,${c.h} mm`); cmd(`GAP ${c.gap} mm,0 mm`); cmd(`DIRECTION ${c.flip ? 0 : 1}`);
+  cmd('REFERENCE 0,0'); cmd(`DENSITY ${c.density}`); cmd('SET TEAR ON');
+  const H = dots(c.h) - 2 * pad, hName = Math.round(H * 0.26), hPrice = Math.round(H * 0.46), hSmall = Math.round(H * 0.18);
+  labelRows(jobs, c).forEach(row => {
+    cmd('CLS');
+    row.forEach((p, i) => {
+      const x0 = dots(i * (c.w + c.colGap) + c.offX);
+      let y = dots(c.offY) + pad;
+      pic(x0, y, hName, p.name, true); y += hName + Math.round(H * 0.03);
+      const price = v21PriceFor(p, plId);
+      pic(x0, y, hPrice, price ? fmt(price) : '', true); y += hPrice + Math.round(H * 0.03);
+      pic(x0, y, hSmall, v21UnitWord(p) + (catOf(p) ? ' · ' + catOf(p) : ''), false);
+    });
+    cmd('PRINT 1,1');
+  });
+  return new Uint8Array(bytes);
+}
+function v21ShelfEscPos(jobs, opts, plId) {
+  const d = escposDoc(opts), ESC = 0x1b, GS = 0x1d;
+  d.raw(ESC, 0x40, ESC, 0x74, 0);
+  jobs.forEach(({ p, copies }) => {
+    for (let k = 0; k < copies; k++) {
+      const price = v21PriceFor(p, plId);
+      d.align(1);
+      d.bold(true); d.wrap(p.name); d.bold(false);
+      if (price) { d.size(3, 3); d.line(fmt(price)); d.size(1, 1); }
+      d.line(v21UnitWord(p) + (catOf(p) ? ' - ' + catOf(p) : ''));
+      d.align(0); d.rule('-');
+    }
+  });
+  d.raw(ESC, 0x64, 3);
+  if (opts && opts.cut) d.raw(GS, 0x56, 0x42, 0);
+  return new Uint8Array(d.bytes);
+}
+const v21ShelfKey = (p, plId) => p.key + '|' + (plId || '');
+function v21ShelfChanged(plId) {
+  const done = S.shelfPrinted || {};
+  return S.products.filter(p => { const k = v21ShelfKey(p, plId); return k in done && round2(num(done[k])) !== v21PriceFor(p, plId); });
+}
+
+let v21ShView = { pl: '', cat: '' };
+function openShelfLabels(onBack, preset) {
+  const picks = new Map((preset || []).map(x => [x.key, x.copies]));
+  const self = () => openShelfLabels(onBack, [...picks.entries()].map(([key, copies]) => ({ key, copies })));
+  const cfg = labelCfg();
+  const cats = allCategories();
+  const lists = S.priceLists || [];
+  openModal({
+    title: '🏷 Shelf price labels',
+    back: onBack,
+    body: `<div class="seg v21-lk" id="v21LK"><button type="button" data-lk="bc">BARCODE STICKER</button><button type="button" data-lk="sh" class="on">SHELF PRICE LABEL</button></div>
+      <div class="hint" style="margin:6px 0 10px">Name and price only, no barcode — for the rack edge, not the product. Uses your label size (${cfg.cols} × ${cfg.w}×${cfg.h} mm) and printer.</div>
+      <div class="field"><label>PRICE TO SHOW</label><div class="chips" id="v21ShPl"><button type="button" class="chip ${v21ShView.pl ? '' : 'on'}" data-pl="">Retail</button>${lists.map(l => `<button type="button" class="chip ${v21ShView.pl === l.id ? 'on' : ''}" data-pl="${esc(l.id)}">${esc(l.name)}</button>`).join('')}</div></div>
+      <div id="v21ShPrev" class="lbl-prev2"></div>
+      <div id="v21ShChg"></div>
+      ${cats.length ? `<div class="chips" id="v21ShCat" style="margin:8px 0"><button type="button" class="chip ${v21ShView.cat ? '' : 'on'}" data-c="">All</button>${cats.map(c => `<button type="button" class="chip ${sameText(v21ShView.cat, c) ? 'on' : ''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>` : ''}
+      <div class="row" style="cursor:default;padding:6px 0"><div class="row-main"><div class="row-s">Labels for each product</div></div><button type="button" class="btn sm" id="v21ShAll">1 for each shown</button></div>
+      <input class="search" id="v21ShQ" type="search" placeholder="Search product…" autocomplete="off" />
+      <div id="v21ShList"></div>`,
+    footerClass: 'wrap',
+    footer: `${v18LblFooter('v21ShBt', 'v21ShW')}<button class="btn primary full" id="v21ShPrint">🖨 Print shelf labels</button>`,
+    onMount: () => {
+      const shown = () => {
+        const q = cleanName($('v21ShQ').value).toLowerCase();
+        return S.products.filter(p => (!v21ShView.cat || sameText(catOf(p), v21ShView.cat)) && (!q || p.key.includes(q))).sort((a, b) => a.name.localeCompare(b.name));
+      };
+      const preview = () => {
+        const first = [...picks.entries()].find(([, n]) => n > 0);
+        const p = (first && S.products.find(x => x.key === first[0])) || shown()[0] || { key: 's', name: 'Sample product', rate: 250 };
+        const box = $('v21ShPrev');
+        box.innerHTML = `<div class="lbp-in">${v21ShelfRowHTML(Array(cfg.cols).fill(p), cfg, v21ShView.pl)}</div><div class="lbp-cap">Real size ${labelRowW(cfg)} × ${cfg.h} mm</div>`;
+        const wPx = labelRowW(cfg) * 96 / 25.4, room = Math.max(120, box.clientWidth - 16);
+        box.firstElementChild.style.zoom = Math.max(0.5, Math.min(2.2, room / wPx)).toFixed(2);
+        const ch = v21ShelfChanged(v21ShView.pl);
+        $('v21ShChg').innerHTML = ch.length ? `<div class="v19-ln" style="margin-top:8px"><span>Rates changed since the last print: <b>${ch.length}</b></span><button type="button" class="btn sm" id="v21ShPickChg">Pick them</button></div>` : '';
+        if ($('v21ShPickChg')) $('v21ShPickChg').onclick = () => { ch.forEach(p => picks.set(p.key, 1)); draw(); };
+      };
+      const draw = () => {
+        const list = shown();
+        $('v21ShList').innerHTML = list.length ? list.map(p => `<div class="row ord-row"><div class="row-main"><div class="row-t">${esc(p.name)}</div><div class="row-s">${v21PriceFor(p, v21ShView.pl) ? fmt(v21PriceFor(p, v21ShView.pl)) : '<span class="stk low">No rate</span>'}${catOf(p) ? ' · ' + esc(catOf(p)) : ''}</div></div>
+          <input class="ord-qty" data-sh="${esc(p.key)}" type="text" inputmode="numeric" autocomplete="off" placeholder="0" value="${picks.get(p.key) || ''}" aria-label="Shelf labels for ${esc(p.name)}" /></div>`).join('') : '<div class="empty">No products.</div>';
+        preview();
+      };
+      $('v21LK').addEventListener('click', e => { const b = e.target.closest('[data-lk]'); if (b && b.dataset.lk === 'bc') openLabels(onBack); });
+      $('v21ShPl').addEventListener('click', e => { const b = e.target.closest('[data-pl]'); if (b) { v21ShView.pl = b.dataset.pl; self(); } });
+      if ($('v21ShCat')) $('v21ShCat').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (b) { v21ShView.cat = b.dataset.c; self(); } });
+      $('v21ShQ').addEventListener('input', draw);
+      $('v21ShAll').onclick = () => { shown().forEach(p => { if (!picks.get(p.key)) picks.set(p.key, 1); }); draw(); };
+      $('v21ShList').addEventListener('input', e => {
+        const inp = e.target.closest('[data-sh]'); if (!inp) return;
+        const n = Math.min(500, Math.max(0, parseInt(inp.value, 10) || 0));
+        if (n) picks.set(inp.dataset.sh, n); else picks.delete(inp.dataset.sh);
+        preview();
+      });
+      draw();
+      const jobs = () => {
+        const out = [];
+        picks.forEach((copies, key) => { const p = S.products.find(x => x.key === key); if (p && copies > 0) out.push({ p, copies }); });
+        if (!out.length) { toast('Enter the number of labels first'); return null; }
+        const done = Object.assign({}, S.shelfPrinted);
+        out.forEach(({ p }) => { done[v21ShelfKey(p, v21ShView.pl)] = v21PriceFor(p, v21ShView.pl); });
+        S.shelfPrinted = done; save();
+        return out;
+      };
+      $('v21ShPrint').onclick = () => { const j = jobs(); if (j) v21ShelfPrintPages(j, cfg, v21ShView.pl); };
+      if ($('v21ShBt')) $('v21ShBt').onclick = () => { const j = jobs(); if (j) v18LblBt(cfg.lang === 'tspl' ? v21ShelfTSPL(j, cfg, v21ShView.pl) : v21ShelfEscPos(j, btJobOpts(), v21ShView.pl)); };
+      if ($('v21ShW')) $('v21ShW').onclick = () => { const j = jobs(); if (j) sendDirectPrint(cfg.lang === 'tspl' ? v21ShelfTSPL(j, cfg, v21ShView.pl) : v21ShelfEscPos(j, { cols: ESCPOS_COLS, cut: true }, v21ShView.pl), 'Shelf labels', v18LblHost(), v18LblPort()); };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- price check mode */
+let v21PC = null, v21PCTimer = null, v21PCLock = null, v21PCSess = null, v21PCAsk = null;
+const v21PCBad = {};
+window.v21PCOn = false;
+function v21PCSetup(back) {
+  const m = S.pcMode || {};
+  const lists = S.priceLists || [];
+  openModal({
+    title: '🔎 Price check mode',
+    back,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">Turns this phone or tablet into a price checker for customers: scan a product and its price shows in big letters. It can't make bills or change anything until the PIN is entered.</p>
+      <div class="field"><label>PRICE TO SHOW</label><select id="v21PcPl"><option value="">Retail (normal rate)</option>${lists.map(l => `<option value="${esc(l.id)}" ${m.pl === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>ALSO SHOW (OPTIONAL)</label><select id="v21PcPl2"><option value="">Nothing else</option>${lists.map(l => `<option value="${esc(l.id)}" ${m.pl2 === l.id ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
+      <div class="field"><label>NAME ON THE SCREEN</label><input id="v21PcName" maxlength="40" autocomplete="off" value="${esc(m.name || '')}" placeholder="e.g. Floor 1 · Grocery" /></div>
+      <div class="two"><div class="field"><label>PIN TO LEAVE (4 DIGITS)</label><input id="v21PcPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" /></div>
+        <div class="field"><label>BACK TO START AFTER</label><select id="v21PcSec">${[5, 10, 20, 30].map(s => `<option value="${s}" ${num(m.sec || 10) === s ? 'selected' : ''}>${s} seconds</option>`).join('')}</select></div></div>
+      <label class="sw-row"><input type="checkbox" id="v21PcCust" ${m.cust === false ? '' : 'checked'} /> <span>Customers can see their own prices: scan their card + their PIN</span></label>
+      <div class="two" id="v21PcCustBox"><div class="field"><label>SHOW EACH OF THEIR PRICES FOR</label><select id="v21PcCShow">${[2, 3, 5, 10].map(x => `<option value="${x}" ${num(m.custShow || 5) === x ? 'selected' : ''}>${x} seconds</option>`).join('')}</select></div>
+        <div class="field"><label>BACK TO RETAIL IF NO SCAN FOR</label><select id="v21PcCIdle">${[30, 60, 120].map(x => `<option value="${x}" ${num(m.custIdle || 60) === x ? 'selected' : ''}>${x} seconds</option>`).join('')}</select></div></div>
+      <label class="sw-row"><input type="checkbox" id="v21PcStock" ${m.stock === false ? '' : 'checked'} /> <span>Show stock (only "Yes / No", never how many)</span></label>
+      <label class="sw-row"><input type="checkbox" id="v21PcPacks" ${m.packs === false ? '' : 'checked'} /> <span>Show carton / pack price</span></label>
+      <div class="hint">Prices come from this device's products. On another tablet, copy your products there with a backup file first, and again when rates change. Keep the device on its charger.</div>`,
+    footer: `<button class="btn grow" id="v21PcNo">Cancel</button><button class="btn grow primary" id="v21PcGo">Start price check</button>`,
+    onMount: () => {
+      $('v21PcNo').onclick = back || closeModal;
+      const cv = () => { $('v21PcCustBox').style.display = $('v21PcCust').checked ? '' : 'none'; };
+      $('v21PcCust').onchange = cv; cv();
+      $('v21PcGo').onclick = () => {
+        const pin = String($('v21PcPin').value || '').trim();
+        if (!/^\d{4,8}$/.test(pin)) { toast('Set a PIN of 4 digits (you need it to leave)'); return $('v21PcPin').focus(); }
+        S.pcMode = { on: true, pl: $('v21PcPl').value, pl2: $('v21PcPl2').value, name: cleanName($('v21PcName').value).slice(0, 40), sec: num($('v21PcSec').value) || 10, pin, stock: $('v21PcStock').checked, packs: $('v21PcPacks').checked, cust: $('v21PcCust').checked, custShow: num($('v21PcCShow').value) || 5, custIdle: num($('v21PcCIdle').value) || 60 };
+        save(); closeModal(); v21PCEnter();
+      };
+    }
+  });
+}
+function v21PCEndSess() { v21PCSess = null; v21PCIdle(); }
+function v21PCSessScreen() {
+  if (!v21PC || !v21PCSess) return v21PCIdle();
+  const m = S.pcMode || {}, c = getCustomer(v21PCSess.cid), pl = c && plById(c.priceListId);
+  clearTimeout(v21PCTimer);
+  v21PC.className = 'v21-pc sess';
+  v21PC.innerHTML = `<div class="v21-pc-top">${esc(S.shopName || 'SWIFTBILL POS')}${m.name ? ' · ' + esc(m.name) : ''}</div>
+    <div class="v21-pc-who">👤 ${esc(c ? c.name : '')}<small>Your prices${pl ? ' · ' + esc(pl.name) : ''}</small></div>
+    <div class="v21-pc-big">Scan your items</div>
+    <div class="v21-pc-ur">اپنی اشیاء اسکین کریں</div>
+    <button type="button" class="v21-pc-done" id="v21PcDone">✓ Done</button>`;
+  const left = v21PCSess.until - Date.now();
+  v21PCTimer = setTimeout(v21PCEndSess, Math.max(1000, left));
+}
+function v21PCCard(c) {
+  const m = S.pcMode || {};
+  if (!v21PC) return;
+  clearTimeout(v21PCTimer);
+  if (m.cust === false) return v21PCShow('');
+  const blocked = v21PCBad[c.id] && v21PCBad[c.id].until > Date.now();
+  if (!c.pcPin || !plById(c.priceListId) || blocked) {
+    v21PC.className = 'v21-pc res none';
+    v21PC.innerHTML = `<div class="v21-pc-top">${esc(S.shopName || 'SWIFTBILL POS')}</div><div class="v21-pc-name">${esc(c.name)}</div><div class="v21-pc-sub">${blocked ? 'Too many wrong PINs — try again in a few minutes' : 'Your card is not set up for price check yet'}</div><div class="v21-pc-ur">کاؤنٹر سے رابطہ کریں</div>`;
+    v21PCTimer = setTimeout(v21PCIdle, 5000);
+    return;
+  }
+  v21PCAsk = c.id;
+  v21PC.className = 'v21-pc pin';
+  v21PC.innerHTML = `<div class="v21-pc-top">${esc(c.name)} · enter your PIN</div><div class="v21-pc-ur">اپنا PIN ڈالیں</div>
+    <input id="v21PcPinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" />
+    <div class="v21-pc-pinb"><button type="button" id="v21PcPinNo">Cancel</button><button type="button" id="v21PcPinOk">Show my prices</button></div>`;
+  setTimeout(() => { const i = $('v21PcPinIn'); if (i) i.focus(); }, 50);
+  v21PCTimer = setTimeout(() => { v21PCAsk = null; v21PCIdle(); }, 30000);
+}
+function v21PCIdle() {
+  if (!v21PC) return;
+  clearTimeout(v21PCTimer);
+  v21PCAsk = null;
+  if (v21PCSess && v21PCSess.until > Date.now()) return v21PCSessScreen();
+  v21PCSess = null;
+  const m = S.pcMode || {};
+  v21PC.className = 'v21-pc idle';
+  v21PC.innerHTML = `<div class="v21-pc-top">${esc(S.shopName || 'SWIFTBILL POS')}${m.name ? ' · ' + esc(m.name) : ''}</div>
+    <div class="v21-pc-ico">🔎</div>
+    <div class="v21-pc-big">Scan any product<br>to see its price</div>
+    <div class="v21-pc-ur">قیمت دیکھنے کے لیے بارکوڈ اسکین کریں</div>
+    <button type="button" class="v21-pc-cam" id="v21PcCam">📷 Scan with camera</button>
+    <button type="button" class="v21-pc-exit" id="v21PcExit" aria-label="Leave price check">⋯</button>`;
+}
+function v21PCShow(code) {
+  if (!v21PC) return;
+  const m = S.pcMode || {};
+  const card = code && typeof v21CardCust === 'function' ? v21CardCust(code) : null;
+  if (card && !isVendor(card)) return v21PCCard(card);
+  const v = code && typeof v18VarByCode === 'function' ? v18VarByCode(code) : null;
+  const p = v ? v.p : (code ? productByBarcode(code) : null), o = v ? v.o : null;
+  clearTimeout(v21PCTimer);
+  const sc = v21PCSess && v21PCSess.until > Date.now() ? getCustomer(v21PCSess.cid) : null;
+  if (sc) v21PCSess.until = Date.now() + (num(m.custIdle) || 60) * 1000;
+  if (!p) {
+    v21PC.className = 'v21-pc res none';
+    v21PC.innerHTML = `<div class="v21-pc-top">${esc(S.shopName || 'SWIFTBILL POS')}${m.name ? ' · ' + esc(m.name) : ''}</div><div class="v21-pc-name">Not found</div><div class="v21-pc-ur">یہ پروڈکٹ نہیں ملی — کاؤنٹر سے پوچھیں</div><div class="v21-pc-sub">Please ask at the counter</div>`;
+  } else {
+    const usePl = sc ? sc.priceListId : m.pl;
+    const price = v21PriceFor(p, usePl, o), price2 = !sc && m.pl2 ? v21PriceFor(p, m.pl2, o) : 0, pl2 = sc ? null : v21PlOf(m.pl2);
+    const packs = m.packs !== false && !o && vtOf(p) === 'units' ? v18Opts(p).filter(x => x.label) : [];
+    const stock = m.stock === false ? null : o && o.stock != null ? o.stock : isTracked(p) ? p.stock : null;
+    v21PC.className = 'v21-pc res' + (sc ? ' cust' : '');
+    v21PC.innerHTML = `<div class="v21-pc-top">${sc ? '👤 ' + esc(sc.name) + ' · your price' : esc(S.shopName || 'SWIFTBILL POS') + (m.name ? ' · ' + esc(m.name) : '')}</div>
+      <div class="v21-pc-name">${esc(o && o.label ? p.name + ' · ' + o.label : p.name)}</div>
+      <div class="v21-pc-price">${price ? esc(fmt(price)) : '—'}</div>
+      <div class="v21-pc-sub">${o && o.label ? '' : esc(v21UnitWord(p))}</div>
+      <div class="v21-pc-chips">${packs.map(x => `<div><span>${esc(x.unit)} (${fmtQty(x.q)})</span><b>${esc(fmt(v21PriceFor(p, usePl, x)))}</b></div>`).join('')}
+        ${pl2 && price2 ? `<div><span>${esc(pl2.name)}</span><b>${esc(fmt(price2))}</b></div>` : ''}
+        ${stock != null ? `<div><span>In stock</span><b>${stock > 0 ? 'Yes' : 'No'}</b></div>` : ''}</div>`;
+  }
+  v21PCTimer = setTimeout(v21PCIdle, (sc ? (num(m.custShow) || 5) : (num(m.sec) || 10)) * 1000);
+}
+function v21PCKeepAwake() {
+  try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(l => { v21PCLock = l; }).catch(() => {}); } catch (e) { /* not supported */ }
+}
+function v21PCEnter() {
+  if (CLIENT_MODE || !(S.pcMode && S.pcMode.on)) return;
+  if (!v21PC) { v21PC = document.createElement('div'); v21PC.id = 'v21PC'; document.body.appendChild(v21PC); }
+  window.v21PCOn = true;
+  document.body.classList.add('v21-pc-on');
+  v21PCIdle(); v21PCKeepAwake();
+}
+function v21PCLeave() {
+  window.v21PCOn = false;
+  v21PCSess = null; v21PCAsk = null;
+  clearTimeout(v21PCTimer);
+  if (v21PC) { v21PC.remove(); v21PC = null; }
+  document.body.classList.remove('v21-pc-on');
+  try { if (v21PCLock) v21PCLock.release(); } catch (e) { /* ignore */ }
+  v21PCLock = null;
+  S.pcMode = Object.assign({}, S.pcMode, { on: false }); save();
+  render();
+  toast('Price check mode is off');
+}
+function v21PCAskPin() {
+  if (!v21PC) return;
+  clearTimeout(v21PCTimer);
+  v21PCAsk = null;
+  v21PC.className = 'v21-pc pin';
+  v21PC.innerHTML = `<div class="v21-pc-top">Enter the PIN to leave price check</div>
+    <input id="v21PcPinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" />
+    <div class="v21-pc-pinb"><button type="button" id="v21PcPinNo">Cancel</button><button type="button" id="v21PcPinOk">Leave</button></div>`;
+  setTimeout(() => { const i = $('v21PcPinIn'); if (i) i.focus(); }, 50);
+  v21PCTimer = setTimeout(v21PCIdle, 30000);
+}
+function v21CustPin(id) {
+  const c = getCustomer(id);
+  if (!$('fName') || !$('fSave') || $('v21CPin')) return;
+  const box = document.createElement('div');
+  box.className = 'field'; box.id = 'v21CPin';
+  box.innerHTML = `<label>PRICE CHECK PIN (OPTIONAL)</label><input id="v21CPinIn" type="text" inputmode="numeric" maxlength="8" autocomplete="off" value="${esc((c && c.pcPin) || '')}" placeholder="4 digits" />
+    <div class="hint">With their card and this PIN the customer sees their own prices on a price check screen.</div>`;
+  const after = $('v21Ded') || $('fPlBox') || $('fPhone').closest('.field');
+  after.after(box);
+  const isV = () => { const on = document.querySelector('#fKind [data-kind].on'); return on ? on.dataset.kind === 'VENDOR' : !!(c && isVendor(c)); };
+  const vis = () => { box.style.display = isV() ? 'none' : ''; };
+  vis();
+  if ($('fKind')) $('fKind').addEventListener('click', () => setTimeout(vis, 0));
+  $('fSave').parentElement.addEventListener('click', e => {
+    if (!e.target.closest('#fSave')) return;
+    const pin = String($('v21CPinIn').value || '').trim(), t0 = Date.now(), name = cleanName($('fName').value), vendor = isV();
+    setTimeout(() => {
+      const x = c ? getCustomer(c.id) : S.customers.filter(y => sameText(y.name, name) && num(y.createdAt) >= t0).pop();
+      if (!x) return;
+      if (!vendor && /^\d{4,8}$/.test(pin)) x.pcPin = pin; else delete x.pcPin;
+      save();
+      if (pin && !/^\d{4,8}$/.test(pin)) toast('Price check PIN must be 4–8 digits — not saved');
+    }, 0);
+  }, true);
+}
+function v21ShelfBoot() {
+  const cf0 = openCustomerForm;
+  openCustomerForm = function (id) {
+    const r = cf0.apply(this, arguments);
+    try { v21CustPin(id); } catch (e) { console.error(e); }
+    return r;
+  };
+  // Print labels → shelf price label
+  const ol0 = openLabels;
+  openLabels = function (onBack, preset) {
+    const r = ol0.apply(this, arguments);
+    try {
+      const body = $('mBody');
+      if (body && !$('v21LK')) {
+        body.insertAdjacentHTML('afterbegin', `<div class="seg v21-lk" id="v21LK" style="margin-bottom:10px"><button type="button" data-lk="bc" class="on">BARCODE STICKER</button><button type="button" data-lk="sh">SHELF PRICE LABEL</button></div>`);
+        $('v21LK').addEventListener('click', e => { const b = e.target.closest('[data-lk]'); if (b && b.dataset.lk === 'sh') openShelfLabels(onBack, preset); });
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // Menu: price check mode
+  const m0 = openMenu;
+  openMenu = function () {
+    const r = m0.apply(this, arguments);
+    try {
+      const body = $('mBody');
+      if (body && !CLIENT_MODE && !$('v21PcItem')) {
+        const html = `<button type="button" class="btn full" id="v21PcItem" style="margin-bottom:12px">🔎 Price check mode — turn this device into a price checker</button>`;
+        if ($('v21Design')) $('v21Design').insertAdjacentHTML('afterend', html); else body.insertAdjacentHTML('afterbegin', html);
+        $('v21PcItem').onclick = () => v21PCSetup(openMenu);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // Keys while in price check: scanner codes show prices, nothing reaches the POS
+  const kb = { buf: '', at: 0 };
+  window.addEventListener('keydown', e => {
+    if (!window.v21PCOn) return;
+    if (e.target && e.target.id === 'v21PcPinIn') {
+      if (e.key === 'Enter') { e.preventDefault(); $('v21PcPinOk').click(); }
+      return;
+    }
+    e.preventDefault(); e.stopImmediatePropagation();
+    const now = performance.now();
+    if (e.key === 'Enter') { const c = kb.buf; kb.buf = ''; if (c.length >= 3) v21PCShow(c); return; }
+    if (e.key && e.key.length === 1) { kb.buf = (now - kb.at > 300 ? '' : kb.buf) + e.key; kb.at = now; }
+  }, true);
+  document.addEventListener('click', e => {
+    if (!window.v21PCOn || !v21PC) return;
+    if (!v21PC.contains(e.target) && !(e.target.closest && e.target.closest('#scanRoot'))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (e.target.closest('#v21PcExit')) return v21PCAskPin();
+    if (e.target.closest('#v21PcPinNo')) return v21PCIdle();
+    if (e.target.closest('#v21PcDone')) return v21PCEndSess();
+    if (e.target.closest('#v21PcPinOk') && v21PCAsk) {
+      const c = getCustomer(v21PCAsk), val = String(($('v21PcPinIn') || {}).value || '');
+      if (c && c.pcPin && val === String(c.pcPin)) {
+        delete v21PCBad[c.id]; v21PCAsk = null;
+        v21PCSess = { cid: c.id, until: Date.now() + (num((S.pcMode || {}).custIdle) || 60) * 1000 };
+        return v21PCSessScreen();
+      }
+      const b = v21PCBad[v21PCAsk] = v21PCBad[v21PCAsk] || { n: 0, until: 0 };
+      b.n++; if (b.n >= 3) { b.until = Date.now() + 3 * 60000; b.n = 0; v21PCAsk = null; toast('Too many wrong PINs'); return v21PCIdle(); }
+      toast('Wrong PIN'); const i = $('v21PcPinIn'); if (i) { i.value = ''; i.focus(); } return;
+    }
+    if (e.target.closest('#v21PcPinOk')) {
+      const ok = String(($('v21PcPinIn') || {}).value || '') === String((S.pcMode || {}).pin || '');
+      if (ok) return v21PCLeave();
+      toast('Wrong PIN'); const i = $('v21PcPinIn'); if (i) { i.value = ''; i.focus(); } return;
+    }
+    if (e.target.closest('#v21PcCam')) {
+      return openScanner({ title: 'Price check', onCode: code => { if (typeof closeScanner === 'function') closeScanner(); v21PCShow(code); } });
+    }
+    if (v21PC.classList.contains('res')) v21PCIdle();
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (window.v21PCOn) v21PCKeepAwake(); });
+  // Started in price check last time: go straight back into it
+  if (S.pcMode && S.pcMode.on) v21PCEnter();
+}
 function v21Boot() {
   try { v21ChromeBoot(); } catch (e) { console.error('1.11 bill screen', e); }
   try { if (typeof v21BookBoot === 'function') v21BookBoot(); } catch (e) { console.error('1.11 book', e); }
+  try { if (typeof v21PriceBoot === 'function') v21PriceBoot(); } catch (e) { console.error('1.12 price lists', e); }
+  try { if (typeof v21ReturnBoot === 'function') v21ReturnBoot(); } catch (e) { console.error('1.12 returns', e); }
+  try { if (typeof v21ReportsBoot === 'function') v21ReportsBoot(); } catch (e) { console.error('1.12 reports', e); }
+  try { if (typeof v21LotsBoot === 'function') v21LotsBoot(); } catch (e) { console.error('1.12 lots', e); }
+  try { if (typeof v21ShelfBoot === 'function') v21ShelfBoot(); } catch (e) { console.error('2.0 shelf / price check', e); }
 }
 
 /* =====================================================================
