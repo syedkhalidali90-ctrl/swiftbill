@@ -2727,6 +2727,12 @@ body.v22-staff nav.bnav,body.v22-staff #menuBtn,body.v22-staff #custBtn,body.v22
 .v22-wk-big{background:linear-gradient(135deg,#0f766e,#22398a);color:#fff;border-radius:18px;padding:14px 16px;margin:6px 0 10px;display:flex;flex-direction:column}
 .v22-wk-big.pt{background:linear-gradient(135deg,#7c3aed,#22398a)}
 .v22-wk-big span{font-size:12px;opacity:.85;font-weight:700}.v22-wk-big b{font-size:30px;font-weight:900}.v22-wk-big small{opacity:.85}
+.v22-it{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+.v22-it th{text-align:right;font-size:11px;color:var(--muted,#5b6b8c);font-weight:800;padding:4px 6px;border-bottom:1px solid var(--line,#e3e8f2)}
+.v22-it td{text-align:right;padding:6px;border-bottom:1px solid var(--line,#eef2f7);white-space:nowrap}
+.v22-it th:first-child,.v22-it td:first-child{text-align:left;white-space:normal}
+.v22-it td small{display:block;color:var(--bad,#b42318);font-size:11px}
+.v22-it tr.z td{color:var(--muted,#8a97b0)}
 </style>
 </head>
 <body>
@@ -22555,6 +22561,14 @@ function v22ProdOwner(name) {
   const pid = x && x.p.ptOwner;
   return pid && ptById(pid) && !ptById(pid).gone ? pid : '';
 }
+const v22PtTagged = () => partnersOn() && S.products.some(x => x.ptOwner && x.ptOwner !== 'me' && ptById(x.ptOwner));
+/** Whose line it is for the partner reports: the product's owner when the product is known, else the line's own owner. */
+function v22LineOwner(it) {
+  const nm = v19BaseName(it.base || it.name || '');
+  const x = v22ProdOf(nm);
+  if (x && v22PtTagged()) return x.p.ptOwner && x.p.ptOwner !== 'me' && ptById(x.p.ptOwner) ? x.p.ptOwner : '';
+  return it.owner || (it.type === 'SCRAP' && V19_RET.test(it.base || it.name || '') ? v22ProdOwner(nm) : '');
+}
 const v22PtRate = (p, o) => (num(p && p.ptRate) > 0 ? round2(num(p.ptRate) * (o ? (num(o.q) || 1) : 1)) : 0);
 const v22PtCode = pid => { const p = ptById(pid); return p ? (p.code || p.name.slice(0, 1).toUpperCase()) : ''; };
 
@@ -22680,22 +22694,25 @@ function v22WithShop(rec, fn, self, args) {
 
 /* ---------------------------------------------------------------- night report */
 function v22PtData(pid, from, to) {
-  const R = { bills: 0, sale: 0, gets: 0, comm: 0, ret: 0, credit: 0, khataIn: 0, rets: [], selfSale: 0 };
+  const R = { bills: 0, sale: 0, gets: 0, comm: 0, ret: 0, credit: 0, khataIn: 0, rets: [], selfSale: 0, items: new Map() };
+  const item = nm => { let e = R.items.get(nm); if (!e) { e = { name: nm, q: 0, amt: 0, back: 0 }; R.items.set(nm, e); } return e; };
+  S.products.filter(x => x.ptOwner === pid).forEach(x => item(x.name));
   S.history.forEach(r => {
     if (r.date < from || r.date >= to) return;
     let mine = false, getsBill = 0;
     (r.items || []).forEach(it => {
-      const own = it.owner || (it.type === 'SCRAP' && V19_RET.test(it.base || it.name || '') ? v22ProdOwner(v19BaseName(it.base || it.name)) : '');
-      if (own !== pid) return;
+      if (v22LineOwner(it) !== pid) return;
       mine = true;
       const tot = num(it.total);
       if (it.type === 'SCRAP') {
         if (!V19_RET.test(it.base || it.name || '')) return;
         R.ret = round2(R.ret + tot); getsBill -= tot;
+        { const e = item(v19BaseName(it.base || it.name)); e.back = round2(e.back + num(it.qty)); }
         R.rets.push({ who: r.customerName || 'Walking Customer', name: v19BaseName(it.base || it.name), q: num(it.qty), amt: tot, brk: / · not to stock\)$/.test(it.name || '') });
         return;
       }
       R.sale = round2(R.sale + tot);
+      { const e = item(v19BaseName(it.base || it.name)); e.q = round2(e.q + num(it.qty)); e.amt = round2(e.amt + tot); }
       if (r.seller === pid) R.selfSale = round2(R.selfSale + tot);
       const g = num(it.ptr) > 0 && r.seller !== pid ? round2(num(it.ptr) * num(it.qty)) : tot;
       getsBill += g; R.comm = round2(R.comm + (tot - g));
@@ -22707,6 +22724,13 @@ function v22PtData(pid, from, to) {
   });
   S.customers.filter(c => c.ptOwner === pid).forEach(c => (c.ledger || []).forEach(e => { if (e.date >= from && e.date < to && e.type === 'PAYMENT IN' && num(e.paid) > 0) R.khataIn = round2(R.khataIn + num(e.paid)); }));
   R.cash = round2(R.gets - R.credit + R.khataIn);
+  R.list = [...R.items.values()].map(e => {
+    const x = v22ProdOf(e.name);
+    let left = '';
+    if (x && x.o && x.o.label) { const s = typeof v18StockOf === 'function' ? v18StockOf(x.p, x.o.k) : null; left = s != null ? fmtQty(s) : (isTracked(x.p) ? fmtQty(x.p.stock) + ' pcs' : ''); }
+    else if (x && isTracked(x.p)) left = fmtQty(x.p.stock);
+    return Object.assign(e, { left });
+  }).sort((a, b) => b.q - a.q || b.amt - a.amt || a.name.localeCompare(b.name));
   return R;
 }
 function openPartnerNight(pid, back) {
@@ -22718,12 +22742,14 @@ function openPartnerNight(pid, back) {
   const secs = [
     { t: `${p.name.toUpperCase()} · SALES`, rows: [[`Sales (${D.bills} bills)`, fmt(D.sale)], ...(D.selfSale ? [[`Sold by ${p.name} himself`, fmt(D.selfSale)]] : []), ['Commission (my selling)', '− ' + fmt(D.comm)], ['Returns (no commission cut)', '− ' + fmt(D.ret)], ['His share', fmt(D.gets), 1]] },
     { t: 'CASH', rows: [['Credit given (not received yet)', '− ' + fmt(D.credit)], ['Khata received from his customers', '+ ' + fmt(D.khataIn)], [`Cash for ${p.name}`, fmt(D.cash), 1]] },
-    { t: 'RETURNS', rows: D.rets.map(x => [`${x.who} · ${x.name} × ${fmtQty(x.q)}${x.brk ? ' · broken' : ''}`, fmt(x.amt)]) }
+    { t: 'RETURNS', rows: D.rets.map(x => [`${x.who} · ${x.name} × ${fmtQty(x.q)}${x.brk ? ' · broken' : ''}`, fmt(x.amt)]) },
+    { t: `ITEMS · SOLD / LEFT (${rl})`, rows: D.list.map(e => [`${e.name} · sold ${fmtQty(e.q)}${e.back ? ' · back ' + fmtQty(e.back) : ''}${e.left !== '' ? ' · left ' + e.left : ''}`, fmt(e.amt)]) }
   ];
+  const table = `<div class="sec-title">ITEMS · ${esc(rl.toUpperCase())}</div>${D.list.length ? `<table class="v22-it"><tr><th>Item</th><th>Sold</th><th>Sale</th><th>Left</th></tr>${D.list.map(e => `<tr class="${e.q ? '' : 'z'}"><td>${esc(e.name)}${e.back ? `<small>back ${fmtQty(e.back)}</small>` : ''}</td><td>${fmtQty(e.q)}</td><td>${esc(plain(e.amt))}</td><td>${esc(String(e.left === '' ? '—' : e.left))}</td></tr>`).join('')}</table>` : '<div class="empty" style="margin:4px 0">No items yet.</div>'}`;
   v22Report({
     title: `🌙 ${p.name} · report`, head, back,
     chips: v21RangeChips('pn'), chipAttr: 'pn', onChip: id => { repView.id = id; self(); },
-    body: `<div class="v22-wk-big pt"><span>${esc(p.name.toUpperCase())} GETS (CASH)</span><b>${fmt(D.cash)}</b><small>${esc(rl)}</small></div>${secs.map(s => v22Rows(s.t, s.rows)).join('')}
+    body: `<div class="v22-wk-big pt"><span>${esc(p.name.toUpperCase())} GETS (CASH)</span><b>${fmt(D.cash)}</b><small>${esc(rl)}</small></div>${secs.slice(0, 3).map(s => v22Rows(s.t, s.rows)).join('')}${table}
       <div class="v22-pg"><button type="button" class="btn" id="v22PnPay">💵 Paid ${esc(p.name)}</button><button type="button" class="btn" id="v22PnBiz">📊 His business</button></div>
       <div class="hint">Cash = his share − credit not received yet + khata his customers paid. Payments to him go in his account (Partners → Account).</div>`,
     secs
@@ -22735,7 +22761,7 @@ function openPartnerBiz(pid, back) {
   const prods = S.products.filter(x => x.ptOwner === pid);
   const low = prods.filter(isLow), exp = prods.filter(x => { const d = expDays(x); return d != null && d <= 30; });
   const sold = new Map(), from = Date.now() - 30 * DAY;
-  S.history.forEach(r => { if (r.date < from) return; (r.items || []).forEach(it => { if (it.owner !== pid || it.type === 'SCRAP') return; const k = v19BaseName(it.base || it.name); sold.set(k, round2((sold.get(k) || 0) + num(it.qty))); }); });
+  S.history.forEach(r => { if (r.date < from) return; (r.items || []).forEach(it => { if (it.type === 'SCRAP' || v22LineOwner(it) !== pid) return; const k = v19BaseName(it.base || it.name); sold.set(k, round2((sold.get(k) || 0) + num(it.qty))); }); });
   const top = [...sold.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const secs = [
     { t: 'SELLING MOST (30 DAYS)', rows: top.map(([n, q]) => [n, fmtQty(q) + ' sold']) },
@@ -22826,7 +22852,8 @@ function v22PartnersBoot() {
   };
   // a partner's product: its line goes to him, with his rate
   const withOwner = (p, fn) => {
-    const pid = p && p.ptOwner === 'me' ? 'me' : p && p.ptOwner && ptById(p.ptOwner) && !ptById(p.ptOwner).gone ? p.ptOwner : '';
+    let pid = p && p.ptOwner === 'me' ? 'me' : p && p.ptOwner && ptById(p.ptOwner) && !ptById(p.ptOwner).gone ? p.ptOwner : '';
+    if (!pid && p && v22PtTagged()) pid = 'me';          // products are tagged by owner: an untagged product is the shop's own
     if (!pid) return fn();
     if (pid === 'me') { const pc0 = ptCur; ptCur = () => ''; try { return fn(); } finally { ptCur = pc0; } }
     const pc0 = ptCur;
