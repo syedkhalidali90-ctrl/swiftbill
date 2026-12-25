@@ -2733,6 +2733,7 @@ body.v22-staff nav.bnav,body.v22-staff #menuBtn,body.v22-staff #custBtn,body.v22
 .v22-it th:first-child,.v22-it td:first-child{text-align:left;white-space:normal}
 .v22-it td small{display:block;color:var(--bad,#b42318);font-size:11px}
 .v22-it tr.z td{color:var(--muted,#8a97b0)}
+.v22-ph-t{margin-bottom:10px}.v22-ph-t button{font-size:12px;padding:0 4px}
 </style>
 </head>
 <body>
@@ -22835,6 +22836,71 @@ function v22OLOwnerChips() {
   return `<div class="field"><label>WHOSE GOODS</label><div class="chips"><button type="button" class="chip ${!o ? 'on' : ''}" data-olo="">All</button><button type="button" class="chip ${o === 'me' ? 'on' : ''}" data-olo="me">Mine</button>${ptList().map(p => `<button type="button" class="chip ${o === p.id ? 'on' : ''}" data-olo="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div>`;
 }
 
+
+/* ---------------------------------------------------------------- one partner: items · customers · bills · account */
+const v22PH = { tab: 'items' };
+function openPartnerHub(pid, back, tab) {
+  const p = ptById(pid); if (!p) return;
+  if (tab) v22PH.tab = tab;
+  const self = () => openPartnerHub(pid, back);
+  const T = v22PH.tab;
+  const tabs = [['items', '📦 Items'], ['cust', '👤 Customers'], ['bills', '🧾 Bills'], ['acct', '💰 Account']];
+  let body = '';
+  if (T === 'items') {
+    const list = S.products.filter(x => x.ptOwner === pid).sort((a, b) => a.name.localeCompare(b.name));
+    body = list.length ? list.map(x => `<div class="row" data-phi="${esc(x.key)}" role="button"><div class="row-main"><div class="row-t">${esc(x.name)}</div>
+        <div class="row-s">Rate ${fmt(x.rate)}${num(x.ptRate) > 0 ? ` · ${esc(p.name)} gets ${fmt(x.ptRate)}` : ''}${catOf(x) ? ' · ' + esc(catOf(x)) : ''}</div></div>
+        <div class="row-r"><b class="${isLow(x) ? 'bad' : ''}">${isTracked(x) ? fmtQty(x.stock) : '—'}</b><div class="row-s">in stock</div></div></div>`).join('')
+      : `<div class="empty" style="margin:10px 0">No items yet. In a product's form choose <b>Whose goods: ${esc(p.name)}</b>.</div>`;
+  } else if (T === 'cust') {
+    const list = S.customers.filter(c => !isVendor(c) && c.ptOwner === pid).sort((a, b) => num(b.balance) - num(a.balance));
+    body = list.length ? list.map(c => `<div class="row" data-phc="${esc(c.id)}" role="button"><div class="avatar">${esc(c.name.slice(0, 1).toUpperCase())}</div><div class="row-main"><div class="row-t">${esc(c.name)}</div>
+        <div class="row-s">${c.ptCredit ? `Credit allowed${num(c.ptLimit) > 0 ? ' up to ' + fmt(c.ptLimit) : ''}` : 'Cash only'}${c.phone ? ' · ' + esc(c.phone) : ''}</div></div>
+        <div class="row-r"><b class="${num(c.balance) > 0 ? 'bad' : ''}">${fmt(Math.abs(num(c.balance)))}</b><div class="row-s">${num(c.balance) > 0 ? 'owes' : num(c.balance) < 0 ? 'advance' : 'clear'}</div></div></div>`).join('')
+        + `<div class="v19-ln tot"><span>Total out</span><b>${fmt(list.reduce((s, c) => s + Math.max(0, num(c.balance)), 0))}</b></div>`
+      : `<div class="empty" style="margin:10px 0">No customers yet. In a customer's form choose <b>Customer of: ${esc(p.name)}</b>.</div>`;
+  } else if (T === 'bills') {
+    const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+    const list = S.history.filter(r => r.date >= from && r.date < to).map(r => {
+      let amt = 0, n = 0;
+      (r.items || []).forEach(it => { if (v22LineOwner(it) === pid) { amt += it.type === 'SCRAP' ? -num(it.total) : num(it.total); n++; } });
+      return n ? { r, amt: round2(amt), n } : null;
+    }).filter(Boolean);
+    body = `${v21RangeChips('phb')}${list.length ? list.map(x => `<div class="row" data-phb="${x.r.no}" role="button"><div class="row-main"><div class="row-t">#${x.r.no} · ${esc(x.r.customerName || 'Walking Customer')}</div>
+        <div class="row-s">${esc(fmtDate(x.r.date))} · ${x.n} of his line${x.n === 1 ? '' : 's'}${x.r.seller === pid ? ' · sold by ' + esc(p.name) : ''}${num(x.r.due) > 0.005 ? ' · credit' : ''}</div></div>
+        <div class="row-r"><b class="${x.amt < 0 ? 'bad' : ''}">${fmt(x.amt)}</b><div class="row-s">bill ${fmt(x.r.net)}</div></div></div>`).join('')
+        + `<div class="v19-ln tot"><span>${list.length} bill${list.length === 1 ? '' : 's'} · his goods</span><b>${fmt(list.reduce((s, x) => s + x.amt, 0))}</b></div>`
+      : '<div class="empty" style="margin:10px 0">No bills with his goods in this period.</div>'}`;
+  } else {
+    body = `<div class="v22-wk-big pt"><span>${esc(p.name.toUpperCase())} · ACCOUNT BALANCE</span><b>${fmt(ptBalance(pid))}</b><small>his share of all bills − money paid to him</small></div>
+      <div class="v22-pg"><button type="button" class="btn" data-pha="ledger">📒 Full account</button><button type="button" class="btn" data-pha="pay">💵 Pay ${esc(p.name)}</button>
+        <button type="button" class="btn" data-pha="night">🌙 Report (sold / left)</button><button type="button" class="btn" data-pha="biz">📊 His business</button>
+        <button type="button" class="btn" data-pha="rate">📄 His rate list</button><button type="button" class="btn" data-pha="set">⚙ Settings</button></div>`;
+  }
+  openModal({
+    title: `🤝 ${p.name}`,
+    back,
+    body: `<div class="seg v19-seg v22-ph-t" id="v22PhT">${tabs.map(([k, l]) => `<button type="button" data-pht="${k}" class="${k === T ? 'on' : ''}">${l}</button>`).join('')}</div>${body}`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const tb = e.target.closest('[data-pht]'); if (tb) { v22PH.tab = tb.dataset.pht; return self(); }
+        const i = e.target.closest('[data-phi]'); if (i) { const x = S.products.find(y => y.key === i.dataset.phi); if (x) openProductForm(x); return; }
+        const c = e.target.closest('[data-phc]'); if (c) return openKhata(c.dataset.phc, self);
+        const ch = e.target.closest('[data-phb]'); if (ch && ch.classList.contains('chip')) { repView.id = ch.dataset.phb; return self(); }
+        if (ch) { const r = S.history.find(y => String(y.no) === ch.dataset.phb); if (r) showBillDetail(r, self); return; }
+        const a = e.target.closest('[data-pha]'); if (!a) return;
+        const k = a.dataset.pha;
+        if (k === 'ledger') return openPartnerLedger(pid, self);
+        if (k === 'pay') return ptPayDialog(pid, self);
+        if (k === 'night') return openPartnerNight(pid, self);
+        if (k === 'biz') return openPartnerBiz(pid, self);
+        if (k === 'rate') return openRateList(self, { owner: pid, cid: '' });
+        if (k === 'set') return v22PtSettings(pid, self);
+      });
+    }
+  });
+}
+
 /* ---------------------------------------------------------------- wiring */
 function v22PartnersBoot() {
   if (v22Staff()) return;
@@ -22934,7 +23000,8 @@ function v22PartnersBoot() {
       });
       const rows = $('ptRows');
       if (rows) rows.addEventListener('click', e => {
-        const s = e.target.closest('[data-pset]'), n = e.target.closest('[data-pngt]');
+        const s = e.target.closest('[data-pset]'), n = e.target.closest('[data-pngt]'), h = e.target.closest('[data-pacc]');
+        if (h && !s && !n && !e.target.closest('button')) { e.stopPropagation(); return openPartnerHub(h.dataset.pacc, () => openPartners(onBack)); }
         if (s) { e.stopPropagation(); v22PtSettings(s.dataset.pset, () => openPartners(onBack)); }
         if (n) { e.stopPropagation(); openPartnerNight(n.dataset.pngt, () => openPartners(onBack)); }
       }, true);
