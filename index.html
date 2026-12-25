@@ -21095,7 +21095,7 @@ function v22CardExtras(c, onBack) {
   const pinNow = () => { const v = String(inp.value || '').trim(); return /^\d{4,8}$/.test(v) ? v : ''; };
   $('v22CdSend').onclick = () => {
     const p = pinNow(); if (!p) return toast('Set a PIN first');
-    openWhatsApp(c.phone || '', `${S.shopName || ''}\nAssalam o Alaikum ${c.name},\nYour price check PIN: *${p}*\nScan your card on our price check screen, then enter this PIN to see your own prices.\nKeep it private.`);
+    openWhatsApp(normalizePhone(c.phone), `${S.shopName || ''}\nAssalam o Alaikum ${c.name},\nYour price check PIN: *${p}*\nScan your card on our price check screen, then enter this PIN to see your own prices.\nKeep it private.`);
   };
   $('v22CdSlip').onclick = () => {
     const p = pinNow(); if (!p) return toast('Set a PIN first');
@@ -21899,7 +21899,7 @@ async function v22OrderLinkFor(cid, back) {
       };
       $('v22OlGo').onclick = async () => {
         const r = await make(); if (!r) return;
-        openWhatsApp(c.phone || '', `Assalam o Alaikum ${c.name},\n${S.shopName || ''} — order from our latest rates (${r.n} items):\n${r.link}\n\nTap the link, choose items, then press "Send order".`);
+        openWhatsApp(normalizePhone(c.phone), `Assalam o Alaikum ${c.name},\n${S.shopName || ''} — order from our latest rates (${r.n} items):\n${r.link}\n\nTap the link, choose items, then press "Send order".`);
       };
       $('v22OlCopy').onclick = async () => {
         const r = await make(); if (!r) return;
@@ -22537,7 +22537,7 @@ function openWorkerKhata(id, back, monthT) {
     body.addEventListener('click', e => {
       const b = e.target.closest('[data-wmv]'); if (!b) return;
       const k = b.dataset.wmv;
-      if (k === 'wa') return openWhatsApp(w.phone, [`*${head}*`, ...rows.map(r => `${r[0]}: ${r[1]}`)].join('\n'));
+      if (k === 'wa') return openWhatsApp(normalizePhone(w.phone), [`*${head}*`, ...rows.map(r => `${r[0]}: ${r[1]}`)].join('\n'));
       numberPrompt(k === 'pay' ? 'Salary paid (Rs)' : k === 'adv' ? 'Advance given (Rs)' : 'Goods taken (Rs)', k === 'pay' ? Math.max(0, K.bal) : '', '', v => {
         const amt = round2(num(v)); if (!(amt > 0)) return toast('Enter an amount');
         if (!Array.isArray(S.wkMoves)) S.wkMoves = [];
