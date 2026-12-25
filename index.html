@@ -2734,13 +2734,61 @@ body.v22-staff nav.bnav,body.v22-staff #menuBtn,body.v22-staff #custBtn,body.v22
 .v22-it td small{display:block;color:var(--bad,#b42318);font-size:11px}
 .v22-it tr.z td{color:var(--muted,#8a97b0)}
 .v22-ph-t{margin-bottom:10px}.v22-ph-t button{font-size:12px;padding:0 4px}
-/* wide screens (laptop / desktop): use the whole width */
 @media (min-width: 1281px) { #app { max-width: none; } }
-@media (min-width: 1400px) {
-  #app { grid-template-columns: minmax(0, 1fr) 460px; }
-  .items { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
-}
-@media (min-width: 1800px) { #app { grid-template-columns: minmax(0, 1fr) 520px; } }
+/* ---- 2.2 big screen layout (body.v23-big, set by screen width) ---- */
+body.v23-big #app { max-width: none; grid-template-columns: minmax(380px, 36%) minmax(0, 1fr) !important; }
+body.v23-big .items { grid-template-columns: 1fr !important; gap: 6px; align-content: start; }
+body.v23-big .pad { padding: 12px 16px; }
+body.v23-big.pad-prod .pad-prod-box { height: auto; flex: 1; min-height: 0; }
+body.v23-big .pp-top input { height: 42px; font-size: 15px; }
+body.v23-big .pp-cats { flex-wrap: wrap !important; overflow: visible !important; gap: 6px; }
+body.v23-big .pp-cats .chip { height: 34px; padding: 0 14px; font-size: 13px; }
+body.v23-big .pad-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; padding: 8px 4px 10px; }
+body.v23-big .pg { min-height: 92px; padding: 9px 10px; }
+body.v23-big .pg-n { font-size: 13.5px; -webkit-line-clamp: 3; padding-right: 20px; }
+body.v23-big .pg-r { font-size: 13px; }
+body.v23-big .pg-q { top: 6px; right: 6px; }
+body.v23-big:not(.pad-prod) .keys, body.v23-big:not(.pad-prod) .display, body.v23-big:not(.pad-prod) .note-row { width: 100%; max-width: 560px; margin-left: auto; margin-right: auto; }
+.v23-nb { flex: none; height: 38px; padding: 0 12px; border-radius: 10px; background: #e9f7ef; color: #14653a; border: 1.5px solid #14653a; font-weight: 800; font-size: 13px; white-space: nowrap; }
+/* count notes */
+#v23Np { position: fixed; z-index: 55; background: var(--card2, #f3f6fb); display: flex; flex-direction: column; gap: 8px; padding: 10px; box-sizing: border-box; overflow: auto; border-left: 1px solid var(--line, #e3e8f2); }
+#v23Np.sheet { left: 0; right: 0; bottom: 0; max-height: 88vh; border-radius: 20px 20px 0 0; box-shadow: 0 -10px 30px rgba(15,27,61,.25); z-index: 70; }
+.v23-nh { display: flex; justify-content: space-between; align-items: center; } .v23-nh b { font-size: 17px; }
+.v23-ng { display: grid; grid-template-columns: 1fr; gap: 6px; }
+#v23Np:not(.sheet) .v23-ng { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.v23-nr { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 12px; padding: 5px 8px; border: 1.5px solid var(--line, #e3e8f2); }
+.v23-nr.on { border-color: var(--g1, #22398a); }
+.v23-nr b { width: 50px; font-size: 15px; } .v23-nr span { color: var(--muted, #5b6b8c); }
+.v23-nr button { width: 32px; height: 34px; border-radius: 9px; border: 0; background: #eef2f7; color: var(--g1, #22398a); font-size: 18px; font-weight: 800; }
+.v23-nr button.p { background: var(--g1, #22398a); color: #fff; }
+.v23-nr input { flex: 1; min-width: 0; height: 34px; border-radius: 9px; border: 1.5px solid #cfd7e6; text-align: center; font-size: 16px; font-weight: 800; }
+.v23-nr i { font-style: normal; width: 58px; text-align: right; font-size: 12px; font-weight: 800; color: #14653a; }
+.v23-ns { background: #fff; border-radius: 14px; padding: 8px 12px; font-size: 14px; }
+.v23-ns div { display: flex; justify-content: space-between; padding: 2px 0; } .v23-ns .t { border-top: 1px solid #eef2f7; margin-top: 4px; padding-top: 6px; font-weight: 800; }
+.v23-ns .ok { color: #14653a; } .v23-ns .bad { color: #b42318; } .v23-ns .t b { font-size: 18px; }
+.v23-nf { display: flex; gap: 8px; } .v23-nf .btn { flex: 1; } .v23-nf .primary { flex: 2.4; }
+.v23-nt { font-size: 11px; color: var(--muted, #5b6b8c); }
+/* order link scan */
+.v23-cq { display: flex; gap: 8px; } .v23-cq input { flex: 1; min-width: 0; }
+.v23-cat-sc { flex: none; height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #14653a; color: #fff; font-weight: 800; font-size: 15px; }
+.v23-cat-tip { background: #e9f7ef; color: #14653a; border-radius: 12px; padding: 8px 12px; font-size: 12.5px; }
+#v23Cs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10001; background: #fff; border-radius: 22px 22px 0 0; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-family: Roboto, Arial, sans-serif; color: #0f1b3d; box-shadow: 0 -10px 30px rgba(0,0,0,.3); }
+.v23-cs-k { font-size: 13px; font-weight: 800; color: #14653a; display: flex; justify-content: space-between; } .v23-cs-k.bad { color: #b42318; } .v23-cs-k span { color: #5b6b8c; font-weight: 500; }
+.v23-cs-n { font-size: 20px; font-weight: 800; } .v23-cs-c { color: #5b6b8c; } .v23-cs-s { font-size: 14px; color: #33415c; }
+.v23-cs-p { display: flex; gap: 10px; } .v23-cs-p div { flex: 1; border-radius: 14px; padding: 10px 12px; background: #eef2f7; display: flex; flex-direction: column; border: 2px solid transparent; }
+.v23-cs-p div.on { background: #e9f7ef; border-color: #14653a; } .v23-cs-p small { font-size: 11px; color: #5b6b8c; } .v23-cs-p b { font-size: 24px; color: #14653a; }
+.v23-cs-q { display: flex; gap: 10px; align-items: center; } .v23-cs-q .v22-cat-go { flex: 1; }
+.v23-cs-x { border: 0; background: none; color: #5b6b8c; font-size: 13px; }
+body[data-look].v23-big .item { grid-template-areas: "b n n n m" "b s q t m"; }
+body[data-look].v23-big .item.open { grid-template-areas: "b n n n m" "b s q t m" ". r d o x"; }
+body[data-look].v23-big .item.v19c { grid-template-areas: "b n n n m" "b s q t m" "b c c c c"; }
+body[data-look].v23-big .item.v19c.open { grid-template-areas: "b n n n m" "b s q t m" "b c c c c" ". r d o x"; }
+.v23-nr { min-width: 0; } .v23-nr input { width: 40px; }
+body:not(.v23-big) #v23Np:not(.sheet) .v23-ng { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+body:not(.v23-big) #v23Np:not(.sheet) .v23-nr { padding: 4px 6px; gap: 4px; }
+body:not(.v23-big) #v23Np:not(.sheet) .v23-nr b { width: 42px; font-size: 14px; }
+body:not(.v23-big) #v23Np:not(.sheet) .v23-nr i { display: none; }
+body:not(.v23-big) #v23Np:not(.sheet) .v23-nr button { width: 28px; }
 </style>
 </head>
 <body>
@@ -7288,7 +7336,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -21785,7 +21833,7 @@ function v22MoreBoot() {
    · The message carries an order code: tap the link, or paste the message in
      SwiftBill (side menu → Paste WhatsApp order) and the bill is made.
    ===================================================================== */
-const v22OL = { cats: null, carton: true, hideOut: true, pin: false };
+const v22OL = { cats: null, carton: true, hideOut: true, pin: false, scan: true };
 function v22CatalogPayload(c) {
   const plId = c.priceListId || '';
   const cats = allCategories();
@@ -21799,7 +21847,9 @@ function v22CatalogPayload(c) {
     .sort((a, b) => (ci(catOf(a)) - ci(catOf(b))) || a.name.localeCompare(b.name))
     .map(p => {
       const co = v22OL.carton ? v22CartonOpt(p) : null;
-      return [p.key, p.name, ci(catOf(p)), v21PriceFor(p, plId), co ? v21PriceFor(p, plId, co) : 0, co ? num(co.q) : 0, co ? co.unit : ''];
+      const row = [p.key, p.name, ci(catOf(p)), v21PriceFor(p, plId), co ? v21PriceFor(p, plId, co) : 0, co ? num(co.q) : 0, co ? co.unit : ''];
+      if (v22OL.scan && p.barcode) row.push([String(p.barcode)]);
+      return row;
     });
   return {
     v: 1, s: S.shopName || 'SWIFTBILL POS', w: normalizePhone(S.shopWhatsApp || waPhone() || ''), c: c.name, k: c.id, d: Date.now(),
@@ -21822,6 +21872,8 @@ async function v22OrderLinkFor(cid, back) {
       <label class="sw-row"><input type="checkbox" id="v22OlCa" ${v22OL.carton ? 'checked' : ''} /> <span>Show carton price</span></label>
       <label class="sw-row"><input type="checkbox" id="v22OlOut" ${v22OL.hideOut ? 'checked' : ''} /> <span>Hide out-of-stock items</span></label>
       <label class="sw-row"><input type="checkbox" id="v22OlPin" ${v22OL.pin ? 'checked' : ''} ${c.pcPin ? '' : 'disabled'} /> <span>Ask his PIN to open${c.pcPin ? '' : ' (set a PIN on his card first)'}</span></label>
+      <label class="sw-row"><input type="checkbox" id="v22OlScan" ${v22OL.scan ? 'checked' : ''} /> <span>📷 Let him scan barcodes in the shop (his price shows)</span></label>
+      ${v23OldLinks(c.id)}
       <div class="v22-box"><b>How it works</b><div>1 You send the link · 2 He opens it and taps items · 3 He presses Send order · 4 The order comes on your WhatsApp · 5 Tap its link, or paste it in SwiftBill (side menu → Paste WhatsApp order): the bill is made.</div></div>
       <div class="hint">Rates are as of today. If you change rates, send a new link. ${(S.shopWhatsApp || waPhone()) ? 'Orders go to WhatsApp ' + esc(S.shopWhatsApp || waPhone()) + '.' : '<b>Add your shop WhatsApp number in Settings so orders can reach you.</b>'}</div>`,
     footer: `<button class="btn grow" id="v22OlCopy">Copy link</button><button class="btn grow wa" id="v22OlGo">💬 Send link on WhatsApp</button>`,
@@ -21833,13 +21885,15 @@ async function v22OrderLinkFor(cid, back) {
       $('v22OlCa').onchange = e => { v22OL.carton = e.target.checked; };
       $('v22OlOut').onchange = e => { v22OL.hideOut = e.target.checked; };
       $('v22OlPin').onchange = e => { v22OL.pin = e.target.checked; };
+      $('v22OlScan').onchange = e => { v22OL.scan = e.target.checked; };
+      $('mBody').addEventListener('click', e => { const o = e.target.closest('[data-oldl]'); if (o) v22OrderLinkFor(o.dataset.oldl, back); });
       const make = async () => {
         const base = invoiceBaseURL(false);
         if (!base) { needPublicURL(); return null; }
         const pay = v22CatalogPayload(c);
         if (!pay.it.length) { toast('No items to show'); return null; }
         const link = base + '#ord=' + await encodeInvoice(pay);
-        c.orderLinkAt = Date.now(); save();
+        c.orderLinkAt = Date.now(); c.orderLinkStamp = v22RatesStamp(); save();
         if (link.length > 60000) toast('The catalog is very big — choose fewer categories if the link does not open');
         return { link, n: pay.it.length };
       };
@@ -21902,10 +21956,12 @@ function v22Catalog(P, cv) {
     $('v22CatT').innerHTML = `<div><b>${money(T.t)}</b><small>${T.k} item${T.k === 1 ? '' : 's'}</small></div><span>Send order on WhatsApp ›</span>`;
   };
   cv.innerHTML = `<div class="v22-cat"><div class="v22-cat-h"><b>🛒 ${esc(P.s)}</b><small>${esc(P.c)} · ${esc(P.pl)} rates · ${esc(new Date(P.d).toLocaleDateString())}</small></div>
-    <div class="v22-cat-b"><input id="v22CatQ" type="search" placeholder="🔍 Search items…" />
+    <div class="v22-cat-b"><div class="v23-cq"><input id="v22CatQ" type="search" placeholder="🔍 Search items…" />${P.it.some(it => it[7]) ? '<button type="button" class="v23-cat-sc" id="v23CatSc">📷 Scan</button>' : ''}</div>
+    ${P.it.some(it => it[7]) ? '<div class="v23-cat-tip"><b>In the shop?</b> Tap 📷 Scan and point at any item\'s barcode — your own price shows at once.</div>' : ''}
     <div class="v22-cat-c" id="v22CatC"><button type="button" class="on" data-c="-1">All</button>${P.cats.map((c, i) => P.it.some(it => it[2] === i) ? `<button type="button" data-c="${i}">${esc(c)}</button>` : '').join('')}${P.it.some(it => it[2] < 0) ? '<button type="button" data-c="-2">Other</button>' : ''}</div>
     <div id="v22CatL"></div></div>
     <button type="button" class="v22-cat-t" id="v22CatT"></button></div>`;
+  if ($('v23CatSc')) $('v23CatSc').onclick = () => v23CatScan(P, q, qc, draw);
   $('v22CatQ').addEventListener('input', e => { find = String(e.target.value || '').trim().toLowerCase(); draw(); });
   $('v22CatC').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = +b.dataset.c; $('v22CatC').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
   $('v22CatL').addEventListener('click', e => {
@@ -21998,6 +22054,14 @@ function v22OrderBoot() {
       return r;
     };
   }
+}
+
+/** Customers whose order link was sent before the last rate change. */
+function v23OldLinks(curId) {
+  const now = v22RatesStamp();
+  const old = S.customers.filter(c => !isVendor(c) && c.orderLinkAt && c.orderLinkStamp && c.orderLinkStamp !== now && c.id !== curId);
+  if (!old.length) return '';
+  return `<div class="sec-title">OLD LINKS · RATES CHANGED SINCE</div>${old.map(c => `<div class="row" data-oldl="${esc(c.id)}" role="button"><div class="row-main"><div class="row-t">${esc(c.name)}</div><div class="row-s">sent ${esc(fmtDate(c.orderLinkAt, false))}</div></div><span class="chip">Send new</span></div>`).join('')}`;
 }
 /* =====================================================================
    2.1 · STAFF PHONES (PRICE CHECK + CALCULATOR ONLY)
@@ -23016,6 +23080,232 @@ function v22PartnersBoot() {
     return r;
   };
 }
+/* =====================================================================
+   2.2 · BIG SCREEN LAYOUT, COUNT NOTES, SCAN IN THE ORDER LINK
+   · Big screen: chosen by the screen's own width (Settings → Screen layout:
+     Auto / Normal / Big). Auto = wide landscape screens (about 10" tablets and
+     up). Bill list on the left, products with every category on the right.
+     Phones and smaller tablets keep the normal layout.
+   · Count notes: 5000 … 5, tap + or type the count. Saved with the bill (bill
+     detail + Cash notes report), never printed on the slip.
+   · Order link: the customer can scan an item's barcode with his phone and see
+     his own price, then add it to the order.
+   ===================================================================== */
+const V23_NOTES = [5000, 1000, 500, 100, 50, 20, 10, 5];
+
+/* ---------------------------------------------------------------- big screen layout */
+function v23WantBig() {
+  const m = S.layout || 'auto';
+  if (m === 'big') return true;
+  if (m === 'normal') return false;
+  return window.innerWidth >= 1100 && window.innerWidth > window.innerHeight;
+}
+function v23ApplyLayout() {
+  if (CLIENT_MODE) return;
+  const big = v23WantBig(), was = document.body.classList.contains('v23-big');
+  document.body.classList.toggle('v23-big', big);
+  if (big && !was && !S.padMode && typeof setPadMode === 'function') setPadMode('prod');   // first time on a big screen: products
+  if (big !== was) { v23BigButtons(); if ($('v23Np')) v23NotesPlace(); }
+}
+function v23BigButtons() {
+  const big = document.body.classList.contains('v23-big');
+  const top = document.querySelector('#padProd .pp-top'), note = document.querySelector('.pad .note-row');
+  [[top, 'v23NbP'], [note, 'v23NbK']].forEach(([host, id]) => {
+    const b = $(id);
+    if (!big) { if (b) b.remove(); return; }
+    if (host && !b) host.insertAdjacentHTML('beforeend', `<button type="button" class="v23-nb" id="${id}" title="Count notes">💵 Notes</button>`);
+  });
+}
+
+/* ---------------------------------------------------------------- count notes */
+const v23Notes = () => (S.current.notes = S.current.notes || {});
+const v23Got = n => V23_NOTES.reduce((s, d) => s + d * Math.max(0, Math.round(num((n || {})[d]))), 0);
+function v23NotesHTML() {
+  const n = v23Notes(), net = round2(calcTotals(S.current).net), got = v23Got(n), left = round2(net - got);
+  return `<div class="v23-nh"><b>💵 Count notes</b><button type="button" class="btn sm" data-n="close">✕ Close</button></div>
+    <div class="v23-ng">${V23_NOTES.map(d => { const c = Math.max(0, Math.round(num(n[d]))); return `<div class="v23-nr ${c ? 'on' : ''}"><b>${d.toLocaleString('en-US')}</b><span>×</span>
+      <button type="button" data-n="-" data-d="${d}" aria-label="One less">−</button><input type="text" inputmode="numeric" data-nd="${d}" value="${c || ''}" placeholder="0" aria-label="${d} notes" /><button type="button" class="p" data-n="+" data-d="${d}" aria-label="One more">+</button>
+      <i>${c ? (d * c).toLocaleString('en-US') : ''}</i></div>`; }).join('')}</div>
+    <div class="v23-ns"><div><span>Bill</span><b>${fmt(net)}</b></div><div><span>Customer gave (counted)</span><b class="ok">${fmt(got)}</b></div>
+      <div class="t"><span>${left > 0.005 ? 'Still to take' : 'Change to give'}</span><b class="${left > 0.005 ? 'bad' : 'ok'}">${fmt(Math.abs(left))}</b></div></div>
+    <div class="v23-nf"><button type="button" class="btn" data-n="clear">Clear</button><button type="button" class="btn primary" data-n="fin">FINALIZE · ${fmt(net)}</button></div>
+    <div class="v23-nt">Tap + for each note, or tap a box and type the count. Saved with the bill — not printed on the slip.</div>`;
+}
+function v23NotesPlace() {
+  const el = $('v23Np'); if (!el) return;
+  const pad = [...document.querySelectorAll('.pad')].find(e => e.offsetWidth > 0);
+  const wide = window.innerWidth >= 700 && window.innerWidth > window.innerHeight && pad;
+  el.classList.toggle('sheet', !wide);
+  if (wide) { const r = pad.getBoundingClientRect(); Object.assign(el.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' }); }
+  else Object.assign(el.style, { left: '', top: '', width: '', height: '' });
+}
+function v23NotesDraw() { const el = $('v23Np'); if (el) { const a = document.activeElement && document.activeElement.dataset && document.activeElement.dataset.nd; el.innerHTML = v23NotesHTML(); if (a) { const i = el.querySelector(`[data-nd="${a}"]`); if (i) { i.focus(); i.select && i.select(); } } } }
+function v23NotesOpen() {
+  if (!S.current.items.length) return toast('Add items to the bill first');
+  let el = $('v23Np');
+  if (!el) {
+    el = document.createElement('div'); el.id = 'v23Np'; document.body.appendChild(el);
+    el.addEventListener('click', e => {
+      const b = e.target.closest('[data-n]'); if (!b) return;
+      const n = v23Notes(), k = b.dataset.n;
+      if (k === 'close') return v23NotesClose();
+      if (k === 'clear') { S.current.notes = {}; save(); return v23NotesDraw(); }
+      if (k === '+' || k === '-') { const d = b.dataset.d; n[d] = Math.max(0, Math.round(num(n[d])) + (k === '+' ? 1 : -1)); if (!n[d]) delete n[d]; save(); return v23NotesDraw(); }
+      if (k === 'fin') return v23NotesFinalize();
+    });
+    el.addEventListener('change', e => {
+      const i = e.target.closest('[data-nd]'); if (!i) return;
+      const n = v23Notes(), v = Math.max(0, Math.round(num(i.value)));
+      if (v) n[i.dataset.nd] = v; else delete n[i.dataset.nd];
+      save(); v23NotesDraw();
+    });
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.closest('[data-nd]')) { e.preventDefault(); e.stopPropagation(); e.target.blur(); } });
+  }
+  v23NotesDraw(); v23NotesPlace();
+}
+function v23NotesClose() { const el = $('v23Np'); if (el) el.remove(); }
+function v23NotesFinalize() {
+  const b = S.current, net = round2(calcTotals(b).net), got = v23Got(b.notes);
+  if (got > 0 && got + 0.005 < net && !b.customerId) return toast(`Still to take ${fmt(round2(net - got))} — or pick the customer to put the rest on his Khata`);
+  if (got > 0) b.paid = got;            // the finalize screen shows the cash received and the change
+  save(); v23NotesClose(); render();
+  finalizeBill();
+}
+const v23NotesText = r => V23_NOTES.filter(d => num((r.notes || {})[d]) > 0).map(d => `${d}×${r.notes[d]}`).join(' · ');
+
+/** Report: cash notes taken in, by note. */
+function openNotesReport(back) {
+  const self = () => openNotesReport(back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const tot = {}; let got = 0, change = 0, bills = 0;
+  S.history.forEach(r => {
+    if (r.date < from || r.date >= to || !r.notes) return;
+    bills++; got += num(r.notesGot); change += num(r.notesChange);
+    V23_NOTES.forEach(d => { if (num(r.notes[d]) > 0) tot[d] = (tot[d] || 0) + num(r.notes[d]); });
+  });
+  const rl = v21RangeLabel();
+  const secs = [
+    { t: 'NOTES TAKEN IN', rows: V23_NOTES.filter(d => tot[d]).map(d => [`${d.toLocaleString('en-US')} × ${tot[d]}`, fmt(d * tot[d])]) },
+    { t: 'CASH', rows: [[`Counted on ${bills} bill${bills === 1 ? '' : 's'}`, fmt(got)], ['Change given back', '− ' + fmt(change)], ['Should be in the drawer (from counted bills)', fmt(round2(got - change)), 1]] }
+  ];
+  v22Report({
+    title: '💵 Cash notes', head: `${S.shopName || 'SWIFTBILL POS'} — cash notes · ${rl}`, back,
+    chips: v21RangeChips('cn'), chipAttr: 'cn', onChip: id => { repView.id = id; self(); },
+    body: secs.map(s => v22Rows(s.t, s.rows)).join('') + '<div class="hint">Only bills where the notes were counted are in this report. Count the drawer and compare.</div>',
+    secs
+  });
+}
+
+/* ---------------------------------------------------------------- order link: scan in the shop */
+function v23CatScan(P, q, qc, redraw) {
+  const byCode = new Map();
+  P.it.forEach(it => (it[7] || []).forEach(c => { if (c) byCode.set(String(c).trim(), it); }));
+  const money = n => 'Rs ' + round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  openScanner({
+    title: 'Scan an item', continuous: true,
+    onCode: (code, api) => {
+      const it = byCode.get(String(code).trim());
+      api.pause();
+      let box = $('v23Cs'); if (!box) { box = document.createElement('div'); box.id = 'v23Cs'; document.body.appendChild(box); }
+      if (!it) {
+        box.innerHTML = `<div class="v23-cs-k bad">✕ Not in your list</div><div class="v23-cs-c">${esc(code)}</div><div class="v23-cs-s">This item is not in your rate list. Ask the shop.</div><button type="button" class="v22-cat-go" id="v23CsNext">Scan next</button>`;
+      } else {
+        let n = 1, ct = 0;
+        const paint = () => {
+          box.innerHTML = `<div class="v23-cs-k">✓ FOUND <span>${esc(code)}</span></div><div class="v23-cs-n">${esc(it[1])}</div>
+            <div class="v23-cs-p"><div class="on" data-ct="0"><small>YOUR PRICE · piece</small><b>${money(it[3])}</b></div>${it[4] ? `<div data-ct="1"><small>${esc(it[6] || 'Carton')} (${it[5]})</small><b>${money(it[4])}</b></div>` : ''}</div>
+            <div class="v23-cs-q"><div class="v22-st"><button type="button" data-cq="-1">−</button><b>${n}</b><button type="button" data-cq="1">+</button></div><button type="button" class="v22-cat-go" id="v23CsAdd">＋ Add to order</button></div>
+            <button type="button" class="v23-cs-x" id="v23CsNext">Scan next without adding</button>`;
+          box.querySelectorAll('[data-ct]').forEach(x => x.classList.toggle('on', +x.dataset.ct === ct));
+        };
+        paint();
+        box.onclick = e => {
+          const c = e.target.closest('[data-cq]'); if (c) { n = Math.max(1, n + +c.dataset.cq); return paint(); }
+          const t = e.target.closest('[data-ct]'); if (t) { ct = +t.dataset.ct; return paint(); }
+          if (e.target.closest('#v23CsAdd')) { const m = ct ? qc : q; m.set(it[0], (m.get(it[0]) || 0) + n); redraw(); box.remove(); api.status('✓ Added ' + esc(it[1]) + ' · scan the next item'); api.resume(); }
+          if (e.target.closest('#v23CsNext')) { box.remove(); api.resume(); }
+        };
+        return;
+      }
+      $('v23CsNext').onclick = () => { box.remove(); api.resume(); };
+    }
+  });
+  const done = setInterval(() => { if (!$('scanRoot')) { clearInterval(done); const b = $('v23Cs'); if (b) b.remove(); } }, 400);
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v23Boot() {
+  if (CLIENT_MODE) return;
+  // layout
+  v23ApplyLayout();
+  let tm; window.addEventListener('resize', () => { clearTimeout(tm); tm = setTimeout(v23ApplyLayout, 150); });
+  const sp0 = setPadMode;
+  setPadMode = function () { const r = sp0.apply(this, arguments); v23BigButtons(); return r; };
+  v23BigButtons();
+  document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.v23-nb')) { e.preventDefault(); v23NotesOpen(); } });
+  // notes saved on the bill
+  const cb0 = completeBill;
+  completeBill = function () {
+    const b = S.current, no = b.no, notes = b.notes && Object.keys(b.notes).length ? Object.assign({}, b.notes) : null;
+    const r = cb0.apply(this, arguments);
+    if (notes) {
+      const rec = S.history.find(h => h.no === no);
+      if (rec && !rec.notes) { rec.notes = notes; rec.notesGot = v23Got(notes); rec.notesChange = Math.max(0, round2(rec.notesGot - num(rec.net))); save(); }
+    }
+    v23NotesClose();
+    return r;
+  };
+  const bd0 = showBillDetail;
+  showBillDetail = function (rec) {
+    const r = bd0.apply(this, arguments);
+    try {
+      if (rec && rec.notes && $('mBody') && !$('v23BdN')) $('mBody').insertAdjacentHTML('beforeend', `<div class="v19-day" id="v23BdN" style="padding:8px 12px;margin-top:8px"><div class="row-t">💵 Notes counted: ${fmt(rec.notesGot)}</div><div class="row-s">${esc(v23NotesText(rec))}${num(rec.notesChange) ? ' · change ' + fmt(rec.notesChange) : ''}</div></div>`);
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // side menu: count notes
+  if (typeof v21DrawDrawer === 'function') {
+    const dd0 = v21DrawDrawer;
+    v21DrawDrawer = function () {
+      const r = dd0.apply(this, arguments);
+      const at = $('v22DwClear');
+      if (at && !$('v23DwN')) at.insertAdjacentHTML('beforebegin', `<button type="button" class="v21-row" id="v23DwN" data-v23="notes"><span>💵 Count notes</span></button>`);
+      return r;
+    };
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v23="notes"]'); if (b) { if (typeof v21CloseDrawer === 'function') v21CloseDrawer(); v23NotesOpen(); } });
+  }
+  // reports: Cash notes
+  const rp0 = openReports;
+  openReports = function () {
+    const r = rp0.apply(this, arguments);
+    try { const x = $('v21RepX'); if (x && !$('v23CN')) { x.insertAdjacentHTML('beforeend', `<button type="button" class="btn" id="v23CN">💵 Cash notes</button>`); $('v23CN').onclick = () => openNotesReport(openReports); } } catch (e) { console.error(e); }
+    return r;
+  };
+  // settings: screen layout
+  const m0 = openMenu;
+  openMenu = function () {
+    const r = m0.apply(this, arguments);
+    try {
+      const set = $('v22Set');
+      if (set && !set.querySelector('[data-v23l]')) {
+        const lbl = { auto: 'Auto', normal: 'Normal', big: 'Big' }[S.layout || 'auto'];
+        set.insertAdjacentHTML('beforeend', `<button type="button" class="btn" data-v23l="1">🖥 Screen layout: ${lbl}</button>`);
+        set.querySelector('[data-v23l]').onclick = e => { e.stopPropagation(); v23LayoutPick(); };
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+function v23LayoutPick() {
+  const cur = S.layout || 'auto';
+  openModal({
+    title: '🖥 Screen layout',
+    back: openMenu,
+    body: `<div class="pl-list">${[['auto', 'Auto (recommended)', 'Big layout on wide screens held sideways (about 10" tablets and up). Phones and small tablets: normal.'], ['normal', 'Normal', 'Always the normal layout.'], ['big', 'Big', 'Always the big layout: bill list on the left, products and all categories on the right.']]
+      .map(([k, t, s]) => `<button type="button" class="row ${cur === k ? 'on' : ''}" data-lay="${k}"><div class="row-main"><div class="row-t">${t}</div><div class="row-s">${s}</div></div>${cur === k ? '✓' : ''}</button>`).join('')}</div>`,
+    onMount: () => $('mBody').addEventListener('click', e => { const b = e.target.closest('[data-lay]'); if (!b) return; if (b.dataset.lay === 'auto') delete S.layout; else S.layout = b.dataset.lay; save(); v23ApplyLayout(); toast('Screen layout: ' + b.querySelector('.row-t').textContent); openMenu(); })
+  });
+}
 /* ---------------------------------------------------------------- 2.1 settings entries + boot */
 function v22SettingsBoot() {
   const m0 = openMenu;
@@ -23059,6 +23349,7 @@ function v22Boot() {
   try { v22SettingsBoot(); } catch (e) { console.error('2.1 settings', e); }
   try { v22WorkersBoot(); } catch (e) { console.error('2.1 workers', e); }
   try { v22PartnersBoot(); } catch (e) { console.error('2.1 partners', e); }
+  try { if (!v22Staff()) v23Boot(); } catch (e) { console.error('2.2', e); }
   try { v22StaffBoot(); } catch (e) { console.error('2.1 staff phone', e); }
 }
 function v21Boot() {
