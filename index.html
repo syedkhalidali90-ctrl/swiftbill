@@ -2734,6 +2734,13 @@ body.v22-staff nav.bnav,body.v22-staff #menuBtn,body.v22-staff #custBtn,body.v22
 .v22-it td small{display:block;color:var(--bad,#b42318);font-size:11px}
 .v22-it tr.z td{color:var(--muted,#8a97b0)}
 .v22-ph-t{margin-bottom:10px}.v22-ph-t button{font-size:12px;padding:0 4px}
+/* wide screens (laptop / desktop): use the whole width */
+@media (min-width: 1281px) { #app { max-width: none; } }
+@media (min-width: 1400px) {
+  #app { grid-template-columns: minmax(0, 1fr) 460px; }
+  .items { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+}
+@media (min-width: 1800px) { #app { grid-template-columns: minmax(0, 1fr) 520px; } }
 </style>
 </head>
 <body>
