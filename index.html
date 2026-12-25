@@ -2643,6 +2643,90 @@ body.dark .v21-row.held { background: #3a2f12; border-color: #6b5520; }
 .v21-pc-done { margin-top: 12px; border: 0; background: #fff; color: #0f766e; border-radius: 16px; padding: 14px 32px; font: inherit; font-size: 20px; font-weight: 800; }
 #v21PC.res.cust .v21-pc-top { color: #0f766e; opacity: 1; }
 #v21PC.res.cust .v21-pc-price { color: #0f766e; }
+/* ---- 2.1 ---- */
+.v22-pg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.v22-pg .btn{min-width:0;white-space:normal;justify-content:center;text-align:center}
+.v22-set{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+.v22-set .btn{min-width:0;white-space:normal;justify-content:flex-start;text-align:left;font-size:13px}
+.v22-ck{max-height:50vh;overflow:auto;border:1px solid var(--line,#e3e8f2);border-radius:12px;padding:4px 10px}
+.v22-rad .sw-row{margin:2px 0}
+.v21-card.v22-vcard{border-color:#7c3aed}
+.v21-card.v22-vcard .v21-card-h span{background:#7c3aed;color:#fff}
+/* A4 card sheet */
+.v22-a4{width:794px;min-height:1123px;box-sizing:border-box;padding:38px 40px;display:grid;grid-template-columns:321px 321px;grid-auto-rows:204px;gap:10px 40px;background:#fff;color:#111;page-break-after:always}
+.v22-sc{border:1px dashed #9aa7c2;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;box-sizing:border-box;overflow:hidden;font-family:Roboto,Arial,sans-serif}
+.v22-sc-h{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:12px}
+.v22-sc-h span{font-size:10px;font-weight:800;border:1.5px solid #111;border-radius:6px;padding:1px 6px}
+.v22-sc-n{font-size:20px;font-weight:900;margin-top:6px;line-height:1.15}
+.v22-sc-s{font-size:11px;color:#444}
+.v22-sc-b{margin-top:auto;text-align:center;font-size:11px;font-weight:700}
+.v22-sc-b svg{max-width:100%;height:44px}
+.pdf-host.v22-pdf{width:auto!important;background:#fff}
+/* rate list */
+.v22-rl{background:#fff;color:#111;font-family:Roboto,Arial,sans-serif;font-size:12px;padding:12px}
+.v22-a4w{width:794px;background:#fff;box-sizing:border-box;padding:20px 30px}
+.v22-a4w .v22-rl{font-size:13px}
+.v22-rl-h{text-align:center;margin-bottom:8px}
+.v22-rl-h b{font-size:17px;font-weight:900}
+.v22-rl-c{margin-top:10px;background:#111;color:#fff;font-weight:800;padding:3px 8px;font-size:12px;text-transform:uppercase}
+.v22-rl-t{width:100%;border-collapse:collapse}
+.v22-rl-t th{text-align:left;font-weight:800;padding:4px;border-bottom:1.5px solid #111}
+.v22-rl-t td{padding:4px;border-bottom:1px solid #ddd;vertical-align:top}
+.v22-rl-t th:not(:nth-child(2)),.v22-rl-t td:not(:nth-child(2)){text-align:right;white-space:nowrap}
+.v22-rl-t th:first-child,.v22-rl-t td:first-child{text-align:left;width:26px;color:#555}
+.v22-rl-t small{color:#666}
+.v22-rl-f{font-size:10px;color:#555;margin-top:10px}
+.v22-rl-prev{border:1px solid var(--line,#e3e8f2);border-radius:12px;overflow:hidden;max-height:46vh;overflow-y:auto}
+/* customer catalog (order link) */
+.v22-cat{min-height:100vh;background:#f3f6fb;font-family:Roboto,Arial,sans-serif;color:#0f1b3d;padding-bottom:90px}
+.v22-cat-h{background:#14653a;color:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;z-index:2}
+.v22-cat-h b{font-size:18px}.v22-cat-h small{opacity:.9;font-size:12px}
+.v22-cat-b{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.v22-cat-b input[type=search]{height:44px;border-radius:12px;border:1.5px solid #cfd7e6;padding:0 12px;font-size:15px}
+.v22-cat-c{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.v22-cat-c button{flex:none;height:34px;padding:0 14px;border-radius:17px;border:1.5px solid #cfd7e6;background:#fff;color:#22398a;font-weight:700}
+.v22-cat-c button.on{background:#22398a;border-color:#22398a;color:#fff}
+.v22-ci{background:#fff;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 8px rgba(34,57,138,.06)}
+.v22-ci-m{flex:1;min-width:0;display:flex;flex-direction:column}
+.v22-ci-m b{font-size:14px}.v22-ci-m small{font-size:12px;color:#5b6b8c}
+.v22-ci-q{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.v22-ci-u{font-size:10px;color:#5b6b8c;font-weight:700}
+.v22-st{display:flex;align-items:center;border:1.5px solid #cfd7e6;border-radius:10px;height:34px;background:#fff}
+.v22-st button{width:32px;height:32px;border:0;background:none;color:#22398a;font-size:18px;font-weight:800}
+.v22-st b{min-width:24px;text-align:center}
+.v22-cat-t{position:fixed;left:10px;right:10px;bottom:10px;background:#14653a;color:#fff;border:0;border-radius:16px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;box-shadow:0 8px 20px rgba(20,101,58,.3)}
+.v22-cat-t div{display:flex;flex-direction:column;text-align:left}.v22-cat-t small{font-weight:500;font-size:12px;opacity:.9}
+.v22-cat-go{height:44px;padding:0 24px;border:0;border-radius:12px;background:#14653a;color:#fff;font-weight:800;font-size:16px}
+/* staff phone */
+#v22SH{position:fixed;inset:0;z-index:70;background:#eef2f7;display:flex;flex-direction:column;gap:14px;padding:0 14px 20px;overflow:auto}
+.v22-sh-top{margin:0 -14px;background:#22398a;color:#fff;padding:16px 16px;display:flex;flex-direction:column}
+.v22-sh-top b{font-size:18px}.v22-sh-top small{opacity:.85;font-size:12px}
+.v22-sh-b{border:0;border-radius:18px;background:#fff;padding:28px 16px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 4px 14px rgba(34,57,138,.08);color:#0f1b3d}
+.v22-sh-b i{font-style:normal;font-size:44px}.v22-sh-b b{font-size:22px}.v22-sh-b small{color:#5b6b8c}
+.v22-sh-b.pc{background:#0f766e;color:#fff}.v22-sh-b.pc small{color:#e6fffb}
+.v22-sh-note{background:#e7ecf8;border-radius:14px;padding:12px;font-size:13px;color:#33415c}
+.v22-sh-row{display:flex;justify-content:center;gap:10px}
+.v22-sh-row button{height:40px;padding:0 16px;border-radius:12px;border:1.5px solid #cfd7e6;background:#fff;color:#22398a;font-weight:700}
+#v22SBar{position:fixed;left:50%;transform:translateX(-50%);top:60px;z-index:60;height:30px;padding:0 14px;border-radius:15px;border:0;background:#0f766e;color:#fff;font-size:13px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+body.v22-staff nav.bnav,body.v22-staff #menuBtn,body.v22-staff #custBtn,body.v22-staff #plChip,body.v22-staff .v21-nav,body.v22-staff [data-v21="cust"],body.v22-staff [data-v21="prod"],body.v22-staff [data-bzt="prod"],body.v22-staff [data-pad="prod"]{display:none!important}
+.v22-fl{display:flex;align-items:center;gap:8px}.v22-fl>input{flex:1;min-width:0}.v22-fl>.btn{flex:none}
+.v22-box{background:var(--card2,#f3f6fb);border:1px solid var(--line,#e3e8f2);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;line-height:1.45}
+.v22-box b{display:block;margin-bottom:2px}
+.v22-note{font-size:12px;color:var(--muted,#5b6b8c);margin:4px 0}
+/* workers */
+#v22WP{position:fixed;inset:0;z-index:75;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:30px;color:#fff;background:#22398a}
+#v22WP.in{background:#14653a}#v22WP.out{background:#b42318}#v22WP.idle{background:#22398a}
+.v22-wp-top{font-size:13px;font-weight:800;letter-spacing:.12em;opacity:.85}
+.v22-wp-av{width:84px;height:84px;border-radius:42px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900}
+.v22-wp-ico{font-size:64px}
+.v22-wp-n{font-size:30px;font-weight:900}.v22-wp-k{font-size:48px;font-weight:900;line-height:1}.v22-wp-t{font-size:24px;font-weight:800}
+.v22-wp-ur{font-size:16px;opacity:.9}.v22-wp-s{background:rgba(255,255,255,.15);border-radius:14px;padding:10px 16px;font-size:14px;margin-top:8px}
+.v22-wp-cam,.v22-wp-x{margin-top:14px;height:44px;padding:0 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;font-weight:800}
+.v22-wp-x{position:absolute;bottom:20px;font-size:13px;height:38px}
+.v22-pk{flex:none;width:46px;text-align:center;font-size:12px;font-weight:900;color:#fff;border-radius:8px;padding:4px 0;margin-right:10px;background:#14653a}.v22-pk.out{background:#b42318}
+.v22-wk-big{background:linear-gradient(135deg,#0f766e,#22398a);color:#fff;border-radius:18px;padding:14px 16px;margin:6px 0 10px;display:flex;flex-direction:column}
+.v22-wk-big.pt{background:linear-gradient(135deg,#7c3aed,#22398a)}
+.v22-wk-big span{font-size:12px;opacity:.85;font-weight:700}.v22-wk-big b{font-size:30px;font-weight:900}.v22-wk-big small{opacity:.85}
 </style>
 </head>
 <body>
@@ -4810,7 +4894,7 @@ function openMenu() {
       if ($('sLicNow')) $('sLicNow').onclick = e => licCheckNow(e.currentTarget);
       $('sDemo').onclick = () => hasDemo() ? toast('Demo data is already loaded') : confirmDialog('Load demo data?',
         'Adds <b>10 products</b>, <b>10 vendors</b>, <b>10 customers</b>, bills, Khata entries and 2 vendor orders so you can try every screen.' +
-        ' Your own data is not changed. Remove it later with <b>Remove demo data</b>.', 'Load demo data', () => { loadDemoData(); openMenu(); });
+        ' Your own data is not changed. Remove it later with <b>Remove demo data</b>.', 'Load demo data', () => { loadDemoData(); v22DemoExtras(); openMenu(); });
       if ($('sDemoDel')) $('sDemoDel').onclick = () => confirmDialog('Remove demo data?',
         'All demo products, vendors, customers, bills and orders are removed. Your own data stays.', 'Remove', () => { removeDemoData(); openMenu(); }, 'danger');
       $('sExport').onclick = exportBackup;
@@ -7190,7 +7274,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -8775,7 +8859,7 @@ function drawPadProducts() {
   const list = S.products
     .filter(p => !padView.cat || sameText(catOf(p), padView.cat))
     .filter(p => !q || p.key.includes(q) || (p.barcode || '').includes(q) || catOf(p).toLowerCase().includes(q))
-    .sort((a, b) => (b.uses || 0) - (a.uses || 0) || a.name.localeCompare(b.name));
+    .sort(v22PadSort);
   const pl = plById(S.current.priceListId);
   grid.innerHTML = list.length ? list.map(p => {
     const n = qtyOnBill(p), cat = catOf(p);
@@ -20676,7 +20760,7 @@ function v21ShelfBoot() {
     if (e.target.closest('#v21PcDone')) return v21PCEndSess();
     if (e.target.closest('#v21PcPinOk') && v21PCAsk) {
       const c = getCustomer(v21PCAsk), val = String(($('v21PcPinIn') || {}).value || '');
-      if (c && c.pcPin && val === String(c.pcPin)) {
+      if (c && c.pcPin && v22PinOk(c.pcPin, val)) {
         delete v21PCBad[c.id]; v21PCAsk = null;
         v21PCSess = { cid: c.id, until: Date.now() + (num((S.pcMode || {}).custIdle) || 60) * 1000 };
         return v21PCSessScreen();
@@ -20699,6 +20783,2183 @@ function v21ShelfBoot() {
   // Started in price check last time: go straight back into it
   if (S.pcMode && S.pcMode.on) v21PCEnter();
 }
+/* =====================================================================
+   2.1 · OWNER PIN, PRICE LOCK, TILES, CLEAR BILL, PRICE CHECK VISITS,
+         CUSTOMER / VENDOR CARDS
+   · Owner PIN (optional): asked before changing a named customer's price list
+     on the bill, allowing an over-quantity return, and leaving staff mode.
+     No PIN set → everything works exactly as before.
+   · Product tiles beside the keypad keep their place while a bill is open.
+   · Clear bill (side menu) with a confirm.
+   · Price check: a customer's PIN opens a "visit"; during the visit each item
+     is card → item, the price shows 1–5 s, then the screen is back on retail.
+     A scanner's Enter can no longer press the camera button.
+   · Customer card: change / send the PIN, print as sticker, slip or A4 sheet,
+     new card number. Vendors get cards too (V000001…).
+   ===================================================================== */
+const v22 = { plUnlocked: null, snap: null };
+
+/* ---------------------------------------------------------------- owner PIN */
+const v22Hash = pin => 'h:' + checksum('SBPIN|' + String(pin));
+function v22PinOk(stored, val) {
+  stored = String(stored == null ? '' : stored); val = String(val == null ? '' : val);
+  if (!stored || !val) return false;
+  return stored.startsWith('h:') ? stored === v22Hash(val) : stored === val;
+}
+const v22HasOwnerPin = () => !!String(S.ownerPin || '');
+function v22AskOwner(why, onOk, onCancel) {
+  if (!v22HasOwnerPin()) return onOk();
+  openModal({
+    title: '🔒 Owner PIN',
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">${why}</p>
+      <div class="field"><input id="v22OwIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••" style="font-size:24px;letter-spacing:.3em;text-align:center" /></div>`,
+    footer: `<button class="btn grow" id="v22OwNo">Cancel</button><button class="btn grow primary" id="v22OwOk">OK</button>`,
+    onMount: () => {
+      const i = $('v22OwIn');
+      setTimeout(() => i.focus(), 60);
+      let bad = 0;
+      const go = () => {
+        if (v22PinOk(S.ownerPin, i.value)) { closeModal(); return onOk(); }
+        bad++; toast(bad >= 3 ? 'Wrong PIN — ask the owner' : 'Wrong PIN'); i.value = ''; i.focus();
+      };
+      $('v22OwOk').onclick = go;
+      i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      $('v22OwNo').onclick = () => { closeModal(); if (onCancel) onCancel(); };
+    }
+  });
+}
+function v22OwnerPinSetup(back) {
+  const has = v22HasOwnerPin();
+  openModal({
+    title: '🔒 Owner PIN',
+    back,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">The owner PIN is asked before:<br>· changing a named customer's price list on the bill<br>· a return of more than the customer bought, or of goods he never bought<br>· leaving staff mode on a staff phone</p>
+      <div class="two"><div class="field"><label>NEW PIN (4–8 DIGITS)</label><input id="v22Op1" type="password" inputmode="numeric" maxlength="8" autocomplete="off" /></div>
+      <div class="field"><label>AGAIN</label><input id="v22Op2" type="password" inputmode="numeric" maxlength="8" autocomplete="off" /></div></div>
+      ${has ? '<div class="hint">A PIN is set now. Save a new one to change it.</div>' : '<div class="hint">No PIN yet: nothing is locked.</div>'}`,
+    footer: `${has ? '<button class="btn grow" id="v22OpOff">Remove PIN</button>' : ''}<button class="btn grow primary" id="v22OpSave">Save PIN</button>`,
+    onMount: () => {
+      $('v22OpSave').onclick = () => {
+        const a = String($('v22Op1').value || '').trim(), b = String($('v22Op2').value || '').trim();
+        if (!/^\d{4,8}$/.test(a)) return toast('PIN must be 4–8 digits');
+        if (a !== b) return toast('The two PINs are not the same');
+        S.ownerPin = v22Hash(a); save(); toast('🔒 Owner PIN saved');
+        (back || closeModal)();
+      };
+      if ($('v22OpOff')) $('v22OpOff').onclick = () => { delete S.ownerPin; save(); toast('Owner PIN removed'); (back || closeModal)(); };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- price list locked to a named customer */
+function v22PlLocked() {
+  const c = S.current.customerId && getCustomer(S.current.customerId);
+  return !!(c && !isVendor(c) && v22HasOwnerPin() && v22.plUnlocked !== S.current.no);
+}
+
+/* ---------------------------------------------------------------- product tiles keep their place during a bill */
+function v22PadSort(a, b) {
+  if (S.tileSort === 'az') return a.name.localeCompare(b.name);
+  if (!v22.snap || !S.current.items.length) {
+    v22.snap = new Map();
+    S.products.forEach(p => v22.snap.set(p.key, p.uses || 0));
+  }
+  const u = p => (v22.snap.has(p.key) ? v22.snap.get(p.key) : (p.uses || 0));
+  return u(b) - u(a) || a.name.localeCompare(b.name);
+}
+
+/* ---------------------------------------------------------------- clear bill */
+function v22ClearBill() {
+  const b = S.current;
+  if (!b.items.length && !num(b.discount) && !num(b.charges)) return toast('The bill is already empty');
+  if (b.reopened) return toast('This is a saved bill being edited — finish it instead');
+  if (typeof v18DocOn === 'function' && v18DocOn(b)) return toast('Finish or cancel the vendor document first');
+  confirmDialog('Clear this bill?',
+    `Bill #${b.no} · ${b.items.length} item${b.items.length === 1 ? '' : 's'} · ${fmt(calcTotals(b).net)}<br>Everything on it is removed. Nothing is saved and stock does not change.`,
+    '🗑 Clear', () => {
+      b.items = []; b.discount = 0; b.charges = 0; delete b.discountPct; b.paid = null;
+      calc.expr = ''; save(); render(); toast('Bill cleared');
+    }, 'danger');
+}
+
+/* ---------------------------------------------------------------- printing a card (customer / vendor / worker) */
+/** Card drawn on a canvas, 8 dots per mm (203 dpi printers). */
+function v22CardCanvas(name, code, tag, wmm, hmm, dotsW) {
+  const W = dotsW || Math.ceil(wmm * 8 / 8) * 8, H = Math.round(hmm * 8 * (dotsW ? dotsW / (wmm * 8) : 1));
+  const cv = document.createElement('canvas'); cv.width = Math.ceil(W / 8) * 8; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, H); g.fillStyle = '#000';
+  g.textAlign = 'center'; g.textBaseline = 'top';
+  const pad = Math.max(4, Math.round(H * 0.04));
+  const fit = (t, px, bold) => { let p = px; for (;;) { g.font = `${bold ? 800 : 600} ${p}px Roboto, Arial, sans-serif`; if (p <= 10 || g.measureText(t).width <= W - 2 * pad) break; p--; } return p; };
+  let y = pad;
+  const shop = String(S.shopName || 'SWIFTBILL POS') + (tag ? ' · ' + tag : '');
+  let p = fit(shop, Math.round(H * 0.1), false); g.fillText(shop, W / 2, y); y += p + pad;
+  p = fit(name, Math.round(H * 0.17), true); g.fillText(name, W / 2, y); y += p + pad;
+  const bw = code128Widths(code);
+  const textH = Math.round(H * 0.12);
+  if (bw) {
+    const units = [...bw].reduce((s, c) => s + +c, 0) + 20;
+    const mod = Math.max(1, Math.floor((W - 2 * pad) / units));
+    let x = Math.round((W - units * mod) / 2) + 10 * mod;
+    const bh = Math.max(16, H - y - textH - 2 * pad);
+    [...bw].forEach((c, i) => { const w = +c * mod; if (i % 2 === 0) g.fillRect(x, y, w, bh); x += w; });
+    y += bh + 2;
+  }
+  fit(code, textH, true); g.fillText(code, W / 2, y);
+  return cv;
+}
+function v22Bits(cv) {
+  const W = cv.width, H = cv.height, wb = W / 8, d = cv.getContext('2d').getImageData(0, 0, W, H).data, out = new Uint8Array(wb * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; if (d[i] + d[i + 1] + d[i + 2] < 384) out[y * wb + (x >> 3)] |= 0x80 >> (x & 7); }
+  return { wb, H, out };
+}
+function v22CardTSPL(cards, c) {
+  const b = [], put = s => { for (let i = 0; i < s.length; i++) b.push(s.charCodeAt(i) & 0xff); }, cmd = s => put(s + '\r\n');
+  cmd(`SIZE ${c.w} mm,${c.h} mm`); cmd(`GAP ${c.gap} mm,0 mm`); cmd(`DIRECTION ${c.flip ? 0 : 1}`); cmd('REFERENCE 0,0'); cmd(`DENSITY ${c.density}`); cmd('SET TEAR ON');
+  cards.forEach(k => {
+    const { wb, H, out } = v22Bits(v22CardCanvas(k.name, k.code, k.tag, c.w, c.h));
+    cmd('CLS'); put(`BITMAP 0,0,${wb},${H},0,`); out.forEach(x => b.push(x ^ 0xff)); put('\r\n'); cmd(`PRINT ${k.copies || 1},1`);
+  });
+  return new Uint8Array(b);
+}
+function v22CardEsc(cards, opts) {
+  const cols = (opts && opts.cols) || ESCPOS_COLS, dotsW = cols >= 48 ? 576 : 384, b = [0x1b, 0x40];
+  cards.forEach(k => {
+    for (let n = 0; n < (k.copies || 1); n++) {
+      const { wb, H, out } = v22Bits(v22CardCanvas(k.name, k.code, k.tag, 54, 34, dotsW));
+      b.push(0x1d, 0x76, 0x30, 0, wb & 0xff, wb >> 8, H & 0xff, H >> 8); out.forEach(x => b.push(x));
+      b.push(0x1b, 0x64, 3);
+    }
+  });
+  if (!opts || opts.cut !== false) b.push(0x1d, 0x56, 0x42, 0);
+  return new Uint8Array(b);
+}
+/** Print block for a card screen: sticker (label printer), slip (receipt printer), A4 sheet, picture. */
+function v22CardPrintBlock(pre) {
+  const lbl = v18LblHost() || v18LblBtOn();
+  return `<div class="sec-title">PRINT THE CARD</div>
+    <div class="v22-pg">
+      ${v18LblHost() ? `<button type="button" class="btn" id="${pre}LW">🏷 Sticker · Wi-Fi</button>` : ''}
+      ${v18LblBtOn() ? `<button type="button" class="btn" id="${pre}LB">🏷 Sticker · Bluetooth</button>` : ''}
+      ${wifiPrintButtonHTML(pre + 'SW').replace(/class="btn[^"]*"/, 'class="btn"').replace(/>[^<]*Wi-?Fi[^<]*</i, '>🧾 Slip · Wi-Fi<')}
+      ${btPrintButtonHTML(pre + 'SB').replace(/class="btn[^"]*"/, 'class="btn"').replace(/>[^<]*Bluetooth[^<]*</i, '>🧾 Slip · Bluetooth<')}
+      <button type="button" class="btn" id="${pre}A4">📄 Cards on A4 paper</button>
+    </div>${lbl ? '' : '<div class="v22-note">Sticker printing uses the printer set up in Print labels.</div>'}`;
+}
+function v22WireCardPrint(pre, card, sheet) {
+  const cfg = labelCfg();
+  const sticker = () => cfg.lang === 'tspl' ? v22CardTSPL([card()], cfg) : v22CardEsc([card()], btJobOpts());
+  if ($(pre + 'LW')) $(pre + 'LW').onclick = () => sendDirectPrint(cfg.lang === 'tspl' ? v22CardTSPL([card()], cfg) : v22CardEsc([card()], { cols: ESCPOS_COLS, cut: true }), 'Card', v18LblHost(), v18LblPort());
+  if ($(pre + 'LB')) $(pre + 'LB').onclick = () => v18LblBt(sticker());
+  wireDirectPrint(pre + 'SW', pre + 'SB', 'Card', o => v22CardEsc([card()], o));
+  if ($(pre + 'A4')) $(pre + 'A4').onclick = sheet;
+}
+/** A4 sheet of bank-card size cards (85 × 54 mm), 10 per page. */
+function v22CardSheetHTML(cards) {
+  const one = k => `<div class="v22-sc"><div class="v22-sc-h"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b>${k.tag ? `<span>${esc(k.tag)}</span>` : ''}</div>
+    <div class="v22-sc-n">${esc(k.name)}</div>${k.sub ? `<div class="v22-sc-s">${esc(k.sub)}</div>` : ''}
+    <div class="v22-sc-b">${code128SVG(k.code, { module: 2, height: 44, quiet: 8 })}<div>${esc(k.code)}</div></div></div>`;
+  const pages = [];
+  for (let i = 0; i < cards.length; i += 10) pages.push(`<div class="v22-a4">${cards.slice(i, i + 10).map(one).join('')}</div>`);
+  return pages.join('');
+}
+async function v22SharePdf(html, fileName, text, btn) {
+  const label = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'Making PDF…'; }
+  try {
+    const { doc } = await buildPDF(html, 'v22-pdf');
+    const blob = doc.output('blob'), file = new File([blob], fileName, { type: 'application/pdf' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], text: text || '' }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+    }
+    doc.save(fileName); toast('PDF downloaded: ' + fileName);
+  } catch (e) { console.error(e); toast('Could not make the PDF: ' + (e && e.message ? e.message : e)); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = label; } }
+}
+function v22CardSheet(kind, back, preIds) {
+  const vendor = kind === 'V';
+  const list = S.customers.filter(c => vendor ? isVendor(c) : !isVendor(c)).sort((a, b) => a.name.localeCompare(b.name));
+  const pick = new Set(preIds || []);
+  openModal({
+    title: `📄 ${vendor ? 'Vendor' : 'Customer'} cards on A4`,
+    back,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 8px">Tick who needs a card. 10 bank-card size cards (85 × 54 mm) fit on one A4 page — cut on the lines.</p>
+      <div class="v22-fl" style="margin-bottom:6px"><button type="button" class="btn sm" id="v22ShAll">Select all</button><button type="button" class="btn sm" id="v22ShNone">Clear</button></div>
+      <div class="v22-ck">${list.map(c => `<label class="sw-row"><input type="checkbox" data-ck="${esc(c.id)}" ${pick.has(c.id) ? 'checked' : ''} /> <span>${esc(c.name)}${(vendor ? c.vcard : c.card) ? ' · ' + esc(vendor ? c.vcard : c.card) : ''}</span></label>`).join('') || '<div class="empty">Nobody yet.</div>'}</div>`,
+    footer: `<button class="btn grow" id="v22ShP">🖨 Print</button><button class="btn grow primary" id="v22ShS">📄 PDF / Share</button>`,
+    onMount: () => {
+      const body = $('mBody');
+      body.addEventListener('change', e => { const x = e.target.closest('[data-ck]'); if (x) { if (x.checked) pick.add(x.dataset.ck); else pick.delete(x.dataset.ck); } });
+      $('v22ShAll').onclick = () => body.querySelectorAll('[data-ck]').forEach(x => { x.checked = true; pick.add(x.dataset.ck); });
+      $('v22ShNone').onclick = () => body.querySelectorAll('[data-ck]').forEach(x => { x.checked = false; pick.delete(x.dataset.ck); });
+      const cards = () => {
+        const out = list.filter(c => pick.has(c.id)).map(c => vendor
+          ? { name: c.name, code: v22VCode(c, true), tag: 'VENDOR', sub: c.phone || '' }
+          : { name: c.name, code: v21CardCode(c, true), tag: plById(c.priceListId) ? plById(c.priceListId).name : '', sub: c.phone || '' });
+        if (!out.length) toast('Tick at least one name');
+        return out;
+      };
+      $('v22ShP').onclick = () => { const k = cards(); if (k.length) printHTML(v22CardSheetHTML(k)); };
+      $('v22ShS').onclick = ev => { const k = cards(); if (k.length) v22SharePdf(v22CardSheetHTML(k), `${vendor ? 'Vendor' : 'Customer'}-cards.pdf`, `${S.shopName || ''} cards`, ev.currentTarget); };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- customer card: PIN + printing + new number */
+function v22RandPin() { let p; do { p = String(1000 + Math.floor(Math.random() * 9000)); } while (/^(\d)\1+$/.test(p)); return p; }
+function v22CardExtras(c, onBack) {
+  const body = $('mBody');
+  if (!body || $('v22CdX')) return;
+  const hashed = String(c.pcPin || '').startsWith('h:');
+  body.insertAdjacentHTML('beforeend', `<div id="v22CdX">
+    <div class="field" style="margin-top:12px"><label>PRICE CHECK PIN</label>
+    <div class="v22-fl"><input id="v22CdPin" type="text" inputmode="numeric" maxlength="8" autocomplete="off" value="${hashed ? '' : esc(c.pcPin || '')}" placeholder="${hashed ? 'set (hidden)' : '4 digits'}" style="font-size:20px;font-weight:800;letter-spacing:.2em" />
+      <button type="button" class="btn" id="v22CdNew">🎲 New PIN</button></div>
+    <div class="hint">Saved as soon as you change it. The PIN is never printed on the card.</div></div>
+    <div class="v22-pg"><button type="button" class="btn" id="v22CdSend">💬 Send PIN</button><button type="button" class="btn" id="v22CdSlip">🧾 PIN slip</button></div>
+    ${v22CardPrintBlock('v22Cc')}
+    <div class="v22-fl" style="justify-content:space-between;margin-top:12px"><span class="muted" style="font-size:13px">Card lost?</span><button type="button" class="btn sm" id="v22CdRe" style="color:var(--bad,#b42318)">♻ New card number</button></div>
+  </div>`);
+  const inp = $('v22CdPin');
+  const setPin = (v, quiet) => {
+    v = String(v || '').trim();
+    if (!v) { delete c.pcPin; save(); if (!quiet) toast('PIN removed'); return; }
+    if (!/^\d{4,8}$/.test(v)) { if (!quiet) toast('PIN must be 4–8 digits'); return; }
+    c.pcPin = v; save(); if (!quiet) toast('✓ PIN saved');
+  };
+  inp.addEventListener('change', () => setPin(inp.value));
+  $('v22CdNew').onclick = () => { const p = v22RandPin(); inp.value = p; setPin(p); };
+  const pinNow = () => { const v = String(inp.value || '').trim(); return /^\d{4,8}$/.test(v) ? v : ''; };
+  $('v22CdSend').onclick = () => {
+    const p = pinNow(); if (!p) return toast('Set a PIN first');
+    openWhatsApp(c.phone || '', `${S.shopName || ''}\nAssalam o Alaikum ${c.name},\nYour price check PIN: *${p}*\nScan your card on our price check screen, then enter this PIN to see your own prices.\nKeep it private.`);
+  };
+  $('v22CdSlip').onclick = () => {
+    const p = pinNow(); if (!p) return toast('Set a PIN first');
+    printHTML(`<div class="inv" style="text-align:center"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b><div style="margin:6px 0">${esc(c.name)} · ${esc(c.card || '')}</div><div>Price check PIN</div><div style="font-size:28px;font-weight:900;letter-spacing:.2em">${esc(p)}</div><div style="font-size:11px;margin-top:6px">Keep this slip private · do not keep it with the card</div></div>`);
+  };
+  v22WireCardPrint('v22Cc', () => ({ name: c.name, code: v21CardCode(c, true), tag: plById(c.priceListId) ? plById(c.priceListId).name : '' }),
+    () => v22CardSheet('C', () => openCustomerCard(c.id, onBack), [c.id]));
+  $('v22CdRe').onclick = () => confirmDialog('Give a new card number?', `The old card <b>${esc(c.card || '')}</b> stops working at once. Print the new card for ${esc(c.name)}.`, '♻ New number', () => {
+    delete c.card; v21CardCode(c, true); save(); toast('New card: ' + c.card);
+    setTimeout(() => openCustomerCard(c.id, onBack), 0);
+  }, 'danger');
+}
+
+/* ---------------------------------------------------------------- vendor card */
+const V22_VCARD = /^V(\d{6})$/i;
+function v22VCode(v, make) {
+  if (!v) return '';
+  if (!v.vcard && make) {
+    let seq = num(S.vcardSeq), code;
+    do { seq += 1; code = 'V' + String(seq).padStart(6, '0'); } while (S.customers.some(x => x.vcard === code));
+    S.vcardSeq = seq; v.vcard = code; save();
+  }
+  return v.vcard || '';
+}
+const v22VCardOf = code => {
+  const m = V22_VCARD.exec(String(code || '').trim());
+  return m ? S.customers.find(c => isVendor(c) && c.vcard && c.vcard.toUpperCase() === 'V' + m[1]) || null : null;
+};
+function v22VCardHTML(v) {
+  return `<div class="v21-card v22-vcard">
+    <div class="v21-card-h"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b><span>VENDOR</span></div>
+    <div class="v21-card-n">${esc(v.name)}</div>
+    ${v.phone ? `<div class="v21-card-p">${esc(v.phone)}</div>` : ''}
+    <div class="v21-card-bc">${code128SVG(v.vcard, { module: 2, height: 56, quiet: 10 })}<div>${esc(v.vcard)}</div></div>
+    <div class="v21-card-f">Scan to open this vendor</div>
+  </div>`;
+}
+function v22OpenVendorCard(id, onBack) {
+  const v = getVendor(id);
+  if (!v) return toast('Not found');
+  v22VCode(v, true);
+  openModal({
+    title: '🪪 Vendor card',
+    back: onBack,
+    body: `${v22VCardHTML(v)}
+      <div class="hint" style="margin-top:10px">Scan this card on the bill screen (hand scanner or 📷) and <b>${esc(v.name)}</b>'s screen opens: balance, pay, goods received, breakage, reorder, statement.</div>
+      ${v22CardPrintBlock('v22Vc')}
+      <div class="v22-fl" style="justify-content:space-between;margin-top:12px"><span class="muted" style="font-size:13px">Card lost?</span><button type="button" class="btn sm" id="v22VcRe" style="color:var(--bad,#b42318)">♻ New card number</button></div>`,
+    footer: `<button class="btn f2" id="v22VcP">🖨 Print / PDF</button><button class="btn f2 primary" id="v22VcOpen">Open vendor</button>`,
+    footerClass: 'wrap',
+    onMount: () => {
+      $('v22VcP').onclick = () => printHTML(v22VCardHTML(v));
+      $('v22VcOpen').onclick = () => { closeModal(); openVendor(v.id); };
+      v22WireCardPrint('v22Vc', () => ({ name: v.name, code: v22VCode(v, true), tag: 'VENDOR' }), () => v22CardSheet('V', () => v22OpenVendorCard(v.id, onBack), [v.id]));
+      $('v22VcRe').onclick = () => confirmDialog('Give a new card number?', `The old card <b>${esc(v.vcard)}</b> stops working at once.`, '♻ New number', () => {
+        delete v.vcard; v22VCode(v, true); toast('New card: ' + v.vcard); setTimeout(() => v22OpenVendorCard(v.id, onBack), 0);
+      }, 'danger');
+    }
+  });
+}
+function v22UseVendorCard(v) {
+  if (modalOpen()) closeModal();
+  if (typeof v21CloseDrawer === 'function') v21CloseDrawer();
+  openVendor(v.id);
+  toast('🚚 ' + v.name);
+}
+
+/* ---------------------------------------------------------------- demo data: the new features too */
+function v22DemoExtras() {
+  try {
+    if (!Array.isArray(S.priceLists)) S.priceLists = [];
+    const mk = (name, pct) => {
+      let l = S.priceLists.find(x => x.demo && x.name === name);
+      if (!l) { l = { id: uid(), name, pct, basis: 'cost', demo: true }; S.priceLists.push(l); }
+      return l;
+    };
+    const ws = mk('Demo Wholesale', 10), dm = mk('Demo Diamond', 5);
+    S.products.filter(p => p.demo).forEach((p, i) => {
+      if (!num(p.cost) && num(p.rate) > 0) p.cost = round2(num(p.rate) * (i % 7 === 3 ? 1.05 : 0.8));
+    });
+    const sp = S.products.find(p => p.demo && /shan|masala/i.test(p.name) && !p.vt);
+    if (sp) { sp.vt = 'units'; sp.baseUnit = 'Piece'; sp.packs = [{ n: 'Carton', q: 12, r: 0 }]; }
+    const cs = S.customers.filter(c => c.demo && !isVendor(c)), vs = S.customers.filter(c => c.demo && isVendor(c));
+    if (cs[0]) { cs[0].priceListId = ws.id; if (!cs[0].pcPin) cs[0].pcPin = '1234'; if (!cs[0].ded) cs[0].ded = { ret: 5, like: 10, brk: 30 }; v21CardCode(cs[0], true); }
+    if (cs[1]) { cs[1].priceListId = dm.id; v21CardCode(cs[1], true); }
+    if (vs[0]) v22VCode(vs[0], true);
+    save();
+    toast('Demo also has: cost price lists, customer cards (PIN 1234), return terms, a vendor card');
+  } catch (e) { console.error('demo extras', e); }
+}
+
+/* ---------------------------------------------------------------- price check: visits */
+const V22_VISIT = {};
+const v22VisitMs = () => { const s = num((S.pcMode || {}).custIdle); return (s >= 600 ? s : 1800) * 1000; };
+function v22PCSessScreen() {
+  const m = S.pcMode || {}, c = getCustomer(v21PCSess.cid), pl = c && plById(c.priceListId);
+  const left = Math.max(1, Math.round(((V22_VISIT[v21PCSess.cid] || 0) - Date.now()) / 60000));
+  clearTimeout(v21PCTimer);
+  v21PC.className = 'v21-pc sess';
+  v21PC.innerHTML = `<div class="v21-pc-top">${esc(S.shopName || 'SWIFTBILL POS')}${m.name ? ' · ' + esc(m.name) : ''}</div>
+    <div class="v21-pc-who">👤 ${esc(c ? c.name : '')}<small>Your prices${pl ? ' · ' + esc(pl.name) : ''} · visit open · ${left} min left</small></div>
+    <div class="v21-pc-big">Now scan the item</div>
+    <div class="v21-pc-ur">اب آئٹم اسکین کریں</div>
+    <button type="button" class="v21-pc-done" id="v22PcDone">✓ Done — end my visit</button>`;
+  v21PCTimer = setTimeout(v21PCEndSess, Math.max(1000, v21PCSess.until - Date.now()));
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v22CoreBoot() {
+  // price list lock
+  const pk0 = pickPriceList;
+  pickPriceList = function () {
+    const self = this, args = arguments;
+    if (!v22PlLocked()) return pk0.apply(self, args);
+    const c = getCustomer(S.current.customerId);
+    v22AskOwner(`<b>${esc(c.name)}</b>'s bill uses his own price list. Enter the owner PIN to change it.`, () => { v22.plUnlocked = S.current.no; renderPriceChip(); pk0.apply(self, args); });
+  };
+  const rc0 = renderPriceChip;
+  renderPriceChip = function () {
+    const r = rc0.apply(this, arguments);
+    const chip = $('plChip');
+    if (chip && v22PlLocked()) chip.textContent = '🔒 ' + chip.textContent.replace(/^💲\s*/, '');
+    return r;
+  };
+
+  // side menu: clear bill
+  if (typeof v21DrawDrawer === 'function') {
+    const dd0 = v21DrawDrawer;
+    v21DrawDrawer = function () {
+      const r = dd0.apply(this, arguments);
+      const g = $('v21Dw') && $('v21Dw').querySelector('.v21-g2');
+      if (g && !$('v22DwClear')) g.insertAdjacentHTML('afterend', `<button type="button" class="v21-row" id="v22DwClear" data-v22="clear"><span>🗑 Clear this bill</span></button>`);
+      return r;
+    };
+    document.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('[data-v22]');
+      if (!b || !b.closest('#v21Dw')) return;
+      if (typeof v21CloseDrawer === 'function') v21CloseDrawer();
+      if (b.dataset.v22 === 'clear') v22ClearBill();
+      else if (b.dataset.v22 === 'order' && typeof v22PasteOrder === 'function') v22PasteOrder();
+    });
+  }
+
+  // demo: remove the extras too
+  const rd0 = removeDemoData;
+  removeDemoData = function () {
+    const gone = new Set((S.priceLists || []).filter(l => l.demo).map(l => l.id));
+    const r = rd0.apply(this, arguments);
+    if (gone.size) {
+      S.priceLists = S.priceLists.filter(l => !gone.has(l.id));
+      S.customers.forEach(c => { if (gone.has(c.priceListId)) delete c.priceListId; });
+      if (gone.has(S.current.priceListId)) setBillPriceList('', true);
+      save();
+    }
+    return r;
+  };
+
+  // customer card screen
+  const cc0 = openCustomerCard;
+  openCustomerCard = function (id, onBack) {
+    const r = cc0.apply(this, arguments);
+    try { const c = getCustomer(id); if (c) v22CardExtras(c, onBack); } catch (e) { console.error(e); }
+    return r;
+  };
+  // vendor screen: 🪪 Card button
+  const ov0 = openVendor;
+  openVendor = function (id) {
+    const r = ov0.apply(this, arguments);
+    try {
+      const v = getVendor(id), body = $('mBody');
+      if (v && body && !$('v22VCardBtn')) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn sm indigo'; b.id = 'v22VCardBtn'; b.textContent = '🪪 Vendor card';
+        b.style.margin = '0 0 10px';
+        b.onclick = () => v22OpenVendorCard(id, () => openVendor(id));
+        body.insertBefore(b, body.firstChild);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // vendor card scanned: camera "Scan to bill" and hand scanner
+  const sc0 = openScanner;
+  openScanner = function (opts) {
+    if (opts && typeof opts.onCode === 'function' && opts.title === 'Scan to bill') {
+      const f = opts.onCode;
+      opts = Object.assign({}, opts, { onCode: (code, api) => {
+        const v = v22VCardOf(code);
+        if (!v) return f(code, api);
+        if (typeof closeScanner === 'function') closeScanner();
+        setTimeout(() => v22UseVendorCard(v), 0);
+      } });
+    }
+    return sc0.call(this, opts);
+  };
+  const kb = { buf: '', at: 0, fast: true };
+  window.addEventListener('keydown', e => {
+    if (window.v21PCOn || CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
+    const now = performance.now();
+    if (e.key === 'Enter') {
+      const id = e.target && e.target.id;
+      const inBox = id === 'ppSearch' || id === 'padSearch' || id === 'noteInput';
+      const val = String(inBox ? e.target.value : '').trim();
+      const code = inBox && V22_VCARD.test(val) ? val : (kb.buf.length >= 7 && kb.fast && V22_VCARD.test(kb.buf.slice(-7)) ? kb.buf.slice(-7) : '');
+      kb.buf = '';
+      const v = code && v22VCardOf(code);
+      if (!v) return;
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (!inBox && (tag === 'input' || tag === 'textarea')) return;
+      if (!inBox && modalOpen()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (inBox) { e.target.value = ''; if (id === 'ppSearch') posView.q = ''; if (id === 'padSearch') padView.q = ''; }
+      else { calc.expr = ''; renderDisplay(); }
+      v22UseVendorCard(v);
+      return;
+    }
+    if (e.key && e.key.length === 1) {
+      kb.fast = kb.buf ? kb.fast && now - kb.at < 45 : true;
+      kb.buf = (now - kb.at > 300 ? '' : kb.buf) + e.key;
+      if (kb.buf.length === 1) kb.fast = true;
+      kb.at = now;
+    }
+  }, true);
+
+  // price check: visits, one item at a time, scanner Enter fix
+  const pcCard0 = v21PCCard;
+  v21PCCard = function (c) {
+    const m = S.pcMode || {};
+    if (v21PC && m.cust !== false && (V22_VISIT[c.id] || 0) > Date.now() && c.pcPin && plById(c.priceListId)) {
+      clearTimeout(v21PCTimer);
+      v21PCAsk = null;
+      v21PCSess = { cid: c.id, until: Date.now() + 60000, one: true };
+      return v22PCSessScreen();
+    }
+    return pcCard0.apply(this, arguments);
+  };
+  v21PCSessScreen = function () {
+    if (!v21PC || !v21PCSess) return v21PCIdle();
+    if (!v21PCSess.one) {                         // PIN just entered: the visit starts
+      V22_VISIT[v21PCSess.cid] = Date.now() + v22VisitMs();
+      v21PCSess = { cid: v21PCSess.cid, until: Date.now() + 60000, one: true };
+    }
+    return v22PCSessScreen();
+  };
+  const pcShow0 = v21PCShow;
+  v21PCShow = function () {
+    const r = pcShow0.apply(this, arguments);
+    if (v21PCSess && v21PCSess.one && v21PC && v21PC.classList.contains('cust')) v21PCSess = null;   // next item: card first
+    return r;
+  };
+  const pcIdle0 = v21PCIdle;
+  v21PCIdle = function () {
+    const r = pcIdle0.apply(this, arguments);
+    const cam = $('v21PcCam');
+    if (cam) cam.tabIndex = -1;
+    const a = document.activeElement;
+    if (a && a !== document.body && a.blur && v21PC && v21PC.contains(a)) a.blur();
+    return r;
+  };
+  window.addEventListener('click', e => {
+    if (!window.v21PCOn || !e.target.closest) return;
+    if (e.target.closest('#v21PcCam') && e.detail === 0) { e.preventDefault(); e.stopImmediatePropagation(); return; }   // a scanner's Enter, not a finger
+    if (e.target.closest('#v22PcDone')) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (v21PCSess) delete V22_VISIT[v21PCSess.cid];
+      v21PCEndSess();
+    }
+  }, true);
+  window.addEventListener('keyup', e => {
+    if (window.v21PCOn && (e.key === 'Enter' || e.key === ' ') && e.target && e.target.tagName === 'BUTTON') e.preventDefault();
+  }, true);
+  const pcSet0 = v21PCSetup;
+  v21PCSetup = function () {
+    const r = pcSet0.apply(this, arguments);
+    try {
+      const m = S.pcMode || {};
+      const cs = $('v21PcCShow'), ci = $('v21PcCIdle');
+      if (cs) {
+        const cur = num(m.custShow) >= 1 && num(m.custShow) <= 5 ? num(m.custShow) : 2;
+        cs.innerHTML = [1, 2, 3, 4, 5].map(x => `<option value="${x}" ${x === cur ? 'selected' : ''}>${x} second${x > 1 ? 's' : ''}</option>`).join('');
+      }
+      if (ci) {
+        const cur = [1800, 3600, 7200].includes(num(m.custIdle)) ? num(m.custIdle) : 1800;
+        ci.innerHTML = [[1800, '30 minutes'], [3600, '1 hour'], [7200, '2 hours']].map(([v, l]) => `<option value="${v}" ${v === cur ? 'selected' : ''}>${l}</option>`).join('');
+        const lab = ci.closest('.field') && ci.closest('.field').querySelector('label');
+        if (lab) lab.textContent = 'ONE VISIT LASTS (PIN ONCE)';
+      }
+      const box = $('v21PcCustBox');
+      if (box && !$('v22PcHow')) box.insertAdjacentHTML('afterend', `<div class="hint" id="v22PcHow">How it works: card + PIN once per visit. Then for each item: scan the card, then the item — his price shows, then the screen goes back to retail.</div>`);
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   2.1 · RETURN WITHOUT A BILL, OWNER REPORT, RATE LIST PDF
+   · Named customer brings goods back: scan them (scanner or camera), the app
+     checks all his bills in the return period, picks the price by the owner's
+     rule and blocks more than he bought (owner PIN to allow). Walking customers
+     keep the bill-by-bill Sale return.
+   · Owner report: sales, money by account, khata, returns / breakage by
+     customer, damaged goods for vendors — Wi-Fi / Bluetooth / Print / Share.
+   · Rate list: category-wise, numbered, any price list or customer, PDF /
+     WhatsApp / print.
+   ===================================================================== */
+const V22_PRICE_RULES = [['low', 'Lowest he paid in the period'], ['today', "Today's rate"], ['last', 'Last price he paid'], ['min', 'The lower of last paid and today']];
+const v22RetRule = () => Object.assign({ days: 90, price: 'low', pin: true }, S.retRule || {});
+const v22LineTotal = it => round2(num(it.total != null ? it.total : num(it.rate) * num(it.qty)));
+
+/* ---------------------------------------------------------------- what a customer bought */
+function v22ProdOf(name) {
+  const m = typeof v18Infer === 'function' ? v18Infer(name) : null;
+  if (m && m.p) return { p: m.p, o: m.o && m.o.label ? m.o : null };
+  const p = getProduct(name);
+  return p ? { p, o: null } : null;
+}
+function v22Bought(c, days) {
+  const from = Date.now() - days * DAY, map = new Map();
+  S.history.filter(r => r.customerId === c.id && r.date >= from).sort((a, b) => b.date - a.date).forEach(r => {
+    const done = v19Returned(r.no);
+    (r.items || []).forEach(it => {
+      if (it.type === 'SCRAP' || V21_DED_LINE.test(it.name || '')) return;
+      const name = it.base || it.name, qty = round2(num(it.qty));
+      if (!name || qty <= 0) return;
+      const each = round2(v22LineTotal(it) / qty);
+      const e = map.get(name) || { name, bought: 0, returned: 0, buys: [] };
+      const back = Math.min(qty, done.get(name) || 0);
+      e.bought = round2(e.bought + qty); e.returned = round2(e.returned + back);
+      e.buys.push({ no: r.no, date: r.date, qty, back, each });
+      map.set(name, e);
+    });
+  });
+  map.forEach(e => { e.left = Math.max(0, round2(e.bought - e.returned)); });
+  return map;
+}
+function v22TodayRate(name, c) {
+  const x = v22ProdOf(name);
+  if (!x) return 0;
+  return round2(v21PriceFor(x.p, c.priceListId, x.o));
+}
+function v22RetPrice(e, c, rule) {
+  const today = v22TodayRate(e.name, c);
+  if (!e || !e.buys.length) return today;
+  const last = e.buys[0].each, low = Math.min(...e.buys.map(b => b.each));
+  if (rule === 'today') return today || last;
+  if (rule === 'last') return last;
+  if (rule === 'min') return today ? Math.min(today, last) : last;
+  return low;
+}
+function v22MatchCode(code, map) {
+  const vv = typeof v18VarByCode === 'function' ? v18VarByCode(code) : null;
+  const p = vv ? vv.p : productByBarcode(code), o = vv ? vv.o : null;
+  if (!p) return null;
+  for (const e of map.values()) {
+    const x = v22ProdOf(e.name);
+    if (!x || x.p !== p) continue;
+    if (o && o.label && !(x.o && x.o.k === o.k)) continue;
+    if (!(o && o.label) && x.o) continue;
+    return { name: e.name, e };
+  }
+  return { name: o && o.label ? `${p.name} · ${o.label}` : p.name, e: null, p };
+}
+
+/* ---------------------------------------------------------------- return screen */
+function v22ReturnGoods(cid, back) {
+  const c = getCustomer(cid);
+  if (!c || isVendor(c)) return toast('Pick a named customer');
+  const R = v22RetRule(), days = num(c.retDays) > 0 ? num(c.retDays) : num(R.days) || 90;
+  const map = v22Bought(c, days), terms = v21Ded(c) || {};
+  let rule = R.price, mode = 'khata', why = V21_REASONS[0], restock = why.stock;
+  const rows = [];
+  const priceOf = r => r.e ? v22RetPrice(r.e, c, rule) : v22TodayRate(r.name, c);
+  const total = () => round2(rows.reduce((s, r) => s + r.q * r.price, 0));
+  const pct = () => round2(num(terms[why.k]));
+  const ded = () => round2(total() * pct() / 100);
+  const flag = r => !r.e ? 'never' : r.q > r.e.left ? 'over' : '';
+  const add = (name, e) => {
+    let r = rows.find(x => x.name === name);
+    if (!r) { r = { name, e, q: 0, price: 0 }; rows.push(r); }
+    r.q = round2(r.q + 1); r.price = priceOf(r);
+    return r;
+  };
+  openModal({
+    title: `↩ Return goods · ${c.name}`,
+    back,
+    body: `<div class="v19-day" style="padding:8px 12px"><div class="row-t">${esc(c.name)}</div><div class="row-s">Checks all his bills of the last ${days} days · ${map.size} item${map.size === 1 ? '' : 's'} bought</div></div>
+      <div class="v22-fl" style="margin:8px 0"><input class="search" id="v22RgIn" type="search" placeholder="Scan with the scanner, or type a name…" autocomplete="off" enterkeyhint="go" />
+        <button type="button" class="btn indigo" id="v22RgCam" aria-label="Scan with camera">📷</button><button type="button" class="btn" id="v22RgHis">His items</button></div>
+      <div id="v22RgPick"></div>
+      <div class="v19-dl" id="v22RgRows"></div>
+      <div class="field"><label>PRICE FOR RETURNED GOODS</label><div class="chips" id="v22RgRule">${V22_PRICE_RULES.map(([k, l]) => `<button type="button" class="chip ${k === rule ? 'on' : ''}" data-rule="${k}">${esc(l)}</button>`).join('')}</div></div>
+      <div class="sec-title">WHY? · ${esc(c.name)}'S TERMS</div>
+      <div class="v21-why" id="v22RgWhy">${V21_REASONS.map(r => `<button type="button" data-why="${r.k}"><i>${r.icon}</i><span><b>${esc(r.label)}</b><small>${r.stock ? 'Back to stock' : 'Not to stock · to vendor breakage'} · deduction ${round2(num(terms[r.k]))}%</small></span></button>`).join('')}</div>
+      <div class="field"><label>GIVE BACK AS</label><div class="seg v19-seg" id="v22RgM">${[['khata', '📒 Khata credit'], ['cash', '💵 Cash'], ['swap', '🔁 Exchange']].map(([k, l]) => `<button type="button" data-m="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <label class="sw-row"><input type="checkbox" id="v22RgS" /> <span>Put the items back in stock</span></label>
+      <div class="v21-rtsum"><div><span>Return value</span><b id="v22RgV">Rs. 0</b></div><div class="bad"><span id="v22RgDL">Deduction</span><b id="v22RgD">Rs. 0</b></div><div class="tot"><span id="v22RgTL">Credit to Khata</span><b id="v22RgT">Rs. 0</b></div></div>`,
+    footer: `<button class="btn grow" id="v22RgNo">Cancel</button><button class="btn grow primary" id="v22RgOk">↩ Save return</button>`,
+    onMount: () => {
+      const draw = () => {
+        rows.forEach(r => { r.price = priceOf(r); });
+        $('v22RgRows').innerHTML = rows.length ? rows.map((r, i) => {
+          const f = flag(r);
+          const note = !r.e ? '⚠ not bought from you in this period · owner PIN to allow'
+            : f === 'over' ? `⚠ bought ${fmtQty(r.e.bought)}${r.e.returned ? ' · returned ' + fmtQty(r.e.returned) : ''} · up to ${fmtQty(r.e.left)} · owner PIN to allow`
+            : `✓ bought ${fmtQty(r.e.bought)}${r.e.returned ? ' · returned ' + fmtQty(r.e.returned) : ''} · up to ${fmtQty(r.e.left)}`;
+          return `<div class="v19-di"><div class="row-main"><div class="row-t">${esc(r.name)}</div><div class="row-s" style="color:${f ? 'var(--bad,#b42318)' : 'var(--ok,#14653a)'}">${esc(note)}</div><div class="row-s">× ${fmt(r.price)}</div></div>
+            <div class="qty v19-q"><button type="button" data-gq="-1" data-i="${i}" aria-label="Less">−</button><input data-gi="${i}" type="text" inputmode="decimal" value="${fmtQty(r.q)}" aria-label="Quantity" /><button type="button" data-gq="1" data-i="${i}" aria-label="More">+</button></div></div>`;
+        }).join('') : '<div class="empty" style="margin:6px 0">Scan the goods he brought back.</div>';
+        upd();
+      };
+      const upd = () => {
+        $('v22RgV').textContent = fmt(total());
+        $('v22RgDL').textContent = `${why.short} deduction ${pct()}%`;
+        $('v22RgD').textContent = (ded() ? '− ' : '') + fmt(ded());
+        $('v22RgTL').textContent = mode === 'cash' ? 'Cash to give back' : mode === 'khata' ? 'Credit to Khata' : 'Off the next bill';
+        $('v22RgT').textContent = fmt(round2(total() - ded()));
+      };
+      const take = code => {
+        code = String(code || '').trim();
+        if (!code) return;
+        const m = v22MatchCode(code, map);
+        if (m) { add(m.name, m.e); draw(); return; }
+        const q = cleanName(code).toLowerCase();
+        const hit = [...map.values()].find(e => e.name.toLowerCase() === q) || [...map.values()].find(e => e.name.toLowerCase().includes(q));
+        if (hit) { add(hit.name, hit); draw(); return; }
+        toast('Not found: ' + code);
+      };
+      const inp = $('v22RgIn');
+      setTimeout(() => inp.focus(), 80);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); take(inp.value); inp.value = ''; } });
+      $('v22RgCam').onclick = () => openScanner({ title: 'Return scan', onCode: (code, api) => { take(code); if (api && api.status) api.status('✓ ' + esc(code) + ' · scan the next one'); } });
+      $('v22RgHis').onclick = () => {
+        const box = $('v22RgPick');
+        if (box.innerHTML) { box.innerHTML = ''; return; }
+        box.innerHTML = `<div class="chips" style="flex-wrap:wrap;margin-bottom:8px">${[...map.values()].map((e, i) => `<button type="button" class="chip" data-his="${i}">${esc(e.name)} · ${fmtQty(e.left)}</button>`).join('') || '<span class="muted">Nothing bought in this period.</span>'}</div>`;
+      };
+      const setQ = (i, v) => { const r = rows[i]; r.q = Math.max(0, round2(v)); if (!r.q) rows.splice(i, 1); draw(); };
+      $('mBody').addEventListener('click', e => {
+        const h = e.target.closest('[data-his]'); if (h) { const en = [...map.values()][+h.dataset.his]; add(en.name, en); return draw(); }
+        const b = e.target.closest('[data-gq]'); if (b) return setQ(+b.dataset.i, rows[+b.dataset.i].q + num(b.dataset.gq));
+        const ru = e.target.closest('[data-rule]'); if (ru) { rule = ru.dataset.rule; $('v22RgRule').querySelectorAll('[data-rule]').forEach(x => x.classList.toggle('on', x === ru)); return draw(); }
+        const w = e.target.closest('[data-why]'); if (w) { why = V21_REASONS.find(r => r.k === w.dataset.why); return paintWhy(); }
+        const m = e.target.closest('[data-m]'); if (m && m.closest('#v22RgM')) { mode = m.dataset.m; $('v22RgM').querySelectorAll('[data-m]').forEach(x => x.classList.toggle('on', x === m)); upd(); }
+      });
+      $('mBody').addEventListener('change', e => { const x = e.target.closest('[data-gi]'); if (x) setQ(+x.dataset.gi, num(x.value)); });
+      const paintWhy = () => { $('v22RgWhy').querySelectorAll('[data-why]').forEach(b => b.classList.toggle('on', b.dataset.why === why.k)); restock = why.stock; $('v22RgS').checked = restock; upd(); };
+      $('v22RgS').onchange = e => { restock = e.target.checked; };
+      $('v22RgNo').onclick = back || closeModal;
+      const commit = () => {
+        const pick = rows.filter(r => r.q > 0);
+        if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
+        const b = S.current, cut = ded(), refund = round2(total() - cut);
+        let firstNo = 0;
+        b.customerId = c.id;
+        b.mode = 'SCRAP';
+        pick.forEach(r => {
+          let need = r.q;
+          const buys = r.e ? r.e.buys : [];
+          buys.forEach(bu => {
+            const room = Math.max(0, round2(bu.qty - bu.back));
+            const q = Math.min(room, need);
+            if (q <= 0) return;
+            need = round2(need - q); bu.back = round2(bu.back + q); firstNo = firstNo || bu.no;
+            b.items.push({ id: uid(), name: `${r.name} (return #${bu.no}${restock ? '' : ' · not to stock'})`, rate: r.price, qty: q, type: 'SCRAP' });
+          });
+          if (need > 0) {
+            const no = buys.length ? buys[0].no : 0;
+            firstNo = firstNo || no;
+            b.items.push({ id: uid(), name: `${r.name} (return #${no}${restock ? '' : ' · not to stock'})`, rate: r.price, qty: need, type: 'SCRAP' });
+          }
+        });
+        if (cut > 0) b.items.push({ id: uid(), name: `Return deduction ${pct()}% · ${why.short} (bill #${firstNo})`, rate: cut, qty: 1, type: 'SALE' });
+        b.payNote = `Return of goods · ${why.short}`;
+        b.paid = mode === 'khata' ? 0 : mode === 'cash' ? refund : null;
+        save(); closeModal(); render();
+        if (mode === 'swap') { b.mode = 'SALE'; save(); render(); return toast('Return added — now add the new items and Finalize'); }
+        if (mode === 'khata') return confirmDialog('Save return to Khata?', `${esc(c.name)} gets ${fmt(refund)} off the Khata${cut ? ` (${fmt(cut)} ${why.short.toLowerCase()} deduction kept)` : ''}.`, 'Save return', () => completeBill(), 'indigo');
+        finalizeBill();
+      };
+      $('v22RgOk').onclick = () => {
+        const pick = rows.filter(r => r.q > 0);
+        if (!pick.length) return toast('Scan what comes back first');
+        const bad = pick.filter(flag);
+        if (bad.length && R.pin !== false) return v22AskOwner(`${bad.length} item${bad.length > 1 ? 's are' : ' is'} more than he bought, or not bought from you. Enter the owner PIN to allow.`, commit);
+        commit();
+      };
+      paintWhy(); draw();
+    }
+  });
+}
+function v22ReturnRules(back) {
+  const R = v22RetRule();
+  const dayOpts = [[30, '1 month'], [90, '3 months'], [180, '6 months'], [365, '1 year']];
+  openModal({
+    title: '↩ Return rules',
+    back,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">For named customers who bring goods back without the bill. Walking customers keep the bill-by-bill Sale return.</p>
+      <div class="field"><label>GOODS CAN COME BACK WITHIN</label><div class="chips" id="v22RrD">${dayOpts.map(([d, l]) => `<button type="button" class="chip ${num(R.days) === d ? 'on' : ''}" data-d="${d}">${l}</button>`).join('')}</div>
+        <input id="v22RrN" type="text" inputmode="numeric" maxlength="4" value="${esc(String(R.days))}" style="margin-top:8px" aria-label="Days" /><div class="hint">Days. A customer can have his own period in his profile.</div></div>
+      <div class="field"><label>PRICE FOR RETURNED GOODS (DEFAULT)</label><div class="v22-rad" id="v22RrP">${V22_PRICE_RULES.map(([k, l]) => `<label class="sw-row"><input type="radio" name="v22rp" value="${k}" ${R.price === k ? 'checked' : ''} /> <span>${esc(l)}</span></label>`).join('')}</div><div class="hint">You can still change it on each return.</div></div>
+      <label class="sw-row"><input type="checkbox" id="v22RrPin" ${R.pin !== false ? 'checked' : ''} /> <span>More than he bought / not bought from us: needs owner PIN</span></label>`,
+    footer: `<button class="btn grow" id="v22RrNo">Cancel</button><button class="btn grow primary" id="v22RrOk">Save</button>`,
+    onMount: () => {
+      $('v22RrD').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; $('v22RrN').value = b.dataset.d; $('v22RrD').querySelectorAll('[data-d]').forEach(x => x.classList.toggle('on', x === b)); });
+      $('v22RrNo').onclick = back || closeModal;
+      $('v22RrOk').onclick = () => {
+        const d = Math.round(num($('v22RrN').value));
+        if (d < 1 || d > 3650) return toast('Days: 1 to 3650');
+        const p = (document.querySelector('[name="v22rp"]:checked') || {}).value || 'low';
+        S.retRule = { days: d, price: p, pin: $('v22RrPin').checked }; save(); toast('Return rules saved');
+        (back || closeModal)();
+      };
+    }
+  });
+}
+/** Customer form: his own return period (optional). */
+function v22CustRetDays(id) {
+  const c = getCustomer(id);
+  if (!$('fName') || !$('fSave') || $('v22RetD')) return;
+  const box = document.createElement('div');
+  box.className = 'field'; box.id = 'v22RetD';
+  box.innerHTML = `<label>RETURN PERIOD FOR THIS CUSTOMER (DAYS, OPTIONAL)</label><input id="v22RetDIn" type="text" inputmode="numeric" maxlength="4" autocomplete="off" value="${c && num(c.retDays) > 0 ? esc(String(c.retDays)) : ''}" placeholder="${esc(String(v22RetRule().days))} (shop rule)" />`;
+  const after = $('v21CPin') || $('v21Ded') || $('fPlBox') || $('fPhone').closest('.field');
+  after.after(box);
+  const isV = () => { const on = document.querySelector('#fKind [data-kind].on'); return on ? on.dataset.kind === 'VENDOR' : !!(c && isVendor(c)); };
+  const vis = () => { box.style.display = isV() ? 'none' : ''; };
+  vis();
+  if ($('fKind')) $('fKind').addEventListener('click', () => setTimeout(vis, 0));
+  $('fSave').parentElement.addEventListener('click', e => {
+    if (!e.target.closest('#fSave')) return;
+    const d = Math.round(num($('v22RetDIn').value)), t0 = Date.now(), name = cleanName($('fName').value), vendor = isV();
+    setTimeout(() => {
+      const x = c ? getCustomer(c.id) : S.customers.filter(y => sameText(y.name, name) && num(y.createdAt) >= t0).pop();
+      if (!x) return;
+      if (!vendor && d > 0 && d <= 3650) x.retDays = d; else delete x.retDays;
+      save();
+    }, 0);
+  }, true);
+}
+
+/* ---------------------------------------------------------------- a report modal: screen + Wi-Fi / BT / Print / Share */
+function v22Report({ title, head, back, chips, chipAttr, onChip, body, secs, foot }) {
+  openModal({
+    title, back,
+    body: `${chips || ''}${body}`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v22RpW')}${btPrintButtonHTML('v22RpB')}<button class="btn f2" id="v22RpP">🖨 Print / PDF</button><button class="btn f2 wa" id="v22RpS">💬 Share</button>`,
+    onMount: () => {
+      if (chipAttr) $('mBody').addEventListener('click', e => { const r = e.target.closest(`[data-${chipAttr}]`); if (r) onChip(r.dataset[chipAttr]); });
+      $('v22RpP').onclick = () => printHTML(`<div class="inv rep-print"><div class="rep-head"><b>${esc(head)}</b></div>${secs.map(s => `<table class="rep-t items"><tr><th colspan="2">${esc(s.t)}</th></tr>${s.rows.map(r => `<tr${r[2] ? ' class="tot"' : ''}><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`).join('')}${foot ? `<div style="font-size:11px;margin-top:6px">${esc(foot)}</div>` : ''}</div>`);
+      $('v22RpS').onclick = () => {
+        const txt = [`*${head}*`, ...secs.map(s => [``, `*${s.t}*`, ...s.rows.map(r => `${r[0]}: ${r[1]}`)].join('\n')), foot ? '\n' + foot : ''].join('\n');
+        if (navigator.share) navigator.share({ text: txt }).catch(() => {}); else openWhatsApp('', txt);
+      };
+      wireDirectPrint('v22RpW', 'v22RpB', title, o => {
+        const d = escposDoc(o);
+        d.header(String(title).replace(/[^\x20-\x7e]/g, '').trim().toUpperCase() || 'REPORT');
+        d.wrap(head.replace(/[^\x20-\x7e]/g, '')); d.wrap('Printed: ' + fmtDate(Date.now())); d.rule('=');
+        secs.forEach(s => { d.bold(true); d.wrap(s.t); d.bold(false); s.rows.forEach(r => { if (r[2]) d.bold(true); d.sum(String(r[0]), String(r[1])); if (r[2]) d.bold(false); }); d.rule(); });
+        d.raw(0x1b, 0x64, 4); if (!o || o.cut !== false) d.raw(0x1d, 0x56, 0x42, 0);
+        return new Uint8Array(d.bytes);
+      });
+    }
+  });
+}
+const v22Rows = (secT, rows) => `<div class="sec-title">${esc(secT)}</div>${rows.length ? rows.map(r => `<div class="v19-ln${r[2] ? ' tot' : ''}"><span>${esc(r[0])}</span><b class="${r[3] || ''}">${esc(r[1])}</b></div>`).join('') : '<div class="empty" style="margin:4px 0">Nothing in this period.</div>'}`;
+
+/* ---------------------------------------------------------------- owner report */
+function v22OwnerData(from, to) {
+  const R = reportData(from, to), K = v21KhataData(from, to), D = v21DedData(from, to);
+  const meth = new Map(), ret = new Map(), brk = new Map();
+  S.history.forEach(r => {
+    if (r.date < from || r.date >= to) return;
+    if (num(r.cash) > 0) { const k = r.method || 'Cash'; meth.set(k, round2((meth.get(k) || 0) + num(r.cash))); }
+    (r.items || []).forEach(it => {
+      if (it.type !== 'SCRAP') return;
+      const m = V19_RET.exec(it.base || it.name || '');
+      if (!m) return;
+      const cn = r.customerName || 'Walking Customer', amt = v22LineTotal(it), q = round2(num(it.qty));
+      const g = ret.get(cn) || { name: cn, q: 0, amt: 0, brk: 0 }; g.q = round2(g.q + q); g.amt = round2(g.amt + amt); if (m[2]) g.brk = round2(g.brk + amt); ret.set(cn, g);
+      if (m[2]) {
+        const x = v22ProdOf(v19BaseName(it.base || it.name)), v = x && x.p.vendorId ? getVendor(x.p.vendorId) : null, vn = v ? v.name : 'No vendor';
+        const h = brk.get(vn) || { name: vn, q: 0, amt: 0 }; h.q = round2(h.q + q); h.amt = round2(h.amt + amt); brk.set(vn, h);
+      }
+    });
+  });
+  const dedBy = new Map(D.list.map(x => [x.name, 0]));
+  D.list.forEach(x => dedBy.set(x.name, round2(dedBy.get(x.name) + x.amt)));
+  return { R, K, D, meth, ret, brk, dedBy };
+}
+function openOwnerReport(back) {
+  const self = () => openOwnerReport(back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const O = v22OwnerData(from, to), rl = v21RangeLabel();
+  const head = `${S.shopName || 'SWIFTBILL POS'} — Owner report · ${rl}`;
+  const owe = O.K.rows.filter(r => num(r.c.balance) > 0.005).sort((a, b) => num(b.c.balance) - num(a.c.balance));
+  const secs = [
+    { t: 'SALES', rows: [['Bills', String(O.R.bills)], ['Sales', fmt(O.R.net), 1], ['Credit given', fmt(O.R.credit)], ['Khata received', fmt(O.K.got)]] },
+    { t: 'MONEY IN BY ACCOUNT', rows: [...O.meth.entries()].map(([k, v]) => [k, fmt(v)]) },
+    { t: 'KHATA · WHO OWES NOW', rows: owe.map(r => [r.c.name, fmt(num(r.c.balance))]).concat(owe.length ? [['Total out on Khata', fmt(O.K.out), 1]] : []) },
+    { t: 'RETURNS & BREAKAGE · FROM WHOM', rows: [...O.ret.values()].sort((a, b) => b.amt - a.amt).map(g => [`${g.name} · ${fmtQty(g.q)} pcs${g.brk ? ' · breakage ' + fmt(g.brk) : ''}`, `${fmt(g.amt)}${O.dedBy.get(g.name) ? ' · cut ' + fmt(O.dedBy.get(g.name)) : ''}`]) },
+    { t: 'DAMAGED GOODS FOR VENDORS', rows: [...O.brk.values()].sort((a, b) => b.amt - a.amt).map(h => [`${h.name} · ${fmtQty(h.q)} pcs`, fmt(h.amt)]) }
+  ];
+  v22Report({
+    title: '📊 Owner report', head, back,
+    chips: v21RangeChips('or'), chipAttr: 'or', onChip: id => { repView.id = id; self(); },
+    body: secs.map(s => v22Rows(s.t, s.rows.map(r => [r[0], r[1], r[2], s.t.startsWith('KHATA') && !r[2] ? 'bad' : '']))).join(''),
+    secs
+  });
+}
+
+/* ---------------------------------------------------------------- rate list PDF */
+const v22RL = { pl: '', cid: '', cats: null, carton: true, stock: false, code: false, owner: '' };
+function v22CartonOpt(p) {
+  if (typeof vtOf !== 'function' || vtOf(p) !== 'units') return null;
+  const opts = v18Opts(p).filter(x => x.label && num(x.q) > 1);
+  return opts.length ? opts.reduce((a, b) => (num(b.q) > num(a.q) ? b : a)) : null;
+}
+function v22RateListData() {
+  const c = v22RL.cid ? getCustomer(v22RL.cid) : null;
+  const plId = c ? (c.priceListId || '') : v22RL.pl;
+  const cats = allCategories();
+  const want = v22RL.cats ? new Set(v22RL.cats) : null;
+  const groups = [];
+  const prods = S.products.filter(p => num(p.rate) > 0 && (p.type || 'SALE') !== 'SCRAP' && (typeof v22RLOwnerOk !== 'function' || v22RLOwnerOk(p)));
+  const add = (cat, list) => { if (list.length) groups.push({ cat, list: list.sort((a, b) => a.name.localeCompare(b.name)) }); };
+  cats.forEach(cat => { if (!want || want.has(cat)) add(cat, prods.filter(p => sameText(catOf(p), cat))); });
+  if (!want || want.has('')) add('', prods.filter(p => !catOf(p)));
+  let n = 0;
+  groups.forEach(g => { g.rows = g.list.map(p => {
+    const co = v22RL.carton ? v22CartonOpt(p) : null;
+    return { n: ++n, name: p.name, price: v21PriceFor(p, plId), carton: co ? v21PriceFor(p, plId, co) : 0, cq: co ? num(co.q) : 0, unit: co ? co.unit : '',
+      stock: v22RL.stock && isTracked(p) ? (p.stock > 0 ? 'Yes' : 'No') : '', code: v22RL.code ? (p.barcode || '') : '' };
+  }); });
+  const pl = plById(plId);
+  return { c, pl, plId, groups, count: n, who: c ? c.name : (pl ? pl.name : 'Retail') };
+}
+function v22RateListHTML(D) {
+  const cols = [v22RL.carton, v22RL.stock, v22RL.code];
+  return `<div class="v22-rl"><div class="v22-rl-h"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b><div>Rate list${D.c ? ' for <b>' + esc(D.c.name) + '</b>' : ' · ' + esc(D.who)} · ${esc(fmtDate(Date.now(), false))}</div>${shopPhones().length ? `<div>${esc(shopPhones().map(p => p.n).join(' · '))}</div>` : ''}</div>
+    ${D.groups.map(g => `<div class="v22-rl-c">${esc(g.cat || 'Other items')}</div><table class="v22-rl-t"><tr><th>#</th><th>Item</th><th>Piece</th>${cols[0] ? '<th>Carton</th>' : ''}${cols[1] ? '<th>Stock</th>' : ''}${cols[2] ? '<th>Barcode</th>' : ''}</tr>
+      ${g.rows.map(r => `<tr><td>${r.n}</td><td>${esc(r.name)}</td><td>${esc(plain(r.price))}</td>${cols[0] ? `<td>${r.carton ? esc(plain(r.carton)) + `<small> ×${fmtQty(r.cq)}</small>` : '—'}</td>` : ''}${cols[1] ? `<td>${esc(r.stock)}</td>` : ''}${cols[2] ? `<td>${esc(r.code)}</td>` : ''}</tr>`).join('')}</table>`).join('')}
+    <div class="v22-rl-f">Rates valid on the date above · ${D.count} items</div></div>`;
+}
+function openRateList(back, preset) {
+  if (preset) Object.assign(v22RL, preset);
+  const self = () => openRateList(back);
+  const cats = allCategories();
+  const named = S.customers.filter(c => !isVendor(c)).sort((a, b) => a.name.localeCompare(b.name));
+  const D = v22RateListData();
+  const on = k => (v22RL.cats ? v22RL.cats.includes(k) : true);
+  openModal({
+    title: '📄 Rate list',
+    back,
+    body: `<div class="field"><label>WHOSE RATES</label><div class="chips" id="v22RlPl"><button type="button" class="chip ${!v22RL.cid && !v22RL.pl ? 'on' : ''}" data-pl="">Retail</button>${(S.priceLists || []).map(l => `<button type="button" class="chip ${!v22RL.cid && v22RL.pl === l.id ? 'on' : ''}" data-pl="${esc(l.id)}">${esc(l.name)}</button>`).join('')}</div>
+        <select id="v22RlC" style="margin-top:8px"><option value="">— or pick a customer —</option>${named.map(c => `<option value="${esc(c.id)}" ${v22RL.cid === c.id ? 'selected' : ''}>${esc(c.name)}${plById(c.priceListId) ? ' · ' + esc(plById(c.priceListId).name) : ''}</option>`).join('')}</select></div>
+      ${typeof v22RLOwnerChips === 'function' ? v22RLOwnerChips() : ''}
+      <div class="field"><label>CATEGORIES</label><div class="chips" id="v22RlCat" style="flex-wrap:wrap">${cats.map(k => `<button type="button" class="chip ${on(k) ? 'on' : ''}" data-cat="${esc(k)}">${esc(k)}</button>`).join('')}<button type="button" class="chip ${on('') ? 'on' : ''}" data-cat="">Other</button></div></div>
+      <label class="sw-row"><input type="checkbox" id="v22RlCa" ${v22RL.carton ? 'checked' : ''} /> <span>Carton / pack price</span></label>
+      <label class="sw-row"><input type="checkbox" id="v22RlSt" ${v22RL.stock ? 'checked' : ''} /> <span>In stock yes / no</span></label>
+      <label class="sw-row"><input type="checkbox" id="v22RlBc" ${v22RL.code ? 'checked' : ''} /> <span>Barcode number</span></label>
+      <div class="sec-title">PREVIEW · ${D.count} ITEMS</div><div class="v22-rl-prev">${v22RateListHTML(D)}</div>`,
+    footerClass: 'wrap',
+    footer: `${wifiPrintButtonHTML('v22RlW')}${btPrintButtonHTML('v22RlB')}<button class="btn f2" id="v22RlP">🖨 Print</button><button class="btn f2 wa" id="v22RlS">📄 PDF / WhatsApp</button>`,
+    onMount: () => {
+      const body = $('mBody');
+      body.addEventListener('click', e => {
+        const p = e.target.closest('[data-pl]'); if (p && p.closest('#v22RlPl')) { v22RL.pl = p.dataset.pl; v22RL.cid = ''; return self(); }
+        const k = e.target.closest('[data-cat]'); if (k) { const all = cats.concat(['']); let cur = v22RL.cats ? v22RL.cats.slice() : all.slice(); cur = cur.includes(k.dataset.cat) ? cur.filter(x => x !== k.dataset.cat) : cur.concat([k.dataset.cat]); v22RL.cats = cur.length === all.length ? null : cur; return self(); }
+        const o = e.target.closest('[data-rlo]'); if (o) { v22RL.owner = o.dataset.rlo; return self(); }
+      });
+      $('v22RlC').onchange = e => { v22RL.cid = e.target.value; self(); };
+      $('v22RlCa').onchange = e => { v22RL.carton = e.target.checked; self(); };
+      $('v22RlSt').onchange = e => { v22RL.stock = e.target.checked; self(); };
+      $('v22RlBc').onchange = e => { v22RL.code = e.target.checked; self(); };
+      const name = () => `Rate-list-${String(D.who).replace(/[^\w-]+/g, '_')}.pdf`;
+      $('v22RlP').onclick = () => printHTML(v22RateListHTML(v22RateListData()));
+      $('v22RlS').onclick = ev => {
+        const X = v22RateListData();
+        v22SharePdf(`<div class="v22-a4w">${v22RateListHTML(X)}</div>`, name(), `${S.shopName || ''} rate list${X.c ? ' for ' + X.c.name : ''}`, ev.currentTarget);
+      };
+      wireDirectPrint('v22RlW', 'v22RlB', 'Rate list', o => {
+        const X = v22RateListData(), d = escposDoc(o);
+        d.header('RATE LIST'); d.wrap(X.who); d.wrap(fmtDate(Date.now(), false)); d.rule('=');
+        X.groups.forEach(g => { d.bold(true); d.wrap(g.cat || 'Other items'); d.bold(false); g.rows.forEach(r => d.sum(`${r.n}. ${r.name}`, plain(r.price) + (r.carton ? ' / ' + plain(r.carton) : ''))); d.rule(); });
+        d.raw(0x1b, 0x64, 4); if (!o || o.cut !== false) d.raw(0x1d, 0x56, 0x42, 0);
+        return new Uint8Array(d.bytes);
+      });
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v22MoreBoot() {
+  const cf0 = openCustomerForm;
+  openCustomerForm = function (id) {
+    const r = cf0.apply(this, arguments);
+    try { v22CustRetDays(id); } catch (e) { console.error(e); }
+    return r;
+  };
+  // Khata (customer): Return goods · Rate list · Order link
+  const k0 = openKhata;
+  openKhata = function (id, onBack) {
+    const r = k0.apply(this, arguments);
+    try {
+      const c = getCustomer(id), ref = $('kCard') || $('kBook') || $('kStmt');
+      if (c && !isVendor(c) && ref && !$('kRetG')) {
+        const mk = (bid, txt, fn) => { const b = document.createElement('button'); b.className = 'btn sm'; b.id = bid; b.textContent = txt; b.onclick = fn; return b; };
+        const back = () => openKhata(id, onBack);
+        const box = [mk('kRetG', '↩ Return goods', () => v22ReturnGoods(id, back)), mk('kRate', '📄 Rate list', () => openRateList(back, { cid: id }))];
+        if (typeof v22OrderLinkFor === 'function') box.push(mk('kOrd', '🛒 Order link', () => v22OrderLinkFor(id, back)));
+        let at = ref;
+        box.forEach(b => { at.after(b); at = b; });
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // Reports: Owner report
+  const rp0 = openReports;
+  openReports = function () {
+    const r = rp0.apply(this, arguments);
+    try {
+      const x = $('v21RepX');
+      if (x && !$('v22OR')) {
+        x.insertAdjacentHTML('afterbegin', `<button type="button" class="btn" id="v22OR">📊 Owner report</button>`);
+        $('v22OR').onclick = () => openOwnerReport(openReports);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   2.1 · WHATSAPP ORDER LINK
+   · Owner sends a customer a link: his own catalog with his rates (no server —
+     the items travel inside the link).
+   · Customer taps items, − / +, and sends the order to the shop's WhatsApp.
+   · The message carries an order code: tap the link, or paste the message in
+     SwiftBill (side menu → Paste WhatsApp order) and the bill is made.
+   ===================================================================== */
+const v22OL = { cats: null, carton: true, hideOut: true, pin: false };
+function v22CatalogPayload(c) {
+  const plId = c.priceListId || '';
+  const cats = allCategories();
+  const want = v22OL.cats ? new Set(v22OL.cats) : null;
+  const ci = k => { const i = cats.findIndex(x => sameText(x, k)); return i < 0 ? -1 : i; };
+  const items = S.products
+    .filter(p => num(p.rate) > 0 && (p.type || 'SALE') !== 'SCRAP')
+    .filter(p => !want || want.has(catOf(p)))
+    .filter(p => !(v22OL.hideOut && isTracked(p) && p.stock <= 0))
+    .filter(p => typeof v22RLOwnerOk !== 'function' || v22RLOwnerOk(p, v22OL.owner))
+    .sort((a, b) => (ci(catOf(a)) - ci(catOf(b))) || a.name.localeCompare(b.name))
+    .map(p => {
+      const co = v22OL.carton ? v22CartonOpt(p) : null;
+      return [p.key, p.name, ci(catOf(p)), v21PriceFor(p, plId), co ? v21PriceFor(p, plId, co) : 0, co ? num(co.q) : 0, co ? co.unit : ''];
+    });
+  return {
+    v: 1, s: S.shopName || 'SWIFTBILL POS', w: normalizePhone(S.shopWhatsApp || waPhone() || ''), c: c.name, k: c.id, d: Date.now(),
+    pl: plById(plId) ? plById(plId).name : 'Retail', cats, it: items,
+    ph: v22OL.pin && c.pcPin ? (String(c.pcPin).startsWith('h:') ? c.pcPin : v22Hash(c.pcPin)) : ''
+  };
+}
+async function v22OrderLinkFor(cid, back) {
+  const c = getCustomer(cid);
+  if (!c || isVendor(c)) return toast('Pick a customer');
+  const cats = allCategories();
+  const on = k => (v22OL.cats ? v22OL.cats.includes(k) : true);
+  const self = () => v22OrderLinkFor(cid, back);
+  openModal({
+    title: '🛒 Order link',
+    back,
+    body: `<div class="v19-day" style="padding:8px 12px"><div class="row-t">${esc(c.name)}</div><div class="row-s">${plById(c.priceListId) ? esc(plById(c.priceListId).name) + ' rates' : 'Retail rates'}${c.phone ? ' · ' + esc(c.phone) : ''}</div></div>
+      ${typeof v22OLOwnerChips === 'function' ? v22OLOwnerChips() : ''}
+      <div class="field"><label>CATEGORIES IN THE CATALOG</label><div class="chips" id="v22OlCat" style="flex-wrap:wrap">${cats.map(k => `<button type="button" class="chip ${on(k) ? 'on' : ''}" data-cat="${esc(k)}">${esc(k)}</button>`).join('') || '<span class="muted">All items</span>'}</div></div>
+      <label class="sw-row"><input type="checkbox" id="v22OlCa" ${v22OL.carton ? 'checked' : ''} /> <span>Show carton price</span></label>
+      <label class="sw-row"><input type="checkbox" id="v22OlOut" ${v22OL.hideOut ? 'checked' : ''} /> <span>Hide out-of-stock items</span></label>
+      <label class="sw-row"><input type="checkbox" id="v22OlPin" ${v22OL.pin ? 'checked' : ''} ${c.pcPin ? '' : 'disabled'} /> <span>Ask his PIN to open${c.pcPin ? '' : ' (set a PIN on his card first)'}</span></label>
+      <div class="v22-box"><b>How it works</b><div>1 You send the link · 2 He opens it and taps items · 3 He presses Send order · 4 The order comes on your WhatsApp · 5 Tap its link, or paste it in SwiftBill (side menu → Paste WhatsApp order): the bill is made.</div></div>
+      <div class="hint">Rates are as of today. If you change rates, send a new link. ${(S.shopWhatsApp || waPhone()) ? 'Orders go to WhatsApp ' + esc(S.shopWhatsApp || waPhone()) + '.' : '<b>Add your shop WhatsApp number in Settings so orders can reach you.</b>'}</div>`,
+    footer: `<button class="btn grow" id="v22OlCopy">Copy link</button><button class="btn grow wa" id="v22OlGo">💬 Send link on WhatsApp</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const k = e.target.closest('[data-cat]'); if (k) { let cur = v22OL.cats ? v22OL.cats.slice() : cats.slice(); cur = cur.includes(k.dataset.cat) ? cur.filter(x => x !== k.dataset.cat) : cur.concat([k.dataset.cat]); v22OL.cats = cur.length === cats.length ? null : cur; return self(); }
+        const o = e.target.closest('[data-olo]'); if (o) { v22OL.owner = o.dataset.olo; return self(); }
+      });
+      $('v22OlCa').onchange = e => { v22OL.carton = e.target.checked; };
+      $('v22OlOut').onchange = e => { v22OL.hideOut = e.target.checked; };
+      $('v22OlPin').onchange = e => { v22OL.pin = e.target.checked; };
+      const make = async () => {
+        const base = invoiceBaseURL(false);
+        if (!base) { needPublicURL(); return null; }
+        const pay = v22CatalogPayload(c);
+        if (!pay.it.length) { toast('No items to show'); return null; }
+        const link = base + '#ord=' + await encodeInvoice(pay);
+        c.orderLinkAt = Date.now(); save();
+        if (link.length > 60000) toast('The catalog is very big — choose fewer categories if the link does not open');
+        return { link, n: pay.it.length };
+      };
+      $('v22OlGo').onclick = async () => {
+        const r = await make(); if (!r) return;
+        openWhatsApp(c.phone || '', `Assalam o Alaikum ${c.name},\n${S.shopName || ''} — order from our latest rates (${r.n} items):\n${r.link}\n\nTap the link, choose items, then press "Send order".`);
+      };
+      $('v22OlCopy').onclick = async () => {
+        const r = await make(); if (!r) return;
+        try { await navigator.clipboard.writeText(r.link); toast('Link copied'); } catch (e) { showLinkText ? showLinkText(r.link) : toast('Could not copy'); }
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- customer side: the catalog page */
+async function v22BootCatalog() {
+  CLIENT_MODE = true;
+  document.body.classList.add('client');
+  $('app').classList.add('hidden');
+  const cv = $('clientView');
+  cv.classList.remove('hidden');
+  let P;
+  try {
+    const raw = location.hash.slice(5);
+    let token = raw; try { token = decodeURIComponent(raw); } catch (e) { /* keep */ }
+    P = await decodeInvoice(token);
+    if (!P || !Array.isArray(P.it)) throw new Error('format');
+  } catch (e) {
+    cv.innerHTML = clientMessage('⚠️', 'Invalid order link', 'This link is damaged or incomplete. Ask the shop to send it again.');
+    return;
+  }
+  const show = () => v22Catalog(P, cv);
+  if (P.ph) {
+    cv.innerHTML = `<div class="v22-cat"><div class="v22-cat-h"><b>🛒 ${esc(P.s)}</b><small>${esc(P.c)}</small></div>
+      <div style="padding:24px;text-align:center"><div style="font-size:15px;margin-bottom:10px">Enter your PIN</div><input id="v22CatPin" type="password" inputmode="numeric" maxlength="8" style="font-size:26px;text-align:center;letter-spacing:.3em;width:180px" />
+      <div style="margin-top:12px"><button type="button" class="v22-cat-go" id="v22CatPinOk">Open</button></div></div></div>`;
+    const go = () => { if (v22PinOk(P.ph, $('v22CatPin').value)) show(); else { $('v22CatPin').value = ''; alert('Wrong PIN'); } };
+    $('v22CatPinOk').onclick = go;
+    $('v22CatPin').addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    return;
+  }
+  show();
+}
+function v22Catalog(P, cv) {
+  const q = new Map(), qc = new Map();
+  let cat = -1, find = '';
+  const money = n => 'Rs ' + round2(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+  const tot = () => {
+    let t = 0, n = 0, k = 0;
+    P.it.forEach(it => { const a = q.get(it[0]) || 0, b = qc.get(it[0]) || 0; if (a || b) k++; t += a * it[3] + b * it[4]; n += a + b * (it[5] || 0); });
+    return { t: round2(t), n, k };
+  };
+  const step = (key, map, v) => `<div class="v22-st"><button type="button" data-k="${esc(key)}" data-m="${map}" data-d="-1">−</button><b>${v}</b><button type="button" data-k="${esc(key)}" data-m="${map}" data-d="1">+</button></div>`;
+  const draw = () => {
+    const list = P.it.filter(it => (cat === -1 || (cat === -2 ? it[2] < 0 : it[2] === cat)) && (!find || it[1].toLowerCase().includes(find)));
+    $('v22CatL').innerHTML = list.map(it => `<div class="v22-ci"><div class="v22-ci-m"><b>${esc(it[1])}</b><small>${money(it[3])}${it[4] ? ` · ${esc(it[6] || 'carton')} ×${it[5]} ${money(it[4])}` : ''}</small></div>
+      <div class="v22-ci-q">${it[4] ? '<span class="v22-ci-u">Piece</span>' : ''}${step(it[0], 'p', q.get(it[0]) || 0)}${it[4] ? `<span class="v22-ci-u">${esc(it[6] || 'Carton')}</span>${step(it[0], 'c', qc.get(it[0]) || 0)}` : ''}</div></div>`).join('') || '<div style="padding:20px;text-align:center;color:#667">No items</div>';
+    const T = tot();
+    $('v22CatT').innerHTML = `<div><b>${money(T.t)}</b><small>${T.k} item${T.k === 1 ? '' : 's'}</small></div><span>Send order on WhatsApp ›</span>`;
+  };
+  cv.innerHTML = `<div class="v22-cat"><div class="v22-cat-h"><b>🛒 ${esc(P.s)}</b><small>${esc(P.c)} · ${esc(P.pl)} rates · ${esc(new Date(P.d).toLocaleDateString())}</small></div>
+    <div class="v22-cat-b"><input id="v22CatQ" type="search" placeholder="🔍 Search items…" />
+    <div class="v22-cat-c" id="v22CatC"><button type="button" class="on" data-c="-1">All</button>${P.cats.map((c, i) => P.it.some(it => it[2] === i) ? `<button type="button" data-c="${i}">${esc(c)}</button>` : '').join('')}${P.it.some(it => it[2] < 0) ? '<button type="button" data-c="-2">Other</button>' : ''}</div>
+    <div id="v22CatL"></div></div>
+    <button type="button" class="v22-cat-t" id="v22CatT"></button></div>`;
+  $('v22CatQ').addEventListener('input', e => { find = String(e.target.value || '').trim().toLowerCase(); draw(); });
+  $('v22CatC').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; cat = +b.dataset.c; $('v22CatC').querySelectorAll('[data-c]').forEach(x => x.classList.toggle('on', x === b)); draw(); });
+  $('v22CatL').addEventListener('click', e => {
+    const b = e.target.closest('[data-k]'); if (!b) return;
+    const map = b.dataset.m === 'c' ? qc : q, k = b.dataset.k, v = Math.max(0, (map.get(k) || 0) + num(b.dataset.d));
+    if (v) map.set(k, v); else map.delete(k);
+    draw();
+  });
+  $('v22CatT').onclick = async () => {
+    const T = tot();
+    if (!T.k) return alert('Choose items first');
+    const lines = [], code = [];
+    P.it.forEach(it => {
+      const a = q.get(it[0]) || 0, b = qc.get(it[0]) || 0;
+      if (a) { lines.push(`${it[1]} × ${a} = ${money(a * it[3])}`); code.push([it[0], a, 0, it[3]]); }
+      if (b) { lines.push(`${it[1]} · ${it[6] || 'carton'} × ${b} = ${money(b * it[4])}`); code.push([it[0], b, 1, it[4]]); }
+    });
+    const tok = await encodeInvoice({ v: 1, k: P.k, c: P.c, d: P.d, l: code });
+    const base = location.href.split('#')[0];
+    const txt = [`🛒 *Order · ${P.c}*`, ...lines, `*Total ${money(T.t)}*`, '', `Open in SwiftBill: ${base}#obill=${tok}`].join('\n');
+    location.href = `https://wa.me/${P.w || ''}?text=${encodeURIComponent(txt)}`;
+  };
+  if (P.it.every(it => it[2] < 0)) $('v22CatC').style.display = 'none';
+  draw();
+}
+
+/* ---------------------------------------------------------------- shop side: order → bill */
+async function v22LoadOrderToken(token) {
+  let O;
+  try { O = await decodeInvoice(token); if (!O || !Array.isArray(O.l)) throw new Error('format'); }
+  catch (e) { return toast('This order code is damaged — ask the customer to send it again'); }
+  const c = getCustomer(O.k) || S.customers.find(x => !isVendor(x) && sameText(x.name, O.c));
+  const lines = O.l.map(([key, qty, ct, rate]) => ({ p: S.products.find(p => p.key === key), key, qty: num(qty), ct: !!ct, rate: num(rate) }));
+  const miss = lines.filter(l => !l.p);
+  confirmDialog(`Order from ${esc(O.c)}`,
+    `${lines.length} line${lines.length === 1 ? '' : 's'} · made ${esc(fmtDate(O.d))}${c ? '' : '<br><b>Customer not found — the bill opens for a walking customer.</b>'}${miss.length ? `<br>${miss.length} item(s) not found and skipped.` : ''}<br>The bill opens with today's rates — check it, then Finalize.`,
+    'Open the bill', () => {
+      if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
+      if (c) pickCustomer(c.id);
+      let changed = 0;
+      lines.forEach(l => {
+        if (!l.p) return;
+        if (l.ct) {
+          const o = v22CartonOpt(l.p);
+          if (o) { v18AddLine(l.p, o, l.qty); const nr = v21Rate(round2(num(o.rate)), plById(S.current.priceListId), l.p, o); if (Math.abs(nr - l.rate) > 0.005) changed++; return; }
+        }
+        addProductToBill(l.p);
+        const line = S.current.items.filter(it => it.type === 'SALE' && sameText(it.name, l.p.name)).pop();
+        if (line) { line.qty = round2(num(line.qty) + l.qty - 1); if (Math.abs(num(line.rate) - l.rate) > 0.005) changed++; }
+      });
+      S.current.payNote = `WhatsApp order · ${O.c}`;
+      save(); render();
+      toast(changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize');
+    }, 'indigo');
+}
+function v22PasteOrder() {
+  openModal({
+    title: '📥 Paste WhatsApp order',
+    body: `<p class="muted" style="font-size:13px;margin:0 0 8px">In WhatsApp, long-press the customer's order message → Copy. Then paste it here.</p>
+      <textarea id="v22PoT" rows="6" style="width:100%" placeholder="Paste the order message…"></textarea>`,
+    footer: `<button class="btn grow" id="v22PoNo">Cancel</button><button class="btn grow primary" id="v22PoOk">Make the bill</button>`,
+    onMount: () => {
+      const t = $('v22PoT');
+      setTimeout(() => t.focus(), 60);
+      if (navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(x => { if (x && /#obill=/.test(x) && !t.value) t.value = x; }).catch(() => {});
+      $('v22PoNo').onclick = closeModal;
+      $('v22PoOk').onclick = () => {
+        const m = /#obill=([jz][A-Za-z0-9_-]+\.[0-9a-z]+)/.exec(t.value || '');
+        if (!m) return toast('No order code found in this text');
+        closeModal(); v22LoadOrderToken(m[1]);
+      };
+    }
+  });
+}
+function v22OrderBoot() {
+  if (CLIENT_MODE) return;
+  const h = location.hash || '';
+  if (h.startsWith('#obill=')) {
+    const raw = h.slice(7);
+    let token = raw; try { token = decodeURIComponent(raw); } catch (e) { /* keep */ }
+    try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* ignore */ }
+    setTimeout(() => v22LoadOrderToken(token), 900);
+  }
+  if (typeof v21DrawDrawer === 'function') {
+    const dd0 = v21DrawDrawer;
+    v21DrawDrawer = function () {
+      const r = dd0.apply(this, arguments);
+      const at = $('v22DwClear');
+      if (at && !$('v22DwOrder')) at.insertAdjacentHTML('afterend', `<button type="button" class="v21-row" id="v22DwOrder" data-v22="order"><span>📥 Paste WhatsApp order</span></button>`);
+      return r;
+    };
+  }
+}
+/* =====================================================================
+   2.1 · STAFF PHONES (PRICE CHECK + CALCULATOR ONLY)
+   · Main tablet makes a "price-check file": items, barcodes, rates (price lists
+     worked out), customer cards with locked PINs. No cost, khata, bills,
+     vendors or workers.
+   · On a staff phone, loading the file wipes everything else: the app then
+     only shows Price check and Calculator bill. Bills made there stay on that
+     phone and touch no stock or khata. Only the owner PIN removes staff mode.
+   ===================================================================== */
+const v22Staff = () => !!(S.staff && S.staff.on);
+function v22StaffPayload() {
+  const lists = S.priceLists || [];
+  const products = S.products.filter(p => (p.type || 'SALE') !== 'SCRAP').map(p => {
+    const x = JSON.parse(JSON.stringify(p));
+    const plf = {};
+    lists.forEach(l => { if (v21IsCost(l)) plf[l.id] = v21PriceFor(p, l.id); });
+    if (Object.keys(plf).length) x.plf = plf;
+    ['cost', 'vendorId', 'uses', 'minStock', 'demo', 'lots', 'expiry', 'owner', 'ptRate', 'notes'].forEach(k => { delete x[k]; });
+    if (!(S.pcMode && S.pcMode.stock === false) && isTracked(p)) x.stock = p.stock > 0 ? 1 : 0; else delete x.stock;
+    return x;
+  });
+  const customers = S.customers.filter(c => !isVendor(c) && c.card).map(c => {
+    const o = { id: c.id, name: c.name, card: c.card, kind: c.kind };
+    if (c.priceListId) o.priceListId = c.priceListId;
+    if (c.pcPin) o.pcPin = String(c.pcPin).startsWith('h:') ? c.pcPin : v22Hash(c.pcPin);
+    return o;
+  });
+  return {
+    swiftbillStaff: 1, at: Date.now(), shopName: S.shopName, shopPhones: S.shopPhones || [],
+    products, priceLists: lists.map(l => ({ id: l.id, name: l.name, pct: l.pct, basis: l.basis })),
+    categories: S.categories || [], customers,
+    pcMode: Object.assign({}, S.pcMode || {}, { on: false }), ownerPin: S.ownerPin ? (String(S.ownerPin).startsWith('h:') ? S.ownerPin : v22Hash(S.ownerPin)) : ''
+  };
+}
+function v22StaffFileOpen(back) {
+  openModal({
+    title: '📲 Staff phone file',
+    back,
+    body: `<p class="muted" style="font-size:13px;margin:0 0 10px">Make a file for staff phones: they show prices when a barcode is scanned, and make bills only with the calculator.</p>
+      <div class="v22-box"><b>✓ Goes in the file</b><div>Item names, barcodes, retail rate, other price lists (worked out), stock yes / no ${S.pcMode && S.pcMode.stock === false ? '(off)' : ''}, customer cards with their PIN locked (unreadable)</div></div>
+      <div class="v22-box"><b>✗ Never goes</b><div>Cost price, profit, lots, khata, bills, reports, vendors, workers</div></div>
+      <div class="hint">On the staff phone: install SwiftBill → on the first screen tap <b>Staff phone: load price-check file</b> (or Settings → Staff phone file → Load). Set the price check screen (Price check mode) on this tablet first — the staff phone uses the same settings. ${v22HasOwnerPin() ? '' : '<b>Set an Owner PIN first — it is needed to remove staff mode.</b>'}</div>
+      <div class="hint">After you change rates, send a new file.${S.staffFileAt ? ' Last file: ' + esc(fmtDate(S.staffFileAt)) + '.' : ''}</div>`,
+    footerClass: 'wrap',
+    footer: `<button class="btn f2" id="v22SfLoad">📥 Load a file here</button><button class="btn f2 primary" id="v22SfMake">📲 Make file & share</button>`,
+    onMount: () => {
+      $('v22SfMake').onclick = async () => {
+        if (!v22HasOwnerPin()) return v22OwnerPinSetup(() => v22StaffFileOpen(back));
+        const data = JSON.stringify(v22StaffPayload());
+        const sig = checksum(LINK_SALT + '|staff|' + data);
+        const file = new File([JSON.stringify({ sig, data })], `SwiftBill-staff-${new Date().toISOString().slice(0, 10)}.json`, { type: 'application/json' });
+        S.staffFileAt = Date.now(); S.staffRates = v22RatesStamp(); save();
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], text: `${S.shopName || ''} price-check file` }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('File downloaded: ' + file.name);
+      };
+      $('v22SfLoad').onclick = () => v22StaffPick();
+    }
+  });
+}
+const v22RatesStamp = () => checksum(JSON.stringify(S.products.map(p => [p.key, num(p.rate), num(p.cost), p.plf || 0])) + JSON.stringify(S.priceLists || []));
+function v22StaffPick() {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => {
+      let P;
+      try {
+        const w = JSON.parse(rd.result);
+        if (!w || checksum(LINK_SALT + '|staff|' + w.data) !== w.sig) throw new Error('sig');
+        P = JSON.parse(w.data);
+        if (!P || P.swiftbillStaff !== 1) throw new Error('kind');
+      } catch (e) { return toast('This is not a SwiftBill price-check file'); }
+      v22StaffApply(P);
+    };
+    rd.readAsText(f);
+  };
+  inp.click();
+}
+function v22StaffApply(P) {
+  const has = !v22Staff() && (S.history.length || S.customers.some(c => !c.demo));
+  const go = () => {
+    const keep = defaultState();
+    Object.assign(keep, {
+      shopName: P.shopName || keep.shopName, shopPhones: P.shopPhones || [], products: P.products || [], priceLists: P.priceLists || [],
+      categories: P.categories || [], customers: P.customers || [], pcMode: P.pcMode || {}, ownerPin: P.ownerPin || '',
+      staff: { on: true, at: P.at, loadedAt: Date.now() }
+    });
+    if (!keep.ownerPin) delete keep.ownerPin;
+    S = keep; save();
+    toast('✓ Staff phone ready');
+    setTimeout(() => location.reload(), 600);
+  };
+  if (has) return confirmDialog('Make this a staff phone?', `<b>Everything else on this phone is removed</b> (${S.history.length} bills, ${S.customers.length} customers / vendors). Only prices and the calculator stay. Download a backup first if you need this data.`, 'Yes, staff phone', go, 'danger');
+  go();
+}
+
+/* ---------------------------------------------------------------- staff phone screens */
+function v22StaffHome() {
+  let h = $('v22SH');
+  if (!h) { h = document.createElement('div'); h.id = 'v22SH'; document.body.appendChild(h); }
+  const st = S.staff || {};
+  h.innerHTML = `<div class="v22-sh-top"><b>${esc(S.shopName || 'SWIFTBILL POS')}</b><small>Staff phone · rates of ${esc(fmtDate(st.at || Date.now(), false))}</small></div>
+    <button type="button" class="v22-sh-b pc" id="v22ShPc"><i>🔎</i><b>Price check</b><small>Scan any item · scanner or camera</small></button>
+    <button type="button" class="v22-sh-b" id="v22ShCalc"><i>🧮</i><b>Calculator bill</b><small>Make a slip for the customer</small></button>
+    <div class="v22-sh-note">No reports, khata, products or settings here. Bills made here stay on this phone and change no stock or khata.</div>
+    <div class="v22-sh-row"><button type="button" id="v22ShNew">🔄 Load new file</button><button type="button" id="v22ShOwn">🔒 Owner</button></div>`;
+  h.style.display = '';
+  $('v22ShPc').onclick = () => {
+    if (!S.pcMode || !S.pcMode.pin) return toast('Set up Price check mode on the main tablet, then send a new file');
+    S.pcMode = Object.assign({}, S.pcMode, { on: true }); save();
+    h.style.display = 'none'; v21PCEnter();
+  };
+  $('v22ShCalc').onclick = () => { h.style.display = 'none'; v22StaffBar(); };
+  $('v22ShNew').onclick = () => v22StaffPick();
+  $('v22ShOwn').onclick = () => {
+    if (!v22HasOwnerPin()) return toast('No owner PIN in this file — send a new file after setting one');
+    v22AskOwner('Owner PIN removes staff mode from this phone.', () => confirmDialog('Remove staff mode?', 'All staff data on this phone is removed and SwiftBill starts fresh.', 'Remove', () => {
+      S = defaultState(); save(); setTimeout(() => location.reload(), 300);
+    }, 'danger'));
+  };
+}
+function v22StaffBar() {
+  if ($('v22SBar')) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'v22SBar'; b.textContent = '🏠 Staff home'; b.setAttribute('aria-label', 'Staff home');
+  b.onclick = () => { b.remove(); v22StaffHome(); };
+  document.body.appendChild(b);
+}
+function v22StaffBoot() {
+  const st = v22Staff();
+  // licence screen: a staff phone needs no own licence
+  const lg0 = licenseGate;
+  licenseGate = async function () { if (v22Staff()) return; return lg0.apply(this, arguments); };
+  const ls0 = licShow;
+  licShow = function () {
+    if (v22Staff()) { licLockedState = null; return; }
+    const r = ls0.apply(this, arguments);
+    try {
+      const root = $('licRoot');
+      if (root && !$('v22LicStaff')) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.id = 'v22LicStaff'; b.className = 'lic-link'; b.textContent = '📲 Staff phone: load price-check file';
+        b.style.cssText = 'display:block;margin:14px auto;';
+        b.onclick = () => v22StaffPick();
+        (root.querySelector('.lic-card') || root.firstElementChild || root).appendChild(b);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // owner: remind to send a new file after rates change
+  if (!st && S.staffFileAt && S.staffRates && S.staffRates !== v22RatesStamp()) setTimeout(() => toast('🔔 Rates changed · send a new price-check file to staff phones'), 2500);
+  if (!st) return;
+  document.body.classList.add('v22-staff');
+  const no = () => function () { toast('Not on a staff phone'); };
+  openMenu = no(); openCustomers = no(); openKhata = no(); openProducts = no(); openReports = no(); openVendors = no(); openProductForm = no(); pickPriceList = no(); openProductPOS = no();
+  if (typeof openProductsHub === 'function') openProductsHub = no();
+  if (typeof v19Accounts === 'function') v19Accounts = no();
+  addProductToBill = function () { toast('Staff phone: use the calculator'); return 0; };
+  const pl0 = v21PCLeave;
+  v21PCLeave = function () { const r = pl0.apply(this, arguments); v22StaffHome(); return r; };
+  if (!(S.pcMode && S.pcMode.on)) setTimeout(v22StaffHome, 50);
+}
+/* =====================================================================
+   2.1 · WORKERS — CARD PUNCH, ATTENDANCE, SALARY KHATA
+   · Each worker has a card (W000001…). Scanning it (scanner or camera)
+     punches IN, the next scan OUT — every IN / OUT time is kept.
+   · Pay: per hour, per day, per week, or per month (+ extra-hour rate; short
+     hours can be cut). Duty hours a day and a weekly off day.
+   · Khata: earned − advances − goods − salary paid. Statement and slip.
+   · A shift that goes past midnight stays in the day it started.
+   ===================================================================== */
+const V22_WCARD = /^W(\d{6})$/i;
+const V22_PAY = [['hour', 'Per hour', 'hour'], ['day', 'Per day', 'day'], ['week', 'Per week', 'week'], ['month', 'Per month', 'month']];
+const v22Workers = () => (S.workers || []).filter(w => !w.gone);
+const v22W = id => (S.workers || []).find(w => w.id === id) || null;
+const v22Day0 = t => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const v22HM = ms => { const m = Math.round(Math.abs(ms) / 60000); return `${ms < 0 ? '−' : ''}${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m`; };
+const v22Clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+function v22WCode(w, make) {
+  if (!w) return '';
+  if (!w.card && make) {
+    let seq = num(S.wcardSeq), code;
+    do { seq += 1; code = 'W' + String(seq).padStart(6, '0'); } while ((S.workers || []).some(x => x.card === code));
+    S.wcardSeq = seq; w.card = code; save();
+  }
+  return w.card || '';
+}
+const v22WCardOf = code => { const m = V22_WCARD.exec(String(code || '').trim()); return m ? v22Workers().find(w => w.card && w.card.toUpperCase() === 'W' + m[1]) || null : null; };
+const v22PayText = w => {
+  const t = { hour: `Rs ${plain(w.amt)} / hour`, day: `Rs ${plain(w.amt)} / day`, week: `Rs ${plain(w.amt)} / week`, month: `Rs ${plain(w.amt)} / month` }[w.pay] || '';
+  return t + (num(w.extra) > 0 && w.pay !== 'hour' ? ` + Rs ${plain(w.extra)}/hr extra` : '');
+};
+
+/* ---------------------------------------------------------------- punches → sessions → days */
+function v22Punches(wid) { return (S.punches || []).filter(p => p.w === wid).sort((a, b) => a.t - b.t); }
+function v22Sessions(wid, now) {
+  const out = [];
+  let open = null;
+  v22Punches(wid).forEach(p => {
+    if (p.k === 'in') { if (open) out.push({ a: open.t, b: null, ed: open.ed }); open = p; }
+    else if (open) { out.push({ a: open.t, b: p.t, ed: open.ed || p.ed }); open = null; }
+  });
+  if (open) out.push({ a: open.t, b: null, live: true, ed: open.ed });
+  const T = now || Date.now();
+  out.forEach(s => {
+    if (s.live && T - s.a > 18 * 3600000) { s.live = false; s.miss = true; }     // forgot to punch OUT: counts nothing until fixed
+    if (!s.b && !s.live) s.miss = true;
+    s.end = s.b || (s.live ? T : s.a); s.ms = Math.max(0, s.end - s.a); s.day = v22Day0(s.a);
+  });
+  return out;
+}
+function v22IsIn(wid) { const p = v22Punches(wid); return p.length ? p[p.length - 1].k === 'in' && Date.now() - p[p.length - 1].t <= 18 * 3600000 : false; }
+function v22DayMap(wid, from, to) {
+  const m = new Map();
+  v22Sessions(wid).forEach(s => {
+    if (s.day < from || s.day >= to) return;
+    const d = m.get(s.day) || { day: s.day, ms: 0, sess: [] };
+    d.ms += s.ms; d.sess.push(s); m.set(s.day, d);
+  });
+  return m;
+}
+const v22IsOff = (w, day) => w.off != null && w.off >= 0 && new Date(day).getDay() === num(w.off);
+function v22WorkDays(w, from, to) { let n = 0; for (let d = from; d < to; d += DAY) { const x = v22Day0(d + 3600000); if (!v22IsOff(w, x)) n++; } return n; }
+
+/** Pay earned for [from, to). */
+function v22Earned(w, from, to) {
+  const days = v22DayMap(w.id, from, to), duty = (num(w.duty) || 12) * 3600000;
+  let ms = 0, present = 0, extraMs = 0, shortMs = 0;
+  days.forEach(d => { if (d.ms <= 0) return; ms += d.ms; present++; const diff = d.ms - duty; if (diff > 0) extraMs += diff; else shortMs += -diff; });
+  const hrs = ms / 3600000, eh = extraMs / 3600000, sh = shortMs / 3600000;
+  let base = 0, why = '';
+  const wd = Math.max(1, v22WorkDays(w, from, to));
+  if (w.pay === 'hour') { base = hrs * num(w.amt); why = `${hrs.toFixed(2)} h × ${plain(w.amt)}`; }
+  else if (w.pay === 'day') { base = present * num(w.amt); why = `${present} day${present === 1 ? '' : 's'} × ${plain(w.amt)}`; }
+  else if (w.pay === 'week') { const perDay = num(w.amt) / (v22IsOffSet(w) ? 6 : 7); base = present * perDay; why = `${present} day${present === 1 ? '' : 's'} × ${plain(round2(perDay))} (${plain(w.amt)} a week)`; }
+  else { const full = monthDays(from); const perDay = num(w.amt) / Math.max(1, full); base = present * perDay; why = `${present} of ${full} working days × ${plain(round2(perDay))}`; }
+  const extra = w.pay === 'hour' ? 0 : round2(eh * num(w.extra));
+  const cut = w.pay === 'hour' || !w.cut ? 0 : round2(sh * num(w.extra));
+  return { base: round2(base), why, extra, cut, eh, sh, hrs, present, total: round2(base + extra - cut), ms };
+  function monthDays(t) { const d = new Date(t), a = new Date(d.getFullYear(), d.getMonth(), 1).getTime(), b = new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime(); return v22WorkDays(w, a, b); }
+}
+const v22IsOffSet = w => w.off != null && num(w.off) >= 0;
+const v22Month = t => { const d = new Date(t); return [new Date(d.getFullYear(), d.getMonth(), 1).getTime(), new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime()]; };
+function v22WMoves(wid, from, to) { return (S.wkMoves || []).filter(m => m.w === wid && m.t >= (from || 0) && m.t < (to || Infinity)); }
+/** Khata of one month + what came from earlier months. */
+function v22WKhata(w, monthT) {
+  const [a, b] = v22Month(monthT || Date.now());
+  const first = Math.min(...v22Punches(w.id).map(p => p.t).concat((S.wkMoves || []).filter(m => m.w === w.id).map(m => m.t)).concat([a]));
+  let carry = 0;
+  for (let t = v22Month(first)[0]; t < a; t = v22Month(t + 40 * DAY)[0]) { const [x, y] = v22Month(t); carry += v22Earned(w, x, y).total; }
+  carry -= v22WMoves(w.id, 0, a).reduce((s, m) => s + num(m.amt), 0);
+  const E = v22Earned(w, a, b), mv = v22WMoves(w.id, a, b);
+  const paid = mv.reduce((s, m) => s + num(m.amt), 0);
+  return { a, b, E, mv, carry: round2(carry), bal: round2(carry + E.total - paid) };
+}
+
+/* ---------------------------------------------------------------- punch */
+function v22Punch(w) {
+  const k = v22IsIn(w.id) ? 'out' : 'in', t = Date.now();
+  if (!Array.isArray(S.punches)) S.punches = [];
+  const last = v22Punches(w.id).slice(-1)[0];
+  if (last && t - last.t < 20000) { v22PunchShow(w, last.k, last.t, true); return; }   // same card twice in a row
+  S.punches.push({ w: w.id, t, k });
+  save();
+  v22PunchShow(w, k, t);
+}
+function v22PunchShow(w, k, t, again) {
+  let el = $('v22WP');
+  const kiosk = !!(el && el.dataset.kiosk);
+  if (!el) { el = document.createElement('div'); el.id = 'v22WP'; document.body.appendChild(el); }
+  const today = v22DayMap(w.id, v22Day0(Date.now()), v22Day0(Date.now()) + DAY).get(v22Day0(Date.now()));
+  el.className = 'v22-wp ' + (k === 'in' ? 'in' : 'out');
+  el.innerHTML = `<div class="v22-wp-top">⏱ ATTENDANCE</div><div class="v22-wp-av">${esc(w.name.slice(0, 1).toUpperCase())}</div>
+    <div class="v22-wp-n">${esc(w.name)}</div><div class="v22-wp-k">${k === 'in' ? 'IN ✓' : 'OUT'}</div><div class="v22-wp-t">${esc(v22Clock(t))}</div>
+    <div class="v22-wp-ur">${k === 'in' ? 'آمد درج ہو گئی' : 'روانگی درج ہو گئی'}</div>
+    <div class="v22-wp-s">${again ? 'Already punched just now' : `Today: ${v22HM(today ? today.ms : 0)} · duty ${num(w.duty) || 12} h`}</div>
+    ${kiosk ? '<button type="button" class="v22-wp-x" id="v22WPx">Close punch screen</button>' : ''}`;
+  if (kiosk) el.dataset.kiosk = '1';
+  clearTimeout(v22PunchShow.tm);
+  v22PunchShow.tm = setTimeout(() => { if (el.dataset.kiosk) v22PunchIdle(); else el.remove(); }, 3500);
+  if ($('v22WPx')) $('v22WPx').onclick = () => el.remove();
+}
+function v22PunchIdle() {
+  let el = $('v22WP');
+  if (!el) { el = document.createElement('div'); el.id = 'v22WP'; document.body.appendChild(el); }
+  el.dataset.kiosk = '1';
+  el.className = 'v22-wp idle';
+  el.innerHTML = `<div class="v22-wp-top">⏱ ATTENDANCE</div><div class="v22-wp-ico">🪪</div><div class="v22-wp-n">Scan your card</div><div class="v22-wp-ur">اپنا کارڈ اسکین کریں</div>
+    <button type="button" class="v22-wp-cam" id="v22WPcam" tabindex="-1">📷 Scan with camera</button>
+    <button type="button" class="v22-wp-x" id="v22WPx">Close punch screen</button>`;
+  $('v22WPx').onclick = () => el.remove();
+  $('v22WPcam').onclick = e => { if (e.detail === 0) return; openScanner({ title: 'Worker card', onCode: code => { if (typeof closeScanner === 'function') closeScanner(); const w = v22WCardOf(code); if (w) v22Punch(w); else toast('Not a worker card'); } }); };
+}
+
+/* ---------------------------------------------------------------- screens */
+function openWorkers(back) {
+  const self = () => openWorkers(back);
+  const list = v22Workers(), now = Date.now(), d0 = v22Day0(now);
+  const st = w => { if (v22IsIn(w.id)) { const s = v22Sessions(w.id).filter(x => x.live).pop(); return ['in', 'IN since ' + v22Clock(s.a)]; }
+    const t = v22DayMap(w.id, d0, d0 + DAY).get(d0); return t ? ['out', 'OUT · ' + v22HM(t.ms) + ' today'] : ['abs', v22IsOff(w, d0) ? 'Off day' : 'Not in today']; };
+  const S3 = list.map(st);
+  openModal({
+    title: '👷 Workers',
+    back,
+    body: `<div class="v18-stats"><div><span>In now</span><b class="ok">${S3.filter(x => x[0] === 'in').length}</b></div><div><span>Out (break)</span><b>${S3.filter(x => x[0] === 'out').length}</b></div><div><span>Not in</span><b class="bad">${S3.filter(x => x[0] === 'abs').length}</b></div></div>
+      ${list.length ? list.map((w, i) => `<div class="row" data-wk="${esc(w.id)}" role="button" tabindex="0"><div class="avatar">${esc(w.name.slice(0, 1).toUpperCase())}</div>
+        <div class="row-main"><div class="row-t">${esc(w.name)}</div><div class="row-s">${esc(v22PayText(w))}</div></div>
+        <div class="row-r"><b class="${S3[i][0] === 'in' ? 'ok' : S3[i][0] === 'abs' ? 'bad' : ''}" style="font-size:12px">${esc(S3[i][1])}</b><div class="row-s">${fmt(v22WKhata(w).bal)} due</div></div></div>`).join('')
+        : '<div class="empty" style="margin:10px 0">No workers yet. Add them, print their cards, and they punch in / out with the card.</div>'}`,
+    footerClass: 'wrap',
+    footer: `<button class="btn f2" id="v22WkAdd">＋ Add worker</button><button class="btn f2 primary" id="v22WkPunch">⏱ Punch screen</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => { const r = e.target.closest('[data-wk]'); if (r) openWorker(r.dataset.wk, self); });
+      $('v22WkAdd').onclick = () => openWorkerForm(null, self);
+      $('v22WkPunch').onclick = () => { closeModal(); v22PunchIdle(); };
+    }
+  });
+}
+function openWorkerForm(id, back) {
+  const w = id ? v22W(id) : null, x = w || { pay: 'month', amt: '', duty: 12, extra: '', cut: true, off: 5 };
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  openModal({
+    title: w ? 'Edit worker' : '＋ Add worker',
+    back,
+    body: `<div class="field"><label>NAME</label><input id="v22WfN" maxlength="40" value="${esc(x.name || '')}" autocomplete="off" /></div>
+      <div class="field"><label>PHONE</label><input id="v22WfP" type="tel" maxlength="20" value="${esc(x.phone || '')}" autocomplete="off" /></div>
+      <div class="field"><label>HOW IS HE PAID</label><div class="seg v19-seg" id="v22WfPay">${V22_PAY.map(([k, l]) => `<button type="button" data-pay="${k}" class="${x.pay === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
+      <div class="two"><div class="field"><label id="v22WfAL">SALARY (RS)</label><input id="v22WfA" type="text" inputmode="decimal" value="${esc(String(x.amt || ''))}" /></div>
+        <div class="field"><label>DUTY HOURS A DAY</label><input id="v22WfD" type="text" inputmode="decimal" value="${esc(String(x.duty || 12))}" /></div></div>
+      <div class="two" id="v22WfX"><div class="field"><label>EXTRA HOUR PAY (RS)</label><input id="v22WfE" type="text" inputmode="decimal" value="${esc(String(x.extra || ''))}" placeholder="0" /></div>
+        <div class="field"><label>WEEKLY OFF DAY</label><select id="v22WfO"><option value="-1">No off day</option>${days.map((d, i) => `<option value="${i}" ${num(x.off) === i && x.off !== -1 ? 'selected' : ''}>${d}</option>`).join('')}</select></div></div>
+      <label class="sw-row" id="v22WfCb"><input type="checkbox" id="v22WfC" ${x.cut !== false ? 'checked' : ''} /> <span>Cut short hours at the same hourly rate</span></label>
+      ${w ? `<div class="v22-box"><b>🪪 Card ${esc(v22WCode(w, true))}</b><div>He scans it to punch IN, and again to punch OUT.</div></div>${v22CardPrintBlock('v22Wc')}` : '<div class="hint">A card number is given when you save.</div>'}`,
+    footerClass: 'wrap',
+    footer: `${w ? '<button class="btn f2" id="v22WfDel">Remove</button>' : ''}<button class="btn f2 primary" id="v22WfOk">Save worker</button>`,
+    onMount: () => {
+      let pay = x.pay;
+      const vis = () => { $('v22WfX').style.display = pay === 'hour' ? 'none' : ''; $('v22WfCb').style.display = pay === 'hour' ? 'none' : ''; $('v22WfAL').textContent = { hour: 'RATE PER HOUR (RS)', day: 'PAY PER DAY (RS)', week: 'PAY PER WEEK (RS)', month: 'SALARY PER MONTH (RS)' }[pay]; };
+      $('v22WfPay').addEventListener('click', e => { const b = e.target.closest('[data-pay]'); if (!b) return; pay = b.dataset.pay; $('v22WfPay').querySelectorAll('[data-pay]').forEach(y => y.classList.toggle('on', y === b)); vis(); });
+      vis();
+      if (w) v22WireCardPrint('v22Wc', () => ({ name: w.name, code: v22WCode(w, true), tag: 'WORKER' }), () => v22WorkerSheet(() => openWorkerForm(id, back)));
+      if ($('v22WfDel')) $('v22WfDel').onclick = () => confirmDialog('Remove worker?', `${esc(w.name)} is hidden from the list. His attendance and khata are kept.`, 'Remove', () => { w.gone = true; save(); (back || closeModal)(); }, 'danger');
+      $('v22WfOk').onclick = () => {
+        const name = cleanName($('v22WfN').value).slice(0, 40), amt = round2(num($('v22WfA').value));
+        if (!name) return toast('Enter the name');
+        if (!(amt > 0)) return toast('Enter the pay');
+        if (!Array.isArray(S.workers)) S.workers = [];
+        const y = w || { id: 'wk' + uid(), createdAt: Date.now() };
+        Object.assign(y, { name, phone: String($('v22WfP').value || '').trim(), pay, amt, duty: num($('v22WfD').value) || 12, extra: round2(num($('v22WfE').value)), off: Math.round(num($('v22WfO').value)), cut: $('v22WfC').checked });
+        if (!w) S.workers.push(y);
+        v22WCode(y, true); save();
+        toast(w ? 'Saved' : `✓ ${name} added · card ${y.card}`);
+        if (!w) return openWorkerForm(y.id, back);
+        (back || closeModal)();
+      };
+    }
+  });
+}
+function v22WorkerSheet(back) {
+  const k = v22Workers().map(w => ({ name: w.name, code: v22WCode(w, true), tag: 'WORKER', sub: w.phone || '' }));
+  if (!k.length) return toast('No workers');
+  openModal({ title: '📄 Worker cards on A4', back, body: `<p class="muted" style="font-size:13px">${k.length} card(s) · 10 per A4 page.</p>`,
+    footer: `<button class="btn grow" id="v22WsP">🖨 Print</button><button class="btn grow primary" id="v22WsS">📄 PDF / Share</button>`,
+    onMount: () => { $('v22WsP').onclick = () => printHTML(v22CardSheetHTML(k)); $('v22WsS').onclick = ev => v22SharePdf(v22CardSheetHTML(k), 'Worker-cards.pdf', 'Worker cards', ev.currentTarget); } });
+}
+function openWorker(id, back) {
+  const w = v22W(id);
+  if (!w) return;
+  const self = () => openWorker(id, back);
+  const K = v22WKhata(w), now = Date.now(), d0 = v22Day0(now);
+  const wk0 = d0 - 6 * DAY, days = v22DayMap(w.id, wk0, d0 + DAY), duty = (num(w.duty) || 12) * 3600000;
+  const rows = [];
+  for (let d = d0; d >= wk0; d -= DAY) {
+    const x = days.get(v22Day0(d + 3600000));
+    const lbl = new Date(d).toLocaleDateString([], { weekday: 'short', day: 'numeric' });
+    rows.push(`<div class="row" data-day="${v22Day0(d + 3600000)}" role="button"><div class="row-main"><div class="row-t">${esc(lbl)}</div><div class="row-s">${x ? x.sess.map(s => `${v22Clock(s.a)}–${s.b ? v22Clock(s.b) : (s.live ? 'now' : '⚠ OUT missing')}${s.ed ? ' ✎' : ''}`).join(' · ') : (v22IsOff(w, d) ? 'Off day' : 'Absent')}</div></div>
+      <div class="row-r"><b>${x ? v22HM(x.ms) : '—'}</b>${x && w.pay !== 'hour' ? `<div class="row-s ${x.ms >= duty ? 'ok' : 'bad'}">${x.ms >= duty ? '+' : ''}${v22HM(x.ms - duty)}</div>` : ''}</div></div>`);
+  }
+  openModal({
+    title: `👷 ${w.name}`,
+    back,
+    body: `<div class="v19-day" style="padding:10px 12px"><div class="row-t">To pay him now: ${fmt(K.bal)}</div><div class="row-s">${esc(v22PayText(w))} · duty ${num(w.duty) || 12} h · card ${esc(w.card || '')} · ${v22IsIn(w.id) ? 'IN now' : 'OUT'}</div></div>
+      <div class="v22-pg"><button type="button" class="btn" id="v22WoK">💰 Khata & salary</button><button type="button" class="btn" id="v22WoP">⏱ Punch ${v22IsIn(w.id) ? 'OUT' : 'IN'} now</button></div>
+      <div class="sec-title">LAST 7 DAYS · TAP A DAY FOR EVERY IN / OUT</div>${rows.join('')}`,
+    footerClass: 'wrap',
+    footer: `<button class="btn f2" id="v22WoE">✎ Edit / card</button><button class="btn f2 primary" id="v22WoA">🗓 Attendance report</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => { const r = e.target.closest('[data-day]'); if (r) v22DayLog(w.id, +r.dataset.day, self); });
+      $('v22WoK').onclick = () => openWorkerKhata(id, self);
+      $('v22WoP').onclick = () => v22AskOwner('Owner PIN to punch for a worker by hand.', () => { S.punches = S.punches || []; S.punches.push({ w: w.id, t: Date.now(), k: v22IsIn(w.id) ? 'out' : 'in', ed: 1 }); save(); self(); });
+      $('v22WoE').onclick = () => openWorkerForm(id, self);
+      $('v22WoA').onclick = () => v22AttReport(id, self);
+    }
+  });
+}
+function v22DayLog(wid, day, back) {
+  const w = v22W(wid);
+  const self = () => v22DayLog(wid, day, back);
+  const list = v22Punches(wid).filter(p => {
+    const s = v22Sessions(wid).find(x => x.a === p.t || x.b === p.t);
+    return s ? s.day === day : v22Day0(p.t) === day;
+  });
+  const d = v22DayMap(wid, day, day + DAY).get(day), duty = (num(w.duty) || 12) * 3600000;
+  const breaks = []; let lastOut = null;
+  list.forEach(p => { if (p.k === 'out') lastOut = p.t; else if (lastOut) { breaks.push(p.t - lastOut); lastOut = null; } });
+  const outMs = breaks.reduce((s, x) => s + x, 0);
+  openModal({
+    title: `🕘 ${w.name} · ${new Date(day).toLocaleDateString([], { weekday: 'short', day: 'numeric', month: 'short' })}`,
+    back,
+    body: `${list.length ? list.map((p, i) => {
+        const prevOut = p.k === 'in' && i > 0 && list[i - 1].k === 'out' ? p.t - list[i - 1].t : 0;
+        return `<div class="row"><span class="v22-pk ${p.k}">${p.k === 'in' ? 'IN' : 'OUT'}</span><div class="row-main"><div class="row-t">${esc(v22Clock(p.t))}${v22Day0(p.t) !== day ? ' <small>(next day)</small>' : ''}${p.ed ? ' ✎' : ''}</div>${prevOut ? `<div class="row-s">was out ${v22HM(prevOut)}</div>` : ''}</div><button type="button" class="btn sm" data-pdel="${p.t}" aria-label="Delete">✕</button></div>`;
+      }).join('') : '<div class="empty">No punches this day.</div>'}
+      <div class="v19-ln tot"><span>Inside (worked)</span><b>${v22HM(d ? d.ms : 0)}</b></div>
+      <div class="v19-ln"><span>Outside (breaks)</span><b>${v22HM(outMs)}</b></div>
+      <div class="v19-ln"><span>Breaks taken</span><b>${breaks.length}</b></div>
+      ${w.pay !== 'hour' ? `<div class="v19-ln"><span>Duty ${num(w.duty) || 12} h</span><b class="${d && d.ms >= duty ? 'ok' : 'bad'}">${d ? (d.ms >= duty ? '+' : '') + v22HM(d.ms - duty) : '—'}</b></div>` : ''}
+      <div class="hint">✎ = fixed by the owner. A shift past midnight stays in the day it started.</div>`,
+    footer: `<button class="btn grow" id="v22DlAdd">＋ Add a missed punch</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const b = e.target.closest('[data-pdel]'); if (!b) return;
+        v22AskOwner('Owner PIN to delete a punch.', () => { S.punches = (S.punches || []).filter(p => !(p.w === wid && p.t === +b.dataset.pdel)); save(); self(); });
+      });
+      $('v22DlAdd').onclick = () => v22AskOwner('Owner PIN to add a missed punch.', () => {
+        const dt = new Date(day + 9 * 3600000), pad = n => String(n).padStart(2, '0');
+        openModal({ title: '＋ Missed punch', back: self,
+          body: `<div class="field"><label>IN OR OUT</label><div class="seg v19-seg" id="v22MpK"><button type="button" data-k="in" class="on">IN</button><button type="button" data-k="out">OUT</button></div></div>
+            <div class="field"><label>DATE & TIME</label><input id="v22MpT" type="datetime-local" value="${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}T${pad(dt.getHours())}:00" /></div>`,
+          footer: `<button class="btn grow primary" id="v22MpOk">Add</button>`,
+          onMount: () => {
+            let k = 'in';
+            $('v22MpK').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; k = b.dataset.k; $('v22MpK').querySelectorAll('[data-k]').forEach(y => y.classList.toggle('on', y === b)); });
+            $('v22MpOk').onclick = () => { const t = new Date($('v22MpT').value).getTime(); if (!t) return toast('Pick the time'); S.punches = S.punches || []; S.punches.push({ w: wid, t, k, ed: 1 }); save(); self(); };
+          } });
+      });
+    }
+  });
+}
+function openWorkerKhata(id, back, monthT) {
+  const w = v22W(id), self = () => openWorkerKhata(id, back, monthT);
+  const K = v22WKhata(w, monthT), E = K.E;
+  const mName = new Date(K.a).toLocaleDateString([], { month: 'long', year: 'numeric' });
+  const lbl = { adv: 'Advance', pay: 'Salary paid', goods: 'Goods taken' };
+  const rows = [
+    ...(Math.abs(K.carry) > 0.005 ? [['From earlier months', fmt(K.carry)]] : []),
+    [`Pay · ${E.why}`, fmt(E.base)],
+    ...(E.extra ? [[`Extra ${E.eh.toFixed(1)} h × ${plain(w.extra)}`, '+ ' + fmt(E.extra)]] : []),
+    ...(E.cut ? [[`Short ${E.sh.toFixed(1)} h × ${plain(w.extra)}`, '− ' + fmt(E.cut)]] : []),
+    ...K.mv.sort((a, b) => a.t - b.t).map(m => [`${lbl[m.k] || m.k} · ${fmtDate(m.t, false)}${m.note ? ' · ' + m.note : ''}`, '− ' + fmt(m.amt)]),
+    ['Balance to pay', fmt(K.bal), 1]
+  ];
+  const head = `${S.shopName || 'SWIFTBILL POS'} — ${w.name} · salary ${mName}`;
+  const secs = [{ t: `${w.name.toUpperCase()} · ${mName.toUpperCase()}`, rows: [[v22PayText(w), ''], [`Worked ${v22HM(E.ms)} · ${E.present} day(s)`, ''], ...rows] }];
+  v22Report({
+    title: `💰 ${w.name} · khata`, head, back,
+    chips: `<div class="chips v18-vf"><button type="button" class="chip" data-wm="-1">‹ Previous month</button><button type="button" class="chip on">${esc(mName)}</button>${K.b <= Date.now() ? '<button type="button" class="chip" data-wm="1">Next month ›</button>' : ''}</div>`,
+    chipAttr: 'wm', onChip: d => openWorkerKhata(id, back, +d < 0 ? K.a - DAY : K.b + DAY),
+    body: `<div class="v22-wk-big"><span>TO PAY HIM</span><b>${fmt(K.bal)}</b><small>till today · ${esc(mName)}</small></div>
+      ${v22Rows('THIS MONTH', rows.map(r => [r[0], r[1], r[2], String(r[1]).startsWith('−') ? 'bad' : String(r[1]).startsWith('+') ? 'ok' : '']))}
+      <div class="v22-pg"><button type="button" class="btn" data-wmv="adv">💵 Advance</button><button type="button" class="btn primary" data-wmv="pay">✓ Pay salary</button><button type="button" class="btn" data-wmv="goods">🛍 Goods taken</button>${w.phone ? '<button type="button" class="btn" data-wmv="wa">💬 Send slip</button>' : ''}</div>
+      <div class="hint">Hourly: hours × rate. Daily: days present × pay. Weekly: days present × (weekly pay ÷ working days). Monthly: salary ÷ working days of the month × days present, + extra hours${w.cut ? ', − short hours' : ''}. Absent days are not paid.</div>`,
+    secs
+  });
+  setTimeout(() => {
+    const body = $('mBody');
+    if (!body) return;
+    body.addEventListener('click', e => {
+      const b = e.target.closest('[data-wmv]'); if (!b) return;
+      const k = b.dataset.wmv;
+      if (k === 'wa') return openWhatsApp(w.phone, [`*${head}*`, ...rows.map(r => `${r[0]}: ${r[1]}`)].join('\n'));
+      numberPrompt(k === 'pay' ? 'Salary paid (Rs)' : k === 'adv' ? 'Advance given (Rs)' : 'Goods taken (Rs)', k === 'pay' ? Math.max(0, K.bal) : '', '', v => {
+        const amt = round2(num(v)); if (!(amt > 0)) return toast('Enter an amount');
+        if (!Array.isArray(S.wkMoves)) S.wkMoves = [];
+        S.wkMoves.push({ w: w.id, t: Date.now(), k, amt }); save(); toast('Saved'); self();
+      });
+    });
+  }, 0);
+}
+function v22AttReport(id, back) {
+  const w = v22W(id), [a, b] = v22Month(Date.now()), self = () => v22AttReport(id, back);
+  const m = v22DayMap(w.id, a, b), E = v22Earned(w, a, b), duty = (num(w.duty) || 12) * 3600000;
+  const rows = [...m.values()].sort((x, y) => x.day - y.day).map(d => [`${fmtDate(d.day, false)} · ${d.sess.map(s => `${v22Clock(s.a)}–${s.b ? v22Clock(s.b) : 'now'}`).join(', ')}`, `${v22HM(d.ms)}${w.pay !== 'hour' ? ' (' + (d.ms >= duty ? '+' : '') + v22HM(d.ms - duty) + ')' : ''}`]);
+  const secs = [{ t: 'DAYS', rows }, { t: 'TOTAL', rows: [['Days present', String(E.present)], ['Hours worked', v22HM(E.ms)], ...(w.pay !== 'hour' ? [['Extra hours', E.eh.toFixed(1) + ' h'], ['Short hours', E.sh.toFixed(1) + ' h']] : []), ['Earned this month', fmt(E.total), 1]] }];
+  v22Report({ title: `🗓 ${w.name} · attendance`, head: `${S.shopName || 'SWIFTBILL POS'} — ${w.name} · attendance ${new Date(a).toLocaleDateString([], { month: 'long', year: 'numeric' })}`, back,
+    body: secs.map(s => v22Rows(s.t, s.rows)).join(''), secs });
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v22WorkersBoot() {
+  if (v22Staff()) return;
+  const m0 = openMenu;
+  openMenu = function () {
+    const r = m0.apply(this, arguments);
+    try {
+      const set = $('v22Set');
+      if (set && !set.querySelector('[data-v22w]')) {
+        set.insertAdjacentHTML('afterbegin', `<button type="button" class="btn" data-v22w="1">👷 Workers · attendance</button>`);
+        set.querySelector('[data-v22w]').onclick = e => { e.stopPropagation(); openWorkers(openMenu); };
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+  // worker card scanned: camera "Scan to bill", hand scanner anywhere (also on the punch screen)
+  const sc0 = openScanner;
+  openScanner = function (opts) {
+    if (opts && typeof opts.onCode === 'function' && opts.title === 'Scan to bill') {
+      const f = opts.onCode;
+      opts = Object.assign({}, opts, { onCode: (code, api) => {
+        const w = v22WCardOf(code);
+        if (!w) return f(code, api);
+        if (typeof closeScanner === 'function') closeScanner();
+        setTimeout(() => v22Punch(w), 0);
+      } });
+    }
+    return sc0.call(this, opts);
+  };
+  const kb = { buf: '', at: 0, fast: true };
+  window.addEventListener('keydown', e => {
+    if (window.v21PCOn || CLIENT_MODE || e.ctrlKey || e.metaKey || e.altKey) return;
+    const now = performance.now(), kiosk = !!($('v22WP') && $('v22WP').dataset.kiosk);
+    if (e.key === 'Enter') {
+      const id = e.target && e.target.id;
+      const inBox = id === 'ppSearch' || id === 'padSearch' || id === 'noteInput';
+      const val = String(inBox ? e.target.value : '').trim();
+      const code = inBox && V22_WCARD.test(val) ? val : (kb.buf.length >= 7 && kb.fast && V22_WCARD.test(kb.buf.slice(-7)) ? kb.buf.slice(-7) : '');
+      kb.buf = '';
+      if (kiosk) { e.preventDefault(); e.stopImmediatePropagation(); }
+      const w = code && v22WCardOf(code);
+      if (!w) { if (kiosk && code) toast('Not a worker card'); return; }
+      const tag = (e.target.tagName || '').toLowerCase();
+      if (!kiosk && !inBox && (tag === 'input' || tag === 'textarea')) return;
+      if (!kiosk && !inBox && modalOpen()) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (inBox) { e.target.value = ''; if (id === 'ppSearch') posView.q = ''; if (id === 'padSearch') padView.q = ''; }
+      else if (!kiosk) { calc.expr = ''; renderDisplay(); }
+      v22Punch(w);
+      return;
+    }
+    if (kiosk) { e.preventDefault(); e.stopImmediatePropagation(); }
+    if (e.key && e.key.length === 1) {
+      kb.fast = kb.buf ? kb.fast && now - kb.at < 45 : true;
+      kb.buf = (now - kb.at > 300 ? '' : kb.buf) + e.key;
+      if (kb.buf.length === 1) kb.fast = true;
+      kb.at = now;
+    }
+  }, true);
+}
+/* =====================================================================
+   2.1 · PARTNERS' GOODS ON COMMISSION (builds on 1.6 Partners)
+   · A product can belong to a partner, with "partner gets" (his rate).
+     Its lines go to that partner by themselves.
+   · Seller: Me → everything above the partner's rate is my commission.
+     Seller: the partner himself → the whole sale is his.
+   · Returns: no commission cut — only the partner's account goes down.
+   · Partner's customers: credit only if the partner allows (with a limit).
+   · Slip in the partner's name when the bill has only his goods.
+   · Night report (cash for him = money actually received) and his business
+     view (stock, low, expiry, best sellers, purchase list).
+   Nothing changes for products without a partner.
+   ===================================================================== */
+function v22ProdOwner(name) {
+  const x = v22ProdOf(name);
+  const pid = x && x.p.ptOwner;
+  return pid && ptById(pid) && !ptById(pid).gone ? pid : '';
+}
+const v22PtRate = (p, o) => (num(p && p.ptRate) > 0 ? round2(num(p.ptRate) * (o ? (num(o.q) || 1) : 1)) : 0);
+const v22PtCode = pid => { const p = ptById(pid); return p ? (p.code || p.name.slice(0, 1).toUpperCase()) : ''; };
+
+/* ---------------------------------------------------------------- product form */
+function v22PtProductForm(p) {
+  if (!partnersOn() || !$('pfRate') || !$('pfSave') || $('v22PtPf')) return;
+  const box = document.createElement('div');
+  box.className = 'field'; box.id = 'v22PtPf';
+  box.innerHTML = `<label>WHOSE GOODS</label><select id="v22PtOwn"><option value="">As picked above the keypad (as before)</option><option value="me" ${p && p.ptOwner === 'me' ? 'selected' : ''}>My own (no partner)</option>${ptList().map(x => `<option value="${esc(x.id)}" ${p && p.ptOwner === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+    <div id="v22PtRB" style="margin-top:8px"><label style="font-size:12px;font-weight:700">PARTNER GETS (HIS RATE, PER PIECE)</label><input id="v22PtR" type="text" inputmode="decimal" autocomplete="off" value="${p && num(p.ptRate) > 0 ? esc(String(p.ptRate)) : ''}" placeholder="e.g. 1000" />
+    <div class="hint" id="v22PtH"></div></div>`;
+  const anchor = $('v21Pl') || ($('pfRate') && $('pfRate').closest('.field'));
+  anchor.after(box);
+  const upd = () => {
+    const own = $('v22PtOwn').value, r = num($('v22PtR').value), rate = num($('pfRate').value);
+    $('v22PtRB').style.display = own && own !== 'me' ? '' : 'none';
+    $('v22PtH').textContent = own && r > 0 ? `When you sell: retail ${fmt(rate)} → your commission ${fmt(round2(rate - r))}. Wholesale at ${fmt(r)} → no commission.` : 'Lines of this product go to the partner. Empty = the whole sale is his.';
+  };
+  $('v22PtOwn').onchange = upd; $('v22PtR').oninput = upd; $('pfRate').addEventListener('input', upd); upd();
+  const save0 = $('pfSave').onclick;
+  $('pfSave').onclick = function () {
+    const own = $('v22PtOwn').value, r = round2(num($('v22PtR').value)), n0 = S.products.length;
+    const r0 = save0 ? save0.apply(this, arguments) : undefined;
+    const prod = p ? p : (S.products.length > n0 ? S.products[S.products.length - 1] : null);
+    if (prod) { if (own) { prod.ptOwner = own; if (r > 0 && own !== 'me') prod.ptRate = r; else delete prod.ptRate; } else { delete prod.ptOwner; delete prod.ptRate; } save(); }
+    return r0;
+  };
+}
+
+/* ---------------------------------------------------------------- customer form: partner's customer + credit */
+function v22PtCustForm(id) {
+  if (!partnersOn() || !$('fName') || !$('fSave') || $('v22PtCf')) return;
+  const c = getCustomer(id);
+  const box = document.createElement('div');
+  box.className = 'field'; box.id = 'v22PtCf';
+  box.innerHTML = `<label>CUSTOMER OF</label><select id="v22PtCo"><option value="">Me</option>${ptList().map(x => `<option value="${esc(x.id)}" ${c && c.ptOwner === x.id ? 'selected' : ''}>${esc(x.name)}</option>`).join('')}</select>
+    <div id="v22PtCb"><label class="sw-row"><input type="checkbox" id="v22PtCc" ${c && c.ptCredit ? 'checked' : ''} /> <span>The partner allows credit</span></label>
+    <input id="v22PtCl" type="text" inputmode="decimal" placeholder="Credit limit (empty = no limit)" value="${c && num(c.ptLimit) > 0 ? esc(String(c.ptLimit)) : ''}" />
+    <div class="hint">Without his permission the app takes cash only for this customer. His credit and returns go to the partner's account.</div></div>`;
+  const after = $('v22RetD') || $('v21CPin') || $('v21Ded') || $('fPlBox') || $('fPhone').closest('.field');
+  after.after(box);
+  const isV = () => { const on = document.querySelector('#fKind [data-kind].on'); return on ? on.dataset.kind === 'VENDOR' : !!(c && isVendor(c)); };
+  const vis = () => { box.style.display = isV() ? 'none' : ''; $('v22PtCb').style.display = $('v22PtCo').value ? '' : 'none'; };
+  vis();
+  $('v22PtCo').onchange = vis;
+  if ($('fKind')) $('fKind').addEventListener('click', () => setTimeout(vis, 0));
+  $('fSave').parentElement.addEventListener('click', e => {
+    if (!e.target.closest('#fSave')) return;
+    const own = $('v22PtCo').value, cr = $('v22PtCc').checked, lim = round2(num($('v22PtCl').value)), t0 = Date.now(), name = cleanName($('fName').value), vendor = isV();
+    setTimeout(() => {
+      const x = c ? getCustomer(c.id) : S.customers.filter(y => sameText(y.name, name) && num(y.createdAt) >= t0).pop();
+      if (!x) return;
+      if (!vendor && own) { x.ptOwner = own; if (cr) x.ptCredit = true; else delete x.ptCredit; if (lim > 0) x.ptLimit = lim; else delete x.ptLimit; }
+      else { delete x.ptOwner; delete x.ptCredit; delete x.ptLimit; }
+      save();
+    }, 0);
+  }, true);
+}
+
+/* ---------------------------------------------------------------- commission on a saved bill */
+function v22PtCommission(rec, live) {
+  const seller = live ? (live.seller || '') : (rec.seller || '');
+  const per = {};
+  rec.items.forEach((it, i) => {
+    const src = live && live.items[i];
+    const ptr = src ? num(src.ptr) : num(it.ptr);
+    if (it.type === 'SCRAP' || !it.owner || !(ptr > 0) || seller === it.owner) return;
+    per[it.owner] = per[it.owner] || { L: 0, gets: 0 };
+    per[it.owner].L = round2(per[it.owner].L + num(it.total));
+    per[it.owner].gets = round2(per[it.owner].gets + ptr * num(it.qty));
+  });
+  return per;
+}
+function v22PtStamp(rec) {
+  const b = S.current;
+  // return lines of a partner's goods belong to him (no commission is cut)
+  rec.items.forEach((it, i) => {
+    if (!it.owner && it.type === 'SCRAP' && V19_RET.test(it.base || it.name || '')) { const o = v22ProdOwner(v19BaseName(it.base || it.name)); if (o) it.owner = o; }
+    const src = b.items[i];
+    if (src && num(src.ptr) > 0 && it.type !== 'SCRAP') it.ptr = num(src.ptr);
+  });
+  if (b.seller) rec.seller = b.seller;
+}
+function v22PtAdjustShares(rec) {
+  if (!Array.isArray(rec.shares) || !rec.shares.length) return;
+  const per = v22PtCommission(rec, null);
+  const comm = {};
+  Object.keys(per).forEach(pid => {
+    const sh = rec.shares.find(s => s.id === pid);
+    if (!sh) return;
+    const saleOfPid = rec.items.filter(it => it.owner === pid && it.type !== 'SCRAP').reduce((s, it) => s + num(it.total), 0);
+    const adjPart = saleOfPid > 0 ? num(sh.adj) * per[pid].L / saleOfPid : 0;
+    const c = round2(per[pid].L + adjPart - per[pid].gets);
+    if (!c) return;
+    sh.share = round2(sh.share - c);
+    comm[pid] = c;
+  });
+  const total = round2(Object.values(comm).reduce((s, x) => s + x, 0));
+  if (!total) return;
+  let me = rec.shares.find(s => !s.id);
+  if (!me) { me = { id: '', name: 'Unassigned', share: 0, adj: 0 }; rec.shares.push(me); }
+  me.share = round2(me.share + total);
+  rec.comm = comm;
+}
+
+/* ---------------------------------------------------------------- slip in the partner's name */
+function v22PtSlipName(rec) {
+  if (!rec || !partnersOn()) return '';
+  const sale = (rec.items || []).filter(it => it.type !== 'SCRAP');
+  if (!sale.length) return '';
+  const o = sale[0].owner;
+  if (!o || !sale.every(it => it.owner === o)) return '';
+  const p = ptById(o);
+  return p && p.slipName ? p.slipName : '';
+}
+function v22WithShop(rec, fn, self, args) {
+  const nm = v22PtSlipName(rec);
+  if (!nm) return fn.apply(self, args);
+  const keep = S.shopName;
+  S.shopName = nm;
+  try { return fn.apply(self, args); } finally { S.shopName = keep; }
+}
+
+/* ---------------------------------------------------------------- night report */
+function v22PtData(pid, from, to) {
+  const R = { bills: 0, sale: 0, gets: 0, comm: 0, ret: 0, credit: 0, khataIn: 0, rets: [], selfSale: 0 };
+  S.history.forEach(r => {
+    if (r.date < from || r.date >= to) return;
+    let mine = false, getsBill = 0;
+    (r.items || []).forEach(it => {
+      const own = it.owner || (it.type === 'SCRAP' && V19_RET.test(it.base || it.name || '') ? v22ProdOwner(v19BaseName(it.base || it.name)) : '');
+      if (own !== pid) return;
+      mine = true;
+      const tot = num(it.total);
+      if (it.type === 'SCRAP') {
+        if (!V19_RET.test(it.base || it.name || '')) return;
+        R.ret = round2(R.ret + tot); getsBill -= tot;
+        R.rets.push({ who: r.customerName || 'Walking Customer', name: v19BaseName(it.base || it.name), q: num(it.qty), amt: tot, brk: / · not to stock\)$/.test(it.name || '') });
+        return;
+      }
+      R.sale = round2(R.sale + tot);
+      if (r.seller === pid) R.selfSale = round2(R.selfSale + tot);
+      const g = num(it.ptr) > 0 && r.seller !== pid ? round2(num(it.ptr) * num(it.qty)) : tot;
+      getsBill += g; R.comm = round2(R.comm + (tot - g));
+    });
+    if (!mine) return;
+    R.bills++;
+    R.gets = round2(R.gets + getsBill);
+    if (num(r.due) > 0.005 && num(r.net) > 0 && getsBill > 0) R.credit = round2(R.credit + getsBill * Math.min(1, num(r.due) / num(r.net)));
+  });
+  S.customers.filter(c => c.ptOwner === pid).forEach(c => (c.ledger || []).forEach(e => { if (e.date >= from && e.date < to && e.type === 'PAYMENT IN' && num(e.paid) > 0) R.khataIn = round2(R.khataIn + num(e.paid)); }));
+  R.cash = round2(R.gets - R.credit + R.khataIn);
+  return R;
+}
+function openPartnerNight(pid, back) {
+  const p = ptById(pid); if (!p) return;
+  const self = () => openPartnerNight(pid, back);
+  const [from, to] = rangeOf(repView.id, repView.from, repView.to);
+  const D = v22PtData(pid, from, to), rl = v21RangeLabel();
+  const head = `${S.shopName || 'SWIFTBILL POS'} — ${p.name} · ${rl}`;
+  const secs = [
+    { t: `${p.name.toUpperCase()} · SALES`, rows: [[`Sales (${D.bills} bills)`, fmt(D.sale)], ...(D.selfSale ? [[`Sold by ${p.name} himself`, fmt(D.selfSale)]] : []), ['Commission (my selling)', '− ' + fmt(D.comm)], ['Returns (no commission cut)', '− ' + fmt(D.ret)], ['His share', fmt(D.gets), 1]] },
+    { t: 'CASH', rows: [['Credit given (not received yet)', '− ' + fmt(D.credit)], ['Khata received from his customers', '+ ' + fmt(D.khataIn)], [`Cash for ${p.name}`, fmt(D.cash), 1]] },
+    { t: 'RETURNS', rows: D.rets.map(x => [`${x.who} · ${x.name} × ${fmtQty(x.q)}${x.brk ? ' · broken' : ''}`, fmt(x.amt)]) }
+  ];
+  v22Report({
+    title: `🌙 ${p.name} · report`, head, back,
+    chips: v21RangeChips('pn'), chipAttr: 'pn', onChip: id => { repView.id = id; self(); },
+    body: `<div class="v22-wk-big pt"><span>${esc(p.name.toUpperCase())} GETS (CASH)</span><b>${fmt(D.cash)}</b><small>${esc(rl)}</small></div>${secs.map(s => v22Rows(s.t, s.rows)).join('')}
+      <div class="v22-pg"><button type="button" class="btn" id="v22PnPay">💵 Paid ${esc(p.name)}</button><button type="button" class="btn" id="v22PnBiz">📊 His business</button></div>
+      <div class="hint">Cash = his share − credit not received yet + khata his customers paid. Payments to him go in his account (Partners → Account).</div>`,
+    secs
+  });
+  setTimeout(() => { if ($('v22PnPay')) $('v22PnPay').onclick = () => ptPayDialog(pid, self); if ($('v22PnBiz')) $('v22PnBiz').onclick = () => openPartnerBiz(pid, self); }, 0);
+}
+function openPartnerBiz(pid, back) {
+  const p = ptById(pid); if (!p) return;
+  const prods = S.products.filter(x => x.ptOwner === pid);
+  const low = prods.filter(isLow), exp = prods.filter(x => { const d = expDays(x); return d != null && d <= 30; });
+  const sold = new Map(), from = Date.now() - 30 * DAY;
+  S.history.forEach(r => { if (r.date < from) return; (r.items || []).forEach(it => { if (it.owner !== pid || it.type === 'SCRAP') return; const k = v19BaseName(it.base || it.name); sold.set(k, round2((sold.get(k) || 0) + num(it.qty))); }); });
+  const top = [...sold.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const secs = [
+    { t: 'SELLING MOST (30 DAYS)', rows: top.map(([n, q]) => [n, fmtQty(q) + ' sold']) },
+    { t: 'RUNNING LOW', rows: low.map(x => [x.name, `${fmtQty(x.stock)} left · order ${suggestQty(x)}`]) },
+    { t: 'EXPIRING IN 30 DAYS', rows: exp.map(x => [x.name, expDays(x) < 0 ? 'expired' : `in ${expDays(x)} days`]) },
+    { t: 'STOCK', rows: prods.filter(isTracked).map(x => [x.name, fmtQty(x.stock)]) }
+  ];
+  v22Report({
+    title: `📊 ${p.name} · his business`, head: `${S.shopName || 'SWIFTBILL POS'} — ${p.name}'s goods`, back,
+    body: `<div class="v18-stats"><div><span>Items</span><b>${prods.length}</b></div><div><span>Running low</span><b class="bad">${low.length}</b></div><div><span>Expiring</span><b class="bad">${exp.length}</b></div></div>
+      ${secs.map(s => v22Rows(s.t, s.rows)).join('')}
+      <div class="v22-pg"><button type="button" class="btn primary" id="v22PbPo">🛒 Purchase list → ${esc(p.name)}</button></div>`,
+    secs
+  });
+  setTimeout(() => { if ($('v22PbPo')) $('v22PbPo').onclick = () => {
+    if (!low.length) return toast('Nothing is running low');
+    openWhatsApp(p.phone || '', [`*${S.shopName || ''} — purchase list for ${p.name}*`, ...low.map(x => `${x.name}: ${suggestQty(x)} (left ${fmtQty(x.stock)})`)].join('\n'));
+  }; }, 0);
+}
+function v22PtSettings(pid, back) {
+  const p = ptById(pid); if (!p) return;
+  openModal({
+    title: `⚙ ${p.name}`,
+    back,
+    body: `<div class="field"><label>NAME ON HIS SLIPS (bill with only his goods)</label><input id="v22PsN" maxlength="40" value="${esc(p.slipName || '')}" placeholder="e.g. ${esc(p.name)} Traders" /></div>
+      <div class="two"><div class="field"><label>CODE ON LABELS</label><input id="v22PsC" maxlength="3" value="${esc(p.code || p.name.slice(0, 1).toUpperCase())}" /></div>
+      <div class="field"><label>WHATSAPP (night report)</label><input id="v22PsP" type="tel" maxlength="20" value="${esc(p.phone || '')}" /></div></div>
+      <div class="v22-pg"><button type="button" class="btn" id="v22PsR">🌙 Night report</button><button type="button" class="btn" id="v22PsB">📊 His business</button></div>`,
+    footer: `<button class="btn grow primary" id="v22PsOk">Save</button>`,
+    onMount: () => {
+      $('v22PsR').onclick = () => openPartnerNight(pid, () => v22PtSettings(pid, back));
+      $('v22PsB').onclick = () => openPartnerBiz(pid, () => v22PtSettings(pid, back));
+      $('v22PsOk').onclick = () => {
+        const n = cleanName($('v22PsN').value).slice(0, 40), c = cleanName($('v22PsC').value).slice(0, 3), ph = String($('v22PsP').value || '').trim();
+        if (n) p.slipName = n; else delete p.slipName;
+        if (c) p.code = c; else delete p.code;
+        if (ph) p.phone = ph; else delete p.phone;
+        save(); toast('Saved'); (back || closeModal)();
+      };
+    }
+  });
+}
+function v22SellerSheet() {
+  const cur = S.current.seller || '';
+  openModal({
+    title: 'Who is selling?',
+    body: `<p class="muted" style="font-size:13px;margin:0 0 8px">Me: everything above a partner's rate is my commission. A partner himself: his goods' whole sale is his.</p>
+      <div class="pl-list"><button type="button" class="row ${cur ? '' : 'on'}" data-sel=""><div class="row-main"><div class="row-t">Me</div></div>${cur ? '' : '✓'}</button>
+      ${ptList().map(p => `<button type="button" class="row ${cur === p.id ? 'on' : ''}" data-sel="${esc(p.id)}"><div class="row-main"><div class="row-t">${esc(p.name)} himself</div></div>${cur === p.id ? '✓' : ''}</button>`).join('')}</div>`,
+    footer: `<button class="btn grow" id="v22SsNo">Close</button>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => { const b = e.target.closest('[data-sel]'); if (!b) return; if (b.dataset.sel) S.current.seller = b.dataset.sel; else delete S.current.seller; save(); closeModal(); render(); toast('Seller: ' + (b.dataset.sel ? ptName(b.dataset.sel) + ' himself' : 'Me')); });
+      $('v22SsNo').onclick = closeModal;
+    }
+  });
+}
+/* rate list / order link: whose goods */
+function v22RLOwnerOk(p, owner) {
+  const o = owner != null ? owner : v22RL.owner;
+  if (!o || !partnersOn()) return true;
+  return o === 'me' ? (!p.ptOwner || p.ptOwner === 'me') : p.ptOwner === o;
+}
+function v22RLOwnerChips() {
+  if (!partnersOn() || !S.products.some(p => p.ptOwner)) return '';
+  const o = v22RL.owner || '';
+  return `<div class="field"><label>WHOSE GOODS</label><div class="chips"><button type="button" class="chip ${!o ? 'on' : ''}" data-rlo="">All</button><button type="button" class="chip ${o === 'me' ? 'on' : ''}" data-rlo="me">Mine</button>${ptList().map(p => `<button type="button" class="chip ${o === p.id ? 'on' : ''}" data-rlo="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div>`;
+}
+function v22OLOwnerChips() {
+  if (!partnersOn() || !S.products.some(p => p.ptOwner)) return '';
+  const o = v22OL.owner || '';
+  return `<div class="field"><label>WHOSE GOODS</label><div class="chips"><button type="button" class="chip ${!o ? 'on' : ''}" data-olo="">All</button><button type="button" class="chip ${o === 'me' ? 'on' : ''}" data-olo="me">Mine</button>${ptList().map(p => `<button type="button" class="chip ${o === p.id ? 'on' : ''}" data-olo="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div></div>`;
+}
+
+/* ---------------------------------------------------------------- wiring */
+function v22PartnersBoot() {
+  if (v22Staff()) return;
+  const pf0 = openProductForm;
+  openProductForm = function (p) {
+    const r = pf0.apply(this, arguments);
+    try { v22PtProductForm(p); } catch (e) { console.error(e); }
+    return r;
+  };
+  const cf0 = openCustomerForm;
+  openCustomerForm = function (id) {
+    const r = cf0.apply(this, arguments);
+    try { v22PtCustForm(id); } catch (e) { console.error(e); }
+    return r;
+  };
+  // a partner's product: its line goes to him, with his rate
+  const withOwner = (p, fn) => {
+    const pid = p && p.ptOwner === 'me' ? 'me' : p && p.ptOwner && ptById(p.ptOwner) && !ptById(p.ptOwner).gone ? p.ptOwner : '';
+    if (!pid) return fn();
+    if (pid === 'me') { const pc0 = ptCur; ptCur = () => ''; try { return fn(); } finally { ptCur = pc0; } }
+    const pc0 = ptCur;
+    ptCur = () => pid;
+    try { return fn(); } finally { ptCur = pc0; }
+  };
+  const ap0 = addProductToBill;
+  addProductToBill = function (p) {
+    const r = withOwner(p, () => ap0.apply(this, arguments));
+    if (p && p.ptOwner && num(p.ptRate) > 0) { S.current.items.forEach(it => { if (it.owner === p.ptOwner && sameText(it.name, p.name) && it.ptr == null) it.ptr = v22PtRate(p); }); }
+    return r;
+  };
+  const al0 = v18AddLine;
+  v18AddLine = function (p, o, qty, vendor) {
+    if (vendor) return al0.apply(this, arguments);
+    const r = withOwner(p, () => al0.apply(this, arguments));
+    if (p && p.ptOwner && num(p.ptRate) > 0) { const nm = v18LineName(p, o); S.current.items.forEach(it => { if (it.owner === p.ptOwner && sameText(it.name, nm) && it.ptr == null) it.ptr = v22PtRate(p, o); }); }
+    return r;
+  };
+  // saved bill: commission, returns to the partner, seller
+  const ps0 = ptStampBill;
+  ptStampBill = function (rec) {
+    try { v22PtStamp(rec); } catch (e) { console.error(e); }
+    const r = ps0.apply(this, arguments);
+    try { v22PtAdjustShares(rec); } catch (e) { console.error(e); }
+    return r;
+  };
+  // credit for a partner's customer only if he allows
+  const cb0 = completeBill;
+  completeBill = function () {
+    const b = S.current, c = b.customerId && getCustomer(b.customerId);
+    if (c && c.ptOwner && ptById(c.ptOwner)) {
+      const t = calcTotals(b), due = round2(t.net - (t.payOut ? -t.cashAbs : t.cashAbs));
+      if (!t.payOut && due > 0.005) {
+        if (!c.ptCredit) return toast(`${ptName(c.ptOwner)} has not allowed credit for ${c.name} — take cash`);
+        if (num(c.ptLimit) > 0 && num(c.balance) + due > num(c.ptLimit) + 0.005) return toast(`Over ${c.name}'s credit limit (${fmt(c.ptLimit)}) set by ${ptName(c.ptOwner)}`);
+      }
+    }
+    return cb0.apply(this, arguments);
+  };
+  // slips in the partner's name
+  [['invoiceHTML'], ['receiptText'], ['receiptEscPos'], ['billShortText']].forEach(([fn]) => {
+    const f0 = window[fn];
+    if (typeof f0 !== 'function') return;
+    const w = function (rec) { return v22WithShop(rec, f0, this, arguments); };
+    if (fn === 'invoiceHTML') invoiceHTML = w; else if (fn === 'receiptText') receiptText = w; else if (fn === 'receiptEscPos') receiptEscPos = w; else billShortText = w;
+  });
+  // barcode labels: small partner code
+  const lt0 = v19LblText;
+  v19LblText = function (p) {
+    const r = lt0.apply(this, arguments);
+    if (p && p.ptOwner && ptById(p.ptOwner)) r.shop = `${r.shop} · ${v22PtCode(p.ptOwner)}`;
+    return r;
+  };
+  // side menu: seller
+  if (typeof v21DrawDrawer === 'function') {
+    const dd0 = v21DrawDrawer;
+    v21DrawDrawer = function () {
+      const r = dd0.apply(this, arguments);
+      const own = $('v21Dw') && $('v21Dw').querySelector('[data-v21="owner"]');
+      if (partnersOn() && !$('v22DwSel')) {
+        const html = `<button type="button" class="v21-row" id="v22DwSel" data-v22="seller"><span>Seller: ${esc(S.current.seller ? ptName(S.current.seller) + ' himself' : 'Me')}</span><small>Change</small></button>`;
+        if (own) own.insertAdjacentHTML('afterend', html);
+      }
+      return r;
+    };
+    document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-v22="seller"]'); if (b) { if (typeof v21CloseDrawer === 'function') v21CloseDrawer(); v22SellerSheet(); } });
+  }
+  // Partners screen: ⚙ settings · 🌙 report · 📊 business on each partner
+  const op0 = openPartners;
+  openPartners = function (onBack) {
+    const r = op0.apply(this, arguments);
+    try {
+      document.querySelectorAll('#ptRows [data-pren]').forEach(b => {
+        const pid = b.dataset.pren;
+        if (b.parentElement.querySelector(`[data-pset="${pid}"]`)) return;
+        b.insertAdjacentHTML('beforebegin', `<button type="button" class="btn sm" data-pset="${esc(pid)}" aria-label="Partner settings">⚙</button><button type="button" class="btn sm" data-pngt="${esc(pid)}" aria-label="Night report">🌙</button>`);
+      });
+      const rows = $('ptRows');
+      if (rows) rows.addEventListener('click', e => {
+        const s = e.target.closest('[data-pset]'), n = e.target.closest('[data-pngt]');
+        if (s) { e.stopPropagation(); v22PtSettings(s.dataset.pset, () => openPartners(onBack)); }
+        if (n) { e.stopPropagation(); openPartnerNight(n.dataset.pngt, () => openPartners(onBack)); }
+      }, true);
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* ---------------------------------------------------------------- 2.1 settings entries + boot */
+function v22SettingsBoot() {
+  const m0 = openMenu;
+  openMenu = function () {
+    const r = m0.apply(this, arguments);
+    try {
+      const body = $('mBody');
+      if (body && !CLIENT_MODE && !$('v22Set')) {
+        const html = `<div class="v22-set" id="v22Set">
+          <button type="button" class="btn" data-v22s="pin">🔒 Owner PIN${v22HasOwnerPin() ? ' · on' : ''}</button>
+          <button type="button" class="btn" data-v22s="ret">↩ Return rules</button>
+          <button type="button" class="btn" data-v22s="tile">🧩 Product tiles: ${S.tileSort === 'az' ? 'A–Z' : 'Most sold'}</button>
+          <button type="button" class="btn" data-v22s="rate">📄 Rate list PDF</button>
+          <button type="button" class="btn" data-v22s="staff">📲 Staff phone file</button>
+          <button type="button" class="btn" data-v22s="order">📥 Paste WhatsApp order</button>
+          <button type="button" class="btn" data-v22s="cards">🪪 Customer cards on A4</button>
+          <button type="button" class="btn" data-v22s="vcards">🪪 Vendor cards on A4</button>
+        </div>`;
+        if ($('v21PcItem')) $('v21PcItem').insertAdjacentHTML('afterend', html); else body.insertAdjacentHTML('afterbegin', html);
+        $('v22Set').addEventListener('click', e => {
+          const b = e.target.closest('[data-v22s]'); if (!b) return;
+          const k = b.dataset.v22s;
+          if (k === 'pin') return v22HasOwnerPin() ? v22AskOwner('Enter the current owner PIN to change it.', () => v22OwnerPinSetup(openMenu)) : v22OwnerPinSetup(openMenu);
+          if (k === 'ret') return v22ReturnRules(openMenu);
+          if (k === 'tile') { S.tileSort = S.tileSort === 'az' ? 'use' : 'az'; v22.snap = null; save(); render(); toast('Product tiles: ' + (S.tileSort === 'az' ? 'A–Z' : 'most sold first (stay in place during a bill)')); return openMenu(); }
+          if (k === 'rate') return openRateList(openMenu);
+          if (k === 'staff') return v22StaffFileOpen(openMenu);
+          if (k === 'order') return v22PasteOrder();
+          if (k === 'cards') return v22CardSheet('C', openMenu);
+          if (k === 'vcards') return v22CardSheet('V', openMenu);
+        });
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+function v22Boot() {
+  try { v22CoreBoot(); } catch (e) { console.error('2.1 core', e); }
+  try { v22MoreBoot(); } catch (e) { console.error('2.1 returns / reports', e); }
+  try { v22OrderBoot(); } catch (e) { console.error('2.1 order link', e); }
+  try { v22SettingsBoot(); } catch (e) { console.error('2.1 settings', e); }
+  try { v22WorkersBoot(); } catch (e) { console.error('2.1 workers', e); }
+  try { v22PartnersBoot(); } catch (e) { console.error('2.1 partners', e); }
+  try { v22StaffBoot(); } catch (e) { console.error('2.1 staff phone', e); }
+}
 function v21Boot() {
   try { v21ChromeBoot(); } catch (e) { console.error('1.11 bill screen', e); }
   try { if (typeof v21BookBoot === 'function') v21BookBoot(); } catch (e) { console.error('1.11 book', e); }
@@ -20707,13 +22968,16 @@ function v21Boot() {
   try { if (typeof v21ReportsBoot === 'function') v21ReportsBoot(); } catch (e) { console.error('1.12 reports', e); }
   try { if (typeof v21LotsBoot === 'function') v21LotsBoot(); } catch (e) { console.error('1.12 lots', e); }
   try { if (typeof v21ShelfBoot === 'function') v21ShelfBoot(); } catch (e) { console.error('2.0 shelf / price check', e); }
+  try { if (typeof v22Boot === 'function') v22Boot(); } catch (e) { console.error('2.1', e); }
 }
 
 /* =====================================================================
    15. BOOT
    ===================================================================== */
 driveHandleRedirect();                 // coming back from Google's Drive permission page
-if (location.hash.startsWith('#inv=')) {
+if (location.hash.startsWith('#ord=')) {
+  v22BootCatalog();                    // customer opened a WhatsApp order link
+} else if (location.hash.startsWith('#inv=')) {
   bootClientView();                    // customer opened a shared e-invoice link
 } else {
   load();
