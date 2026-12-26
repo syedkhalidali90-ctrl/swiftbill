@@ -7372,7 +7372,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.3.1';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -23465,7 +23465,18 @@ const V24_FILE = 'shop.json';
 const V24_TOK = 'sb_ghtok';
 const v24Cfg = () => Object.assign({ card: true, hideOut: true, ask: true }, S.shopCat || {});
 const v24Stamp = () => checksum(JSON.stringify(S.products.map(p => [p.key, p.name, num(p.rate), num(p.cost), p.plf || 0, p.sizes || 0, p.colors || 0, p.packs || 0, p.barcode || '', p.vbc || 0, catOf(p)])) + JSON.stringify(S.priceLists || []) + JSON.stringify(S.customers.filter(c => c.card && c.pcPin).map(c => [c.id, c.card, c.pcPin, c.priceListId || ''])));
-const v24ShopURL = () => { const b = invoiceBaseURL(false); return b ? b + '#shop' : ''; };
+/** This shop's own GitHub place is connected on this device (key + repository). */
+const v24Ready = () => !!(S.ghRepo && v24Tok());
+/** QR / link of THIS shop's catalog. Same site as the repository → #shop; otherwise #shop=owner/repo (rates read from that repository). */
+function v24ShopURL() {
+  if (!v24Ready()) return '';
+  let b = invoiceBaseURL(false); if (!b) return '';
+  b = b.split('?')[0]; if (!b.endsWith('/') && !/\.html?$/i.test(b)) b += '/';
+  const [o, r] = String(S.ghRepo).split('/');
+  const own = r && (r.toLowerCase() === (o + '.github.io').toLowerCase() ? `https://${o}.github.io/` : `https://${o}.github.io/${r}/`).toLowerCase();
+  const site = b.replace(/index\.html?$/i, '').toLowerCase();
+  return site === own ? b + '#shop' : b + '#shop=' + encodeURIComponent(S.ghRepo);
+}
 
 /* ---------------------------------------------------------------- crypto */
 const v24B64 = bytes => { let s = ''; const u = new Uint8Array(bytes); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
@@ -23515,12 +23526,7 @@ async function v24BuildShop() {
   }
   return F;
 }
-const v24GhRepo = () => {
-  if (S.ghRepo) return S.ghRepo;
-  const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname || '');
-  const seg = (location.pathname || '').split('/').filter(Boolean)[0];
-  return m ? (seg && !/\.html?$/i.test(seg) ? `${m[1]}/${seg}` : `${m[1]}/${m[1]}.github.io`) : '';
-};
+const v24GhRepo = () => S.ghRepo || '';
 const v24Tok = () => { try { return localStorage.getItem(V24_TOK) || ''; } catch (e) { return ''; } };
 async function v24Gh(path, opts) {
   const r = await fetch('https://api.github.com/repos/' + v24GhRepo() + path, Object.assign({}, opts, {
@@ -23542,7 +23548,7 @@ async function v24Publish(btn, back) {
     const p = await v24Gh('/contents/' + V24_FILE, { method: 'PUT', body: JSON.stringify(Object.assign({ message: 'Rates update ' + new Date().toISOString().slice(0, 16).replace('T', ' '), content }, sha ? { sha } : {})) });
     if (!p.ok) { let m = ''; try { m = (await p.json()).message || ''; } catch (e) { /* ignore */ } throw new Error('GitHub answered ' + p.status + (m ? ': ' + m : '')); }
     S.shopCatAt = Date.now(); S.shopCatStamp = v24Stamp(); S.shopCatN = F.it.length; save();
-    toast(`✓ Rates online · ${F.it.length} items · live in about a minute`);
+    toast(`✓ Rates online · ${F.it.length} items · live in a few minutes`);
     v24ShopScreen(back);
   } catch (e) {
     console.error(e);
@@ -23570,12 +23576,15 @@ function v24ShopScreen(back) {
   openModal({
     title: '📲 Shop QR & catalog',
     back,
-    body: `${url ? `<div class="v24-qr"><div class="v24-qr-i">${v24QR(url, 3)}</div><div><b>Your shop QR</b><small>Same QR forever. Print it once. Customers scan it with the phone camera.</small>
+    body: !v24Ready() ? `<div class="v22-box"><b>Connect your own GitHub first</b><div class="hint" style="margin-top:6px">The shop QR shows <b>your</b> items and rates. They are kept in a small file on <b>your own free GitHub</b>. Until it is connected on this device, there is no QR, poster or catalog here.</div>
+        <div class="hint">1. Make a free account at github.com · 2. Make a <b>public</b> repository (any name, e.g. shop-rates) · 3. Make a key for it (Contents: Read and write) · 4. Tap 🔑 below and paste it.</div>
+        <button type="button" class="btn primary full" id="v24Key" style="margin-top:8px">🔑 Connect GitHub</button></div>
+      <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn" id="v24Wn">📇 Walk-in numbers · ${(S.walkins || []).length}</button></div>` : `${url ? `<div class="v24-qr"><div class="v24-qr-i">${v24QR(url, 3)}</div><div><b>Your shop QR</b><small>Same QR forever. Print it once. Customers scan it with the phone camera.</small>
         <div class="v24-qr-b"><button type="button" class="btn" id="v24Pos">🖨 Poster</button><button type="button" class="btn" id="v24Big">🖥 Show</button></div></div></div>` : '<div class="v22-note">Set the <b>Public invoice page URL</b> in Settings first.</div>'}
       <div class="sec-title">RATES ONLINE</div>
       <div class="v22-box"><div class="row-s">${S.shopCatAt ? `Last update: ${esc(fmtDate(S.shopCatAt))} · ${num(S.shopCatN).toLocaleString('en-US')} items` : 'Not online yet'}${changed ? ' · <b style="color:#b45309">rates changed since</b>' : ''}</div>
         <button type="button" class="btn primary full" id="v24Pub" style="margin-top:8px">🔄 Update rates online</button>
-        <div class="hint">Everyone who opens the QR or link sees the new rates about a minute later. No new link to send.</div></div>
+        <div class="hint">Everyone who opens the QR or link sees the new rates within a few minutes. No new link to send.</div></div>
       <div class="sec-title">WHAT THE CATALOG DOES</div>
       ${sw('v24Card', cfg.card, 'Card + PIN opens own rates', `${cards} customer${cards === 1 ? '' : 's'} with a card and PIN. Other price lists stay locked.`)}
       ${sw('v24Hide', cfg.hideOut, 'Hide out-of-stock items', 'Items that ran out are hidden; sizes / colours that ran out are greyed and cannot be chosen.')}
@@ -23584,6 +23593,7 @@ function v24ShopScreen(back) {
       <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn" id="v24Wn">📇 Walk-in numbers · ${(S.walkins || []).length}</button><button type="button" class="btn" id="v24Key">🔑 GitHub key ${v24Tok() ? '✓' : ''}</button>
         <button type="button" class="btn" id="v24Try">👀 Open the catalog</button><button type="button" class="btn" id="v24Dl">⬇ Save shop.json</button></div>`,
     onMount: () => {
+      if (!v24Ready()) { const me0 = () => v24ShopScreen(back); $('v24Key').onclick = () => v24KeyScreen(me0); $('v24Wn').onclick = () => v24Walkins(me0); return; }
       const keep = () => { S.shopCat = { card: $('v24Card').checked, hideOut: $('v24Hide').checked, ask: $('v24Ask').checked }; save(); };
       ['v24Card', 'v24Hide', 'v24Ask'].forEach(id => { $(id).onchange = keep; });
       const me = () => v24ShopScreen(back);
@@ -23617,17 +23627,17 @@ function v24KeyScreen(back) {
   openModal({
     title: '🔑 Connect GitHub (once)', back,
     body: `<p class="muted" style="font-size:13px;margin:0 0 8px">So the app can update your rates file (shop.json) on your own site. The key stays on this device.</p>
-      <div class="field"><label>Your site (owner / repository)</label><input id="v24Repo" type="text" autocomplete="off" value="${esc(v24GhRepo())}" placeholder="name / swiftbill" /></div>
+      <div class="field"><label>Your site (owner / repository)</label><input id="v24Repo" type="text" autocomplete="off" value="${esc(v24GhRepo())}" placeholder="your-name/shop-rates" /></div>
       <div class="field"><label>Key from GitHub</label><input id="v24Tk" type="password" autocomplete="off" value="${esc(tok)}" placeholder="github_pat_…" /></div>
       <div id="v24KeyR" class="hint"></div>
-      <div class="v22-box"><b>How to get the key (once)</b><div class="hint">GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Only this repository · Contents: Read and write. Copy the key and paste it here.</div></div>`,
+      <div class="v22-box"><b>How to get the key (once)</b><div class="hint">Use your <b>own</b> GitHub account and a <b>public</b> repository. GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Only this repository · Contents: Read and write. Copy the key and paste it here.</div></div>`,
     footer: `${tok ? '<button class="btn grow" id="v24KeyDel">Remove key</button>' : ''}<button class="btn grow primary" id="v24KeyOk">Test and save</button>`,
     onMount: () => {
       if ($('v24KeyDel')) $('v24KeyDel').onclick = () => { try { localStorage.removeItem(V24_TOK); } catch (e) { /* ignore */ } toast('Key removed'); back(); };
       $('v24KeyOk').onclick = async () => {
         const repo = String($('v24Repo').value || '').trim().replace(/^https?:\/\/github\.com\//i, '').replace(/\s+/g, '').replace(/\/+$/, '');
         const t = String($('v24Tk').value || '').trim();
-        if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return toast('Write it like: name/swiftbill');
+        if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return toast('Write it like: your-name/shop-rates');
         if (!t) return toast('Paste the key');
         $('v24KeyR').textContent = 'Checking…';
         try {
@@ -23637,6 +23647,7 @@ function v24KeyScreen(back) {
           if (!r.ok) throw new Error('GitHub answered ' + r.status);
           const j = await r.json();
           if (j.permissions && j.permissions.push === false) throw new Error('the key can read but not write — set Contents: Read and write');
+          if (j.private) throw new Error('this repository is private — make it public (Settings → Change visibility) so customers can read the rates');
           S.ghRepo = repo; save();
           try { localStorage.setItem(V24_TOK, t); } catch (e) { /* ignore */ }
           toast('✓ GitHub connected'); back();
@@ -23756,12 +23767,14 @@ async function v24BootShop() {
   try { if (window.caches) caches.keys().then(ks => ks.forEach(k => caches.open(k).then(c => c.keys().then(rs => rs.forEach(r => { if (r.url.includes(V24_FILE)) c.delete(r); }))))); } catch (e) { /* ignore */ }
   let F = null, old = false;
   try {
-    const r = await fetch(new URL(V24_FILE, location.href.split('#')[0]).href + '?t=' + Date.now(), { cache: 'no-store' });
+    const rm = /^#shop=([\w.-]+(?:%2F|\/)[\w.-]+)/i.exec(location.hash || '');
+    const src = rm ? `https://raw.githubusercontent.com/${decodeURIComponent(rm[1])}/HEAD/${V24_FILE}` : new URL(V24_FILE, location.href.split('#')[0]).href;
+    const r = await fetch(src + '?t=' + Date.now(), { cache: 'no-store' });
     if (!r.ok) throw new Error(String(r.status));
     F = await r.json();
-    try { localStorage.setItem('sb_shopcat', JSON.stringify({ at: Date.now(), F })); } catch (e) { /* too big — fine */ }
+    try { localStorage.setItem('sb_shopcat', JSON.stringify({ at: Date.now(), h: location.hash.split('&')[0], F })); } catch (e) { /* too big — fine */ }
   } catch (e) {
-    try { const c = JSON.parse(localStorage.getItem('sb_shopcat') || 'null'); if (c && c.F && Date.now() - c.at < 12 * 36e5) { F = c.F; old = true; } } catch (e2) { /* ignore */ }
+    try { const c = JSON.parse(localStorage.getItem('sb_shopcat') || 'null'); if (c && c.F && c.h === location.hash.split('&')[0] && Date.now() - c.at < 12 * 36e5) { F = c.F; old = true; } } catch (e2) { /* ignore */ }
   }
   if (!F || !Array.isArray(F.it)) { cv.innerHTML = clientMessage('📶', 'Rates could not load', 'Check the internet and open the link again. The shop has to put its rates online first.'); return; }
   const P = Object.assign({}, F, { shop: true, c: '', k: '', pl: 'Retail', lk: F.cards && Object.keys(F.cards).length > 0 });
