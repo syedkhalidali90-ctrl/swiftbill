@@ -11,7 +11,7 @@
 <script>
   /* Customers opening an e-invoice link (#inv=) must not be offered "Install app":
      the installable-app manifest is attached only for the shop app itself. */
-  if (!/^#inv=/.test(location.hash)) {
+  if (!/^#(inv=|ord=|shop\b)/.test(location.hash) && !(/^#obill=/.test(location.hash) && !(function () { try { return (JSON.parse(localStorage.getItem("swiftbill_pos_v1") || "{}").products || []).length; } catch (e) { return 1; } })())) {
     var mf = document.createElement("link"); mf.rel = "manifest"; mf.href = "manifest.json";
     document.head.appendChild(mf);
   }
@@ -7377,7 +7377,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.2';
+const APP_VERSION = '2.3.3';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -22069,7 +22069,7 @@ function v22Catalog(P, cv) {
     if (P.shop && typeof v24ShopSend === 'function') return v24ShopSend(P, lines, code, T);
     const tok = await encodeInvoice({ v: 1, k: P.k, c: P.c, d: P.d, l: code });
     const base = location.href.split('#')[0];
-    const txt = [`🛒 *Order · ${P.c}*`, ...lines, `*Total ${money(T.t)}*`, '', `Open in SwiftBill: ${base}#obill=${tok}`].join('\n');
+    const txt = [`🛒 *Order · ${P.c}*`, ...lines, `*Total ${money(T.t)}*`, '', `Shop code (for the shop only): ${base}#obill=${tok}`].join('\n');
     location.href = `https://wa.me/${P.w || ''}?text=${encodeURIComponent(txt)}`;
   };
   if (P.it.every(it => it[2] < 0)) $('v22CatC').style.display = 'none';
@@ -22183,6 +22183,7 @@ function v22PasteOrder() {
 function v22OrderBoot() {
   if (CLIENT_MODE) return;
   const h = location.hash || '';
+  if (h.startsWith('#obill=') && !(S.products || []).length && typeof v24OrderNotShop === 'function') { v24OrderNotShop(); return; }
   if (h.startsWith('#obill=')) {
     const raw = h.slice(7);
     let token = raw; try { token = decodeURIComponent(raw); } catch (e) { /* keep */ }
@@ -23858,7 +23859,7 @@ function v24ShopSend(P, lines, code, T) {
     const tok = await encodeInvoice(Object.assign({ v: 1, k: P.k || '', c: P.k ? P.c : (me.n || 'Walk-in'), d: P.d, l: code, sh: 1 }, P.k ? {} : { wn: me.n || '', wp: me.p || '', wo: me.o ? 1 : 0, wd: me.d ? 1 : 0, wa: me.d ? (me.a || '') : '' }));
     const base = location.href.split('#')[0];
     const head = P.k ? [`🛒 *Order · ${P.c}*`] : [`🛒 *Order · ${me.n || 'Walk-in'}*`, me.p ? `📞 ${me.p}` : '', me.d ? `🚚 Deliver: ${me.a || ''}` : '🏬 In the shop'].filter(Boolean);
-    const txt = [...head, ...lines, `*Total ${v24Money(T.t)}*`, '', `Open in SwiftBill: ${base}#obill=${tok}`].join('\n');
+    const txt = [...head, ...lines, `*Total ${v24Money(T.t)}*`, '', `Shop code (for the shop only): ${base}#obill=${tok}`].join('\n');
     location.href = `https://wa.me/${P.w || ''}?text=${encodeURIComponent(txt)}`;
   };
   if (P.k || !P.ask) return go({});
@@ -23927,6 +23928,18 @@ function v24ClipBoot() {
   window.addEventListener('focus', () => setTimeout(v24ClipCheck, 300));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(v24ClipCheck, 300); });
   setTimeout(v24ClipCheck, 1800);
+}
+
+
+/** A customer tapped the shop code in his own sent order: no shop data here → no billing screen. */
+function v24OrderNotShop() {
+  try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* ignore */ }
+  window.addEventListener('beforeinstallprompt', e => e.preventDefault());
+  const r = $('licRoot'); if (r) r.remove(); document.body.classList.remove('lic-locked');
+  document.body.classList.add('client');
+  $('app').classList.add('hidden');
+  const cv = $('clientView'); cv.classList.remove('hidden');
+  cv.innerHTML = clientMessage('✓', 'Your order was sent to the shop', 'This code is for the shop\'s billing app. You don\'t need to open it — the shop will contact you on WhatsApp.');
 }
 
 /* ---------------------------------------------------------------- wiring */
