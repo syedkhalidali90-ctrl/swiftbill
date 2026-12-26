@@ -2837,6 +2837,307 @@ body.v24-ns #licRoot{display:none!important}
 #v24Pz{position:fixed;inset:0;z-index:100000;background:rgba(15,27,61,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Roboto,Arial,sans-serif}
 #v24Pz>div{background:#fff;border-radius:20px;padding:22px;max-width:420px;text-align:center;color:#0f1b3d}#v24Pz b{font-size:18px}#v24Pz p{color:#4a5578;font-size:14px;line-height:1.5}
 #v24Pz button{height:46px;padding:0 18px;border:0;border-radius:12px;background:#22398a;color:#fff;font-weight:800;font-size:15px}
+
+/* 2.4 */
+.v25-bad { outline: 2px solid #dc2626 !important; background: #fef2f2 !important; color: #b91c1c !important; }
+
+.v25-warn { outline: 2px solid #f59e0b !important; background: #fffbeb !important; }
+#v25Ud { position: fixed; left: 50%; bottom: 76px; transform: translate(-50%, 20px); z-index: 9999; display: flex; gap: 12px; align-items: center; background: #1f2937; color: #fff; padding: 8px 10px 8px 14px; border-radius: 12px; font: 600 14px system-ui, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); opacity: 0; pointer-events: none; transition: .2s; }
+#v25Ud.on { opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
+#v25Ud button { background: #fbbf24; color: #111; border: 0; border-radius: 8px; padding: 6px 10px; font-weight: 800; }
+
+/* 2.5 settings: design row + Aurora colours */
+.v26-tones { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.v26-tones[hidden] { display: none; }
+.v26-tones button { display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid #d5deea; background: #fff; font-weight: 700; font-size: 13px; }
+.v26-tones button i { width: 16px; height: 16px; border-radius: 50%; background: linear-gradient(135deg, var(--a), var(--b)); }
+.v26-tones button.on { outline: 2px solid var(--a); }
+#v21Design .v21-seg { display: flex !important; }
+#v21Design .v21-seg > button { flex: 1 1 0; }
+#v21Design .v21-seg > .v26-pal { flex: 0 0 48px; }
+#v21Design .v21-seg > .v26-pal[hidden] { display: none; }
+/* 2.5 Aurora design — only when Settings → Bill screen → Aurora (html[data-aurora]) */
+html[data-aurora] body.v21c{--ink:#132043;--muted:#51607b;background:linear-gradient(145deg,var(--g-soft),#f6f8fd 64%)!important;font-family:system-ui,sans-serif}
+html[data-aurora] body.v21c #app{background:transparent!important}
+html[data-aurora] body.v21c .v21-bar,html[data-aurora] .v21-dh,html[data-aurora] .sheet-h{background:radial-gradient(ellipse at 90% -130%,#ffffff88,transparent 75%),linear-gradient(112deg,var(--g-dark),var(--g1) 65%,var(--g2))!important;color:white!important}
+html[data-aurora] .sheet-h h2,html[data-aurora] .sheet-h button{color:white!important}
+html[data-aurora] body.v21c .v21-bar{padding:5px 8px}
+html[data-aurora] body.v21c .v21-sum{padding:4px 12px;background:#ffffffc9;border-bottom:1px solid var(--g-soft)}
+html[data-aurora] body.v21c .v21-net b{color:var(--g1);font-size:20px}
+html[data-aurora] .v21-cust,html[data-aurora] .v21-ib{border:1px solid #ffffff38;box-shadow:inset 0 1px 1px #fff3}
+html[data-aurora] .v21-top .v21-cust,html[data-aurora] .v21-top .v21-ib{height:39px}
+html[data-aurora] body.v21c .items:not(table){gap:5px!important;padding:6px!important;align-content:start}
+html[data-aurora] body.v21c[data-look] .item{box-shadow:0 2px 4px #24325a0b;background:#ffffffef;border-radius:12px;border:1px solid #dae1ee;padding:4px 7px;column-gap:5px}
+html[data-aurora] body.v21c[data-look] .item.scrap{background:#fff1e9;border-color:#f8b090}
+html[data-aurora] body.v21c[data-look] .item .badge{background:var(--g-soft);color:var(--g1)}
+html[data-aurora] body.v21c .item .qty{border:1px solid #d6deef;background:#f1f5fb}
+html[data-aurora] body.v21c .pad{background:linear-gradient(155deg,#fff,var(--g-soft))!important;padding:8px!important;gap:6px!important;border:1px solid #fff;box-shadow:0 -3px 12px #182c5010}
+html[data-aurora] body.v21c .display{background:linear-gradient(115deg,var(--g-dark),var(--g1))!important;color:white!important;border-radius:12px!important;padding:5px 9px!important}
+html[data-aurora] body.v21c .disp-val,html[data-aurora] body.v21c .disp-hint{color:white!important}
+html[data-aurora] body.v21c #keys .k,html[data-aurora] body.v21c .v21-t,html[data-aurora] .v21-row,html[data-aurora] .pg,html[data-aurora] .hub-t{box-shadow:inset 0 1px 1px #fff,0 2px 3px #1a235922!important;transition:background .18s,transform .14s,box-shadow .2s!important}
+html[data-aurora] body.v21c #keys .k:not(.add):not(.c):not(.x):not(.eq){background:linear-gradient(#fff,#f0f3ff)!important;color:#101c3d!important;border:1px solid #d5deea!important;border-radius:12px!important}
+html[data-aurora] body.v21c #keys .add,html[data-aurora] body.v21c .act.final,html[data-aurora] body.v21c .v21-t.on,html[data-aurora] .btn.primary{color:white!important;background:linear-gradient(155deg,var(--g2),var(--g1) 55%,var(--g-dark))!important;box-shadow:inset 0 2px 2px #fff6,0 2px 6px #15163130!important}
+html[data-aurora] body.v21c .act.final{height:45px!important;border-radius:13px!important}
+html[data-aurora] body.v21c .v21-dw-p{background:linear-gradient(152deg,#fff,var(--g-soft));box-shadow:10px 0 40px #09133133}
+html[data-aurora] .v21-dw-x{backdrop-filter:blur(3px)}
+html[data-aurora] .v21-dw-p .v21-sec{background:#ffffff80;border-radius:13px;margin:4px 7px;padding:9px}
+html[data-aurora] body.v21c .v21-t:hover,html[data-aurora] body.v21c .v21-row:hover,html[data-aurora] body.v21c .pg:hover,html[data-aurora] body.v21c .hub-t:hover,html[data-aurora] body.v21c #keys .k:hover{box-shadow:inset 0 0 0 2px var(--g2),0 3px 12px color-mix(in srgb,var(--g2) 27%,transparent)!important;transform:translateY(-1px)}
+html[data-aurora] body.v21c button:active{transform:scale(.96)!important}
+@media(max-width:899px) and (orientation:portrait){html[data-aurora] body.v21c .pad #keys{gap:5px}
+html[data-aurora] body.v21c .pad #keys .k{height:clamp(38px,5.2dvh,47px)}
+html[data-aurora] body.v21c .display{min-height:0!important}
+html[data-aurora] body.v21c .display .disp-val{font-size:22px!important}
+html[data-aurora] body.v21c .pad-prod-box{height:clamp(220px,35vh,330px)!important}
+
+}
+@media(max-width:480px){html[data-aurora] body.v21c[data-look] .item{column-gap:3px;grid-template-columns:21px minmax(0,1fr) auto auto 23px;padding:4px}
+html[data-aurora] body.v21c .item .item-name{font-size:13px}
+html[data-aurora] body.v21c .item .it-total{font-size:14px;min-width:52px}
+html[data-aurora] body.v21c .item .qty button{width:25px}
+html[data-aurora] body.v21c .item .qty input{width:29px}}
+@media(prefers-reduced-motion:reduce){html[data-aurora] *{transition:none!important;animation:none!important}}
+html[data-aurora] body.v21c .sheet-h button{background:#ffffff20!important;color:#fff!important;border:1px solid #ffffff66!important}
+html[data-aurora] body.v21c[data-look] #app .items:not(table){grid-template-columns:minmax(0,1fr)!important}
+@media(min-width:1340px){html[data-aurora] body.v21c[data-look] #app .items:not(table){grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+html[data-aurora] body.v21c{--glass:radial-gradient(ellipse at 73% -70%,#ffffff65,transparent 69%),linear-gradient(122deg,#06192f,var(--g-dark) 40%,var(--g1));--shine:inset 0 1px 1px #fffb,inset 0 -2px 2px #0d1c3520,0 3px 7px #071a3720;--ind:var(--g1)!important;--ac-grad:var(--glass)!important;--bz-ac:var(--g1)!important;background:radial-gradient(ellipse at 15% 0,var(--g-soft),transparent 65%),#e7eef5!important;font-variant-numeric:tabular-nums}
+html[data-aurora] body.v21c #v21Top .v21-bar,html[data-aurora] body.v21c .sheet-h,html[data-aurora] body.v21c .v21-dh,html[data-aurora] body.v21c #app .pad{background:var(--glass)!important;box-shadow:inset 0 1px 1px #fff6,0 3px 12px #05163425;border:0}
+html[data-aurora] #v21Top .v21-cust{background:#ffffff12}
+html[data-aurora] #v21Top .v21-ib,html[data-aurora] .sheet-h button{background:linear-gradient(#ffffff32,#ffffff09)!important;box-shadow:inset 0 1px #fff5,0 2px 3px #08172644}
+html[data-aurora] body.v21c #itemsList{display:flex!important;flex-direction:column;gap:3px!important;padding:4px 6px!important;overflow:auto;scrollbar-width:thin}
+html[data-aurora] #itemsList>*{flex:none}
+html[data-aurora] #itemsList:not(:has(.scrap)) .sec-head{display:none}
+html[data-aurora] body.v21c[data-look] #itemsList .item{background:linear-gradient(122deg,#fff,#f9fcff)!important;border:1px solid #fff;box-shadow:0 1px 3px #11385b12;padding:2px 6px;min-height:43px;border-radius:10px;grid-template-columns:23px minmax(0,1fr) auto auto 26px;grid-template-areas:"b n q t m" "b s q t m";gap:0 4px}
+html[data-aurora] body.v21c[data-look] #itemsList .item:is(.open,.v19c){grid-template-areas:"b n q t m" "b s q t m" "b c c c c" ". r d o x";padding-bottom:6px}
+html[data-aurora] body #itemsList .item .item-name{font-size:13.5px;line-height:17px;height:19px;padding:0 3px;text-overflow:ellipsis}
+html[data-aurora] body #itemsList .item .bz-sub{line-height:15px;padding:0 3px}
+html[data-aurora] body #itemsList .item .qty{height:33px;background:#e9f1f7;border:0;box-shadow:inset 0 1px 3px #13344b17}
+html[data-aurora] body #itemsList .item .qty button{color:var(--g1);width:30px}
+html[data-aurora] body #itemsList .item .qty input{width:28px}
+html[data-aurora] body #itemsList .item .it-total{color:#092940;font-size:14px}
+html[data-aurora] body.v21c #itemsList .item.scrap{background:#ffebe4!important}
+html[data-aurora] body.v21c #itemsList .item.lit{background:linear-gradient(95deg,var(--g-soft),white)!important;box-shadow:inset 4px 0 var(--g2),0 0 0 1px var(--g2),0 0 12px var(--g-soft);animation:pulseRow .5s ease-out}
+@keyframes pulseRow{from{transform:translateX(6px);filter:brightness(1.3)}}
+html[data-aurora] #unfold,html[data-aurora] #reader{display:none}
+html[data-aurora] .tight #v21Top .v21-bar{position:absolute;inset:0 0 auto;justify-content:space-between;background:transparent!important;box-shadow:none!important;pointer-events:none;z-index:3;padding:4px}
+html[data-aurora] .tight #v21Top .v21-bar>*{pointer-events:auto;width:37px;height:36px}
+html[data-aurora] .tight #v21Top :is(#v21Cust,#v21Mode,#quickScan,#v21Own){display:none}
+html[data-aurora] .tight #v21Top .v21-sum{height:44px;padding:0 48px;background:var(--glass);gap:4px}
+html[data-aurora] .tight #v21Top .v21-sum :is(b,span){color:white}
+html[data-aurora] .tight #v21Top .v21-sum b{font-size:17px}
+html[data-aurora] .tight #unfold{display:grid;place-items:center;color:white;width:28px;height:36px;background:transparent}
+html[data-aurora] .tight #app .note-row{display:none!important}
+html[data-aurora] #v21Top{position:relative}
+html[data-aurora] .tight #v21Cnt{font-size:12px}
+html[data-aurora] .scanning #reader{display:flex;gap:6px;padding:6px;background:#0b2034}
+html[data-aurora] #reader button{color:white;border-radius:10px;padding:6px 12px;background:#ffffff16;font-weight:750}
+html[data-aurora] #reader #sampleScan{display:grid;grid-template-columns:1fr 1fr;align-items:center;flex:1;box-shadow:0 0 0 1px #48f3dc77}
+html[data-aurora] #sampleScan i{grid-row:span 2;background:repeating-linear-gradient(90deg,#061b30 0 2px,white 2px 4px,#061b30 4px 5px,white 5px 9px,#061b30 9px 13px,white 13px 15px);height:36px;border:3px solid white;border-radius:5px;position:relative;margin-right:10px}
+html[data-aurora] #sampleScan i:after{content:"";position:absolute;inset:4px -6px auto;height:2px;background:#00ffdd;box-shadow:0 0 10px #00ffcf;animation:beam 1.6s alternate infinite ease-in-out}
+@keyframes beam{to{transform:translateY(22px)}}
+html[data-aurora] #sampleScan small{font-size:11px;color:#c2f8fa}
+html[data-aurora] body.v21c #app .pad{gap:5px!important;padding:6px!important;border-radius:16px 16px 0 0!important}
+html[data-aurora] body #app .pad .display{border:1px solid #ffffff33!important;background:#05142880!important;padding:3px 6px!important;box-shadow:inset 0 2px 6px #0003;min-height:40px!important}
+html[data-aurora] #app .pad .disp-info{display:flex;align-items:center;justify-content:space-between;gap:5px}
+html[data-aurora] #app .pad .disp-top{flex:none}
+html[data-aurora] #app .pad .disp-mode{display:none}
+html[data-aurora] #app .pad .disp-hint{font-size:11px}
+html[data-aurora] #app .pad .back-btn{height:32px}
+html[data-aurora] body.v21c #app .pad #keys{gap:5px}
+html[data-aurora] body.v21c #app .pad #keys button.k{height:clamp(39px,5.45dvh,56px);border-radius:11px!important;box-shadow:inset 0 1px 1px #fffa,inset 0 -3px 1px #081b402b,0 3px 5px #0003!important;font-size:21px}
+html[data-aurora] body.v21c #app #keys .k.add,html[data-aurora] body.v21c #app #finalBtn{background:linear-gradient(165deg,#ffffff45,transparent 50%),linear-gradient(130deg,var(--g2),var(--g1))!important;box-shadow:inset 0 1px 1px #fffc,0 0 10px #aaffff44!important;border:1px solid #ffffff55!important;font-size:15px}
+html[data-aurora] body #app .pad #finalBtn{height:42px!important}
+html[data-aurora] body #app .pad #finalBtn small{color:#fff}
+html[data-aurora] #app .pg{background:#fafdff!important;border-radius:12px;box-shadow:var(--shine)!important}
+html[data-aurora] #app .pg .pg-r{color:var(--g1)}
+html[data-aurora] #app .pg:has(.pg-q){background:var(--g-soft)!important}
+html[data-aurora] #app .pp-cats .chip.on,html[data-aurora] .sheet-b .chip.on,html[data-aurora] #app .hold-btn{background:var(--g1)!important;color:white!important}
+html[data-aurora] body.v21c #modalRoot .overlay{background:#031a30af;backdrop-filter:blur(9px);padding:0}
+html[data-aurora] body.v21c #modalRoot .sheet{width:min(100%,920px)!important;max-width:none!important;height:min(94dvh,1080px);max-height:100dvh!important;border-radius:20px;background:linear-gradient(145deg,var(--g-soft),#f2f6fc 54%)!important;animation:appear .19s ease-out!important}
+@keyframes appear{from{opacity:.3;transform:translateY(10px)}}
+html[data-aurora] body #modalRoot .sheet-h{padding:10px 15px;min-height:56px}
+html[data-aurora] body #modalRoot .sheet-f{background:#fff!important;border-top:1px solid #cfdde5;box-shadow:0 -4px 12px #0b243608;padding:10px 14px}
+html[data-aurora] body #modalRoot .sheet-b{flex:1;min-height:0;overflow:auto;padding:16px;scrollbar-width:thin}
+html[data-aurora] #modalRoot .sheet-b .field>label{color:#27465c;letter-spacing:.06em}
+html[data-aurora] #modalRoot .field input:not([type=checkbox]),html[data-aurora] #modalRoot .field select,html[data-aurora] #modalRoot .search{background:#ffffffed;border:1px solid #cddce6;box-shadow:inset 0 1px 3px #1230420a,0 2px 5px #17395508;border-radius:11px}
+html[data-aurora] #modalRoot .field input:focus{outline:2px solid var(--g2)}
+html[data-aurora] #modalRoot .sheet-b .hub-t{border:1px solid white;background:#ffffffdb;border-radius:16px;box-shadow:var(--shine)!important}
+html[data-aurora] #modalRoot .sheet-b .hint{color:#54677a;line-height:1.4}
+html[data-aurora] .formNav{display:flex;gap:5px;position:sticky;top:-16px;z-index:4;padding:10px 0;margin:-10px 0 12px;background:#f6fafcdc;backdrop-filter:blur(15px)}
+html[data-aurora] .formNav button{flex:1;font-size:12px;font-weight:750;padding:10px 2px;border-radius:10px;background:#e0edf2;color:#203e52}
+html[data-aurora] .formNav .active,html[data-aurora] #modalRoot .btn.indigo{background:var(--g1)!important;color:#fff!important}
+html[data-aurora] body.v21c :is(.v21-ib,.v21-row,.hub-t,.pg,.k,.btn,.v21-t,.act):hover{background-image:radial-gradient(circle at var(--light,50%) 0,#ffffff91,transparent 75%)!important;box-shadow:inset 0 0 0 2px var(--g2),0 0 13px #38e5dd66!important;transform:translateY(-1px)}
+@media(max-width:650px){html[data-aurora] body.v21c #modalRoot .sheet{height:100dvh;border-radius:0}
+html[data-aurora] #v21Cust svg{display:none}
+html[data-aurora] #v21CustName{font-size:12px}
+html[data-aurora] #v21Top .v21-ib{width:38px}
+html[data-aurora] #v21Mode{padding:0 6px;font-size:11px}
+html[data-aurora] body #itemsList .item .qty button{width:27px}}
+@media(min-width:720px){html[data-aurora] #modalRoot .hub{grid-template-columns:repeat(3,1fr)}
+html[data-aurora] #modalRoot .sheet-b:has(#pfName){padding-inline:5%!important}
+html[data-aurora] #modalRoot .sheet-b:has(#pfName)>.field:has(#pfName),html[data-aurora] #modalRoot .sheet-b:has(#pfName)>.field:has(#pfBc){display:inline-block;width:49%;vertical-align:top;padding-right:10px}}
+@media(min-width:900px){html[data-aurora] body.v21c #app .pad{border-radius:18px 0 0 0!important;padding:12px!important}
+html[data-aurora] body.v21c #app .pad #keys button.k{height:clamp(43px,8dvh,88px)}
+html[data-aurora] body.v21c.bz-padhide #app{grid-template-columns:1fr!important;grid-template-rows:auto auto minmax(0,1fr) auto auto!important;grid-template-areas:"held" "head" "items" "pad" "nav"!important}
+html[data-aurora] body.v21c #itemsList .item{min-height:49px!important}
+html[data-aurora] body.v21c #app .pad .pad-prod-box{flex:1;height:auto!important;min-height:0}}
+@media(prefers-reduced-motion:reduce){html[data-aurora] *::after{animation:none!important}}
+html[data-aurora] body.v21c.tight #v21Top .v21-bar{background:transparent!important;box-shadow:none!important}
+html[data-aurora] body.v21c.tight #v21Top .v21-sum{background:var(--glass)!important;padding:0 47px}
+html[data-aurora] body.v21c.tight #v21Top .v21-sum b{color:#fff}
+html[data-aurora] body.v21c #app .pad #keys button:hover{outline:2px solid #6bfff5;outline-offset:-2px}
+@media(max-width:480px){html[data-aurora] body.v21c[data-look] #itemsList .item{grid-template-columns:19px minmax(0,1fr) auto auto 23px;padding:2px 4px;column-gap:2px}
+html[data-aurora] #itemsList .item .badge{width:19px;height:22px}
+html[data-aurora] body #itemsList .item .item-name{font-size:13px;padding:0}
+html[data-aurora] body #itemsList .item .qty input{width:24px}
+html[data-aurora] body #itemsList .item .it-total{font-size:13px}
+html[data-aurora] body #itemsList .item .bz-more{width:23px}
+html[data-aurora] body #itemsList .item .bz-sub{padding:0}}
+html[data-aurora]{--base:#0c0d31;--panel:#23244c;--ray:#c197ff;--flare:#8643ff;--end:#4e16bc;--fg:#f8f7ff;--soft:#c4c8ef;--key:#161636;--line:#b5abff54;--surface:#39396679;--input:#10132b;--num:#e0ceff;--lit:white;--halo:#7d46ff66;--shade:#02031cb0;--glassTop:#f0eaff3a}
+html[data-aurora][data-glass="0"]{--base:#b7e6fd;--panel:#e2f7ff;--ray:#56efff;--flare:#00c2ef;--end:#008fc9;--fg:#06294e;--soft:#2c5472;--key:#b5e3f7;--line:#ffffffd9;--surface:#ffffff72;--input:#f5fbff;--num:#083f81;--lit:#041d44;--halo:#00c7ff66;--shade:#134d7942;--glassTop:#ffffffcb}
+html[data-aurora][data-glass="2"]{--base:#1d1621;--panel:#392938;--ray:#ffb17e;--flare:#fa562e;--end:#ac291c;--soft:#e9ccca;--key:#281d27;--line:#ffba945e;--surface:#ad75672e;--input:#221922;--num:#ffcca8;--halo:#ff6e335c;--shade:#180814aa;--glassTop:#ffe9de31}
+html[data-aurora][data-glass="3"]{--base:#031d22;--panel:#123838;--ray:#79ffde;--flare:#00c39a;--end:#007461;--soft:#a8dad1;--key:#092b32;--line:#92ffe449;--surface:#83e4d21c;--input:#09262b;--num:#8effdd;--halo:#00ffc353;--shade:#00191499;--glassTop:#dbfff529}
+html[data-aurora] body.v21c{--ink:var(--fg);--muted:var(--soft);--sf-bg:var(--base);--sf-card:var(--panel);--glass:linear-gradient(123deg,#070f31,var(--g-dark) 38%,var(--g1));--metal:radial-gradient(ellipse at var(--light,35%) 0%,var(--glassTop),transparent 61%),linear-gradient(169deg,var(--panel),var(--key) 74%);--edge:inset 0 1px 1px #ffffff97,inset 0 -1px 3px var(--halo),0 3px 5px var(--shade);--hot:linear-gradient(165deg,var(--ray),var(--flare) 46%,var(--end));color:var(--fg);background:radial-gradient(ellipse at 107% 32%,var(--halo),transparent 42%),radial-gradient(ellipse at -10% 70%,var(--halo),transparent 36%),linear-gradient(128deg,var(--base) 10%,var(--panel) 46%,var(--base) 49%,var(--panel))!important}
+html[data-aurora] body.v21c #v21Top .v21-bar,html[data-aurora] body.v21c #app .pad,html[data-aurora] body.v21c .sheet-h,html[data-aurora] body.v21c .v21-dh{background:linear-gradient(130deg,var(--glassTop),transparent 44%),var(--base)!important;color:var(--fg)!important}
+html[data-aurora] body.v21c.tight #v21Top .v21-bar{background:transparent!important;color:white!important}
+html[data-aurora] #v21Top :is(.v21-cust,.v21-ib),html[data-aurora] .v21-dh button,html[data-aurora] body.v21c #modalRoot .sheet-h :is(h2,button){color:inherit!important}
+html[data-aurora] body.v21c #v21Top .v21-sum{position:relative;isolation:isolate;background:linear-gradient(113deg,#081342,var(--g1) 75%,var(--g2))!important;box-shadow:inset 0 1px #ffffff70,inset 0 -1px 5px var(--halo);border:none}
+html[data-aurora] #v21Top .v21-sum :is(b,span,small){color:white!important;text-shadow:0 1px 4px #070324}
+html[data-aurora] .orbitArt{position:absolute;left:48%;transform:translateX(-50%);width:26%;max-width:138px;height:100%;z-index:-1;filter:drop-shadow(0 0 5px var(--ray));pointer-events:none}
+html[data-aurora] .trace{stroke-dasharray:12 125;animation:streak 2.7s linear infinite}
+@keyframes streak{to{stroke-dashoffset:-137}}
+@media(max-width:500px){html[data-aurora] .tight .orbitArt{width:19%;opacity:.55;left:52%}}
+html[data-aurora] body.v21c #app #itemsList{background:transparent!important}
+html[data-aurora] body.v21c[data-look] #app #itemsList .item:not(.scrap){background:linear-gradient(120deg,var(--surface),transparent 135%),color-mix(in srgb,var(--base) 74%,transparent)!important;border:1px solid var(--line);box-shadow:inset 0 1px 1px #fff1,0 2px 4px var(--shade);color:var(--fg)}
+html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) :is(.item-name,.bz-more,.qty input,.qty button){color:var(--fg)!important;background:transparent!important}
+html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) .it-total{color:var(--num)!important}
+html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) .bz-sub{color:var(--soft)!important}
+html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) :is(.badge,.qty){color:var(--num)!important;background:var(--input)!important;box-shadow:inset 0 1px 4px var(--shade);border:1px solid var(--line)}
+html[data-aurora] body.v21c[data-look] #app #itemsList .item.lit{border-color:var(--ray);box-shadow:inset 3px 0 var(--ray),inset 0 0 25px var(--halo)}
+html[data-aurora] body.v21c #app .pad{background:linear-gradient(135deg,var(--halo),transparent 48%),var(--base)!important;box-shadow:inset 0 1px #ffffff6b,0 -5px 20px var(--shade);backdrop-filter:blur(16px)}
+html[data-aurora] body.v21c #app .pad #keys button.k[data-k],html[data-aurora] body.v21c #app .pg,html[data-aurora] body.v21c #modalRoot .sheet-b .hub-t,html[data-aurora] .v21-dw-p .v21-sec :is(.v21-t,.v21-row),html[data-aurora] body.v21c #modalRoot .sheet-f .btn:not(.danger),html[data-aurora] #app .pad .hold-btn{background:var(--metal)!important;box-shadow:var(--edge)!important;color:var(--fg)!important;border:1px solid var(--line)!important;transition:transform .15s,box-shadow .22s!important}
+html[data-aurora] body.v21c #app .pg :is(.pg-n,.pg-r,.pg-s),html[data-aurora] body.v21c #modalRoot .hub-t :is(b,span){color:var(--fg)!important}
+html[data-aurora] body.v21c #app .pg:has(.pg-q){outline:1px solid var(--ray);outline-offset:-2px}
+html[data-aurora] body.v21c #app .pad #keys button.k[data-k="C"]{color:#fe7167!important}
+html[data-aurora] body.v21c #app .pad #keys button.k[data-k="ADD"],html[data-aurora] body.v21c #app .pad #finalBtn,html[data-aurora] body.v21c #modalRoot .sheet-f .btn.primary,html[data-aurora] .v21-dw-p .v21-sec .v21-t.on,html[data-aurora] body.v21c #modalRoot .formNav button.active{background:var(--hot)!important;color:var(--lit)!important;box-shadow:inset 0 1px 2px #fff,inset 0 -2px 5px var(--halo),0 0 12px var(--halo)!important;text-shadow:0 1px 3px var(--shade)}
+html[data-aurora] body.v21c #app .pad #keys button.k[data-k]:hover,html[data-aurora] body.v21c #app .pg:hover,html[data-aurora] body.v21c #modalRoot .sheet-b .hub-t:hover,html[data-aurora] .v21-dw-p .v21-sec :is(.v21-t,.v21-row):hover{transform:perspective(360px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-1px);box-shadow:inset 0 1px white,inset 0 0 14px var(--halo),0 0 12px var(--halo)!important;outline:1px solid var(--ray)}
+html[data-aurora] body.v21c #app .pad #keys button.k[data-k]:active{transform:translateY(2px) scale(.965)!important}
+html[data-aurora] body.v21c #app .actions{display:grid!important;grid-template-columns:minmax(0,1fr) 31%!important;gap:6px}
+html[data-aurora] body.v21c #app .pad #finalBtn{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;font-size:12px;padding:0 2px;min-width:0}
+html[data-aurora] body.v21c #app .pad #finalBtn small{font-size:11px;white-space:nowrap;color:inherit}
+html[data-aurora] #neonDock{display:grid;grid-template-columns:repeat(5,1fr);position:relative;border:1px solid var(--line);border-radius:13px;background:var(--input);box-shadow:inset 0 2px 6px var(--shade);height:42px;isolation:isolate;touch-action:manipulation}
+html[data-aurora] #neonDock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--soft);background:none;font:650 9px system-ui;position:relative;z-index:1;transition:color .28s;min-width:0;padding:0}
+html[data-aurora] #neonDock button.dLit{color:var(--lit);text-shadow:0 1px 2px var(--shade)}
+html[data-aurora] #neonDock i{position:absolute;inset:0 auto 0 0;width:20%;transform:translate3d(var(--offset,0%),0,0);transition:transform .38s cubic-bezier(.23,1.25,.4,1);pointer-events:none}
+html[data-aurora] #neonDock i:before{content:'';position:absolute;inset:1px 2px;background:var(--hot);border-radius:11px;box-shadow:inset 0 1px 2px white,inset 0 -1px 2px var(--ray),0 0 14px var(--flare)}
+html[data-aurora] #neonDock i:after{content:'';position:absolute;top:-5px;left:calc(50% - 6px);width:12px;height:8px;clip-path:polygon(0 0,100% 0,50% 100%);background:white;filter:drop-shadow(0 0 6px var(--ray))}
+@media(min-width:700px){html[data-aurora] #neonDock button{font-size:11px;flex-direction:row;gap:4px}}
+@media(min-width:900px) and (max-width:1199px){html[data-aurora] #neonDock button{font-size:9px;flex-direction:column;gap:1px}}
+@media(max-width:355px){html[data-aurora] #neonDock button{font-size:8px}}
+html[data-aurora] body.v21c #modalRoot .sheet,html[data-aurora] body.v21c .v21-dw-p{background:radial-gradient(ellipse at 100% 0,var(--halo),transparent 50%),var(--base)!important;color:var(--fg)!important}
+html[data-aurora] body.v21c #modalRoot .sheet-b,html[data-aurora] body.v21c .v21-dw-p .v21-sec{background:var(--surface)!important}
+html[data-aurora] body.v21c #modalRoot :is(.sheet-f,.formNav){background:var(--panel)!important}
+html[data-aurora] body.v21c #modalRoot .sheet-b :is(.field>label,.hint,.muted,.sec-title),html[data-aurora] body .v21-dw-p .v21-sec label{color:var(--soft)!important}
+html[data-aurora] body.v21c #modalRoot .sheet-b :is(.field input,.field select,.search,textarea,.formNav button),html[data-aurora] body.v21c #app :is(#noteInput,#padSearch){background:var(--input)!important;border:1px solid var(--line)!important;color:var(--fg)!important}
+html[data-aurora] body.v21c #modalRoot input::placeholder,html[data-aurora] #app input::placeholder{color:var(--soft);opacity:.82}
+html[data-aurora]:not([data-glass="0"]) :is(.sheet,.v21-dw-p) :is(.card,.list-row,.row-card,.rep-card,.v21-bill,.v21-b){color:#18203e}
+@media(prefers-reduced-motion:reduce){html[data-aurora] #neonDock i,html[data-aurora] .trace,html[data-aurora] body.v21c button{transition:none!important;animation:none!important;transform:none}
+html[data-aurora] #neonDock i{transform:translateX(var(--offset))}}
+html[data-aurora] body.v21c #v21Dw .v21-sec .v21-row small{color:var(--num)!important}
+html[data-aurora] body.v21c #v21Dw .v21-sec .v21-x{color:#f56666!important}
+html[data-aurora] body.v21c #v21Dw .v21-sec .v21-row.cur{border-left:3px solid var(--ray)!important}
+html[data-aurora] body.v21c #modalRoot .sheet-b .formNav button.active{background:var(--hot)!important;color:var(--lit)!important}
+html[data-aurora] body.v21c #modalRoot .sheet-b .field small{color:var(--soft)!important}
+html[data-aurora] body.v21c #app #itemsList .item:not(.scrap),html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) .qty,html[data-aurora] body.v21c #app #itemsList .item:not(.scrap) .badge{border-color:color-mix(in srgb,var(--ray) 26%,transparent)!important}
+html[data-aurora] body.v21c #app #itemsList .item.lit{outline:1px solid var(--ray)}
+html[data-aurora] body.v21c #itemsList,html[data-aurora] .v21-dw-p,html[data-aurora] .sheet-b{scrollbar-color:var(--soft) transparent;scrollbar-width:thin}
+html[data-aurora][data-glass="0"] #app .pad #keys button.k[data-k="C"]{color:#ad2727!important}
+@media(max-width:380px){html[data-aurora] #app #neonDock button{font-size:8.5px}}
+html[data-aurora][data-glass="4"]{--base:#eef3f8;--panel:#ffffff;--ray:#346596;--flare:#1764aa;--end:#134f8d;--fg:#142b43;--soft:#405873;--key:#e4edf7;--line:#cfdae6;--surface:#ffffff;--input:#f7fafc;--num:#0b437b;--lit:#fff;--halo:#264c7b12;--shade:#0a385510;--glassTop:#ffffff36}
+html[data-aurora] body.v21c{--edge:inset 0 1px 0 #ffffff1a,0 1px 2px var(--shade);--card:var(--panel);--card2:var(--input);--ink2:var(--fg);--hot:linear-gradient(140deg,var(--flare),var(--end))}
+html[data-aurora][data-glass="4"] body.v21c{background:#e7eef5!important;--edge:0 1px 2px #102e4d16;--metal:linear-gradient(#fff,#f5f8fc);--hot:linear-gradient(135deg,#195fa5,#174b83)}
+html[data-aurora][data-glass="4"] body.v21c #app .pad,html[data-aurora][data-glass="4"] body.v21c #modalRoot .sheet,html[data-aurora][data-glass="4"] body.v21c .v21-dw-p{background:#edf3fa!important;box-shadow:none}
+html[data-aurora][data-glass="4"] body.v21c #app .display{background:#203e60!important}
+html[data-aurora][data-glass="4"] body.v21c #v21Top .v21-bar,html[data-aurora][data-glass="4"] body.v21c #modalRoot .sheet-h,html[data-aurora][data-glass="4"] body.v21c .v21-dh{background:#f6f9fd!important;color:#122a47!important;box-shadow:none}
+html[data-aurora][data-glass="4"] body.v21c.tight #v21Top .v21-bar{background:transparent!important;color:#fff!important}
+html[data-aurora][data-glass="4"] body.v21c #v21Top .v21-sum{background:#163b62!important}
+html[data-aurora][data-glass="4"] .orbitArt{opacity:.22!important;filter:none}
+html[data-aurora][data-glass="4"] .trace{animation:none}
+html[data-aurora][data-glass="4"] body.v21c #app #itemsList .item:not(.scrap){background:white!important;box-shadow:none;border-color:#dbe4ed!important}
+html[data-aurora][data-glass="4"] #app #keys .k.c{color:#a31528!important}
+html[data-aurora][data-glass="4"] #v21Top :is(.v21-cust,.v21-ib),html[data-aurora][data-glass="4"] body.v21c #modalRoot .sheet-h button{box-shadow:none!important;border-color:#c5d3e1!important}
+html[data-aurora] body.v21c #app *,html[data-aurora] body.v21c #modalRoot *,html[data-aurora] body.v21c .v21-dw-p *{text-shadow:none!important}
+html[data-aurora] #neonDock i:before{box-shadow:inset 0 1px #ffffff55,0 0 5px var(--halo)}
+html[data-aurora] #neonDock i:after{background:var(--ray)}
+html[data-aurora][data-glass="4"] #neonDock i:before{box-shadow:none}
+html[data-aurora] body.v21c #modalRoot .sheet-b{--card:var(--panel);--card2:var(--input);--ink:var(--fg);--ink2:var(--fg);--muted:var(--soft);--rule:color-mix(in srgb,var(--fg) 18%,transparent);--gain:#7fefbf;--loss:#ff9da4;color:var(--fg);background:var(--base)!important;line-height:1.4}
+html[data-aurora]:is([data-glass="4"],[data-glass="0"]) body.v21c #modalRoot .sheet-b{--gain:#046436;--loss:#a42036}
+html[data-aurora] #modalRoot #mBody :is(.v18-pl,.v22-box,.rep-card,.v24-qr,.vpsNote,.sw-row,.vpsLine,.row,.bz-chart,.v22-note){background:var(--panel)!important;color:var(--fg)!important;border-color:var(--rule)!important;box-shadow:none!important}
+html[data-aurora] #modalRoot #mBody :is(.v18-pl,.rep-card,.v22-box,.sw-row,.row,.v24-qr) :is(.row-t,.row-main,.row-s,.muted,small,.hint){color:var(--soft)!important}
+html[data-aurora] #modalRoot #mBody .v18-pl{gap:8px;margin:0 0 12px;border:1px solid var(--rule);padding:13px}
+html[data-aurora] #modalRoot #mBody .v18-pl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;color:var(--fg);line-height:1.35;border-color:var(--rule)}
+html[data-aurora] #modalRoot #mBody .v18-pl b{font-variant-numeric:tabular-nums;text-align:right;color:var(--fg);white-space:nowrap}
+html[data-aurora] #modalRoot #mBody .v18-pl .tot{border-top:1px solid var(--rule);font-size:16px}
+html[data-aurora] #modalRoot #mBody :is(.v18-pl b.ok,.rep-t td.pos){color:var(--gain)!important}
+html[data-aurora] #modalRoot #mBody :is(.v18-pl b.bad,.rep-t td.neg){color:var(--loss)!important}
+html[data-aurora] #modalRoot #mBody .v18-warn{background:#fff2d7;color:#683d05;border:1px solid #dbb472;line-height:1.45;padding:9px 11px}
+html[data-aurora] #modalRoot #mBody .v18-vf:has([data-pt]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;overflow:visible}
+html[data-aurora] #modalRoot #mBody [data-pt]{padding:7px 2px;box-shadow:none;min-height:35px;border:1px solid var(--rule);font-size:12px}
+html[data-aurora] #modalRoot #mBody [data-pt]:not(.on){background:var(--panel);color:var(--fg)}
+html[data-aurora] #modalRoot #mBody .rep-t{width:100%;max-width:100%;display:table!important;border-collapse:collapse;table-layout:auto;background:var(--panel);color:var(--fg);font-variant-numeric:tabular-nums;overflow:visible;margin:0 0 16px;padding:0;line-height:1.4}
+html[data-aurora] #modalRoot #mBody .rep-t :is(td,th){padding:9px 6px;border-bottom:1px solid var(--rule);color:var(--fg);vertical-align:middle;text-align:right}
+html[data-aurora] #modalRoot #mBody .rep-t th{background:var(--input);color:var(--soft);font-size:12px;font-weight:750;letter-spacing:0}
+html[data-aurora] #modalRoot #mBody .rep-t :is(th,td):first-child{text-align:left;overflow-wrap:anywhere}
+html[data-aurora] #modalRoot #mBody .v18-pft :is(td,th):not(:first-child){white-space:nowrap}
+html[data-aurora] #modalRoot #mBody .v18-pft :is(td,th):nth-child(2){text-align:center}
+html[data-aurora] #modalRoot #mBody .v18-pft tr:nth-child(odd) td{background:color-mix(in srgb,var(--fg) 3%,var(--panel))}
+html[data-aurora] #modalRoot #mBody .v18-pft tr:last-child td{border-bottom:none}
+html[data-aurora] #modalRoot #mBody .vpsNote{border:1px solid;padding:12px;border-radius:12px;margin-bottom:12px;font-size:13px}
+html[data-aurora] #modalRoot #mBody .vpsLine{display:flex;justify-content:space-between;gap:10px;padding:12px;border-bottom:1px solid}
+html[data-aurora] #modalRoot #mBody .v24-qr-i{background:white;padding:6px;border-radius:8px;color:#111}
+html[data-aurora] #modalRoot #mBody .v24-qr>div{min-width:0}
+html[data-aurora] #modalRoot #mBody .v24-qr-b{flex-wrap:wrap}
+html[data-aurora] #modalRoot #mBody .v22-pg button{white-space:normal;line-height:1.3;height:auto;min-height:44px}
+html[data-aurora] #modalRoot #mBody .reportWrap{overflow-x:auto;width:100%}
+@media(max-width:420px){html[data-aurora] body.v21c #modalRoot #mBody:has(.v18-pl){padding:12px}
+html[data-aurora] #modalRoot #mBody .v18-pft :is(th,td){padding:9px 4px;font-size:12px}
+html[data-aurora] #modalRoot #mBody .v18-pft :is(th,td):first-child{padding-left:7px}
+html[data-aurora] #modalRoot #mBody .v18-pft :is(th,td):last-child{padding-right:7px}}
+@media(min-width:720px){html[data-aurora] #modalRoot #mBody .v18-pft :is(th,td){padding-inline:15px;font-size:14px}}
+html[data-aurora] body.v21c #modalRoot #mBody.sheet-b [data-readable=ink]{color:#081522!important}
+html[data-aurora] body.v21c #modalRoot #mBody.sheet-b [data-readable=paper]{color:white!important}
+html[data-aurora] #modalRoot #mBody .v18-pft tr:nth-child(odd) td{background:var(--input)}
+html[data-aurora] #modalRoot #mBody:has([data-pt="cat"].on) .v18-pft :is(td,th):nth-child(2){display:none}
+html[data-aurora] body.v21c #modalRoot #mBody.sheet-b :is(.v18-vf,.rep-ranges) button.chip{
+  color:var(--fg)!important;background:var(--panel)!important;border:1px solid var(--rule)!important;
+  box-shadow:none!important;text-shadow:none!important;opacity:1;filter:none;transition:none!important;
+}
+html[data-aurora] body.v21c #modalRoot #mBody.sheet-b :is(.v18-vf,.rep-ranges) button.chip.on{
+  color:#fff!important;background:var(--g1)!important;border-color:var(--g1)!important;font-weight:800;
+}
+html[data-aurora] body.v21c #modalRoot #mBody.sheet-b :is(.v18-vf,.rep-ranges) button.chip:is(:hover,:focus-visible){
+  border-color:var(--num)!important;outline:2px solid var(--num);outline-offset:1px;
+}
+html[data-aurora] #modalRoot #mBody :is(.v18-vf:has([data-ar],[data-sr],[data-pr]),.rep-ranges){
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;overflow:visible;margin:0 0 12px;padding:0;
+}
+html[data-aurora] #modalRoot #mBody :is(.v18-vf:has([data-ar],[data-sr],[data-pr]),.rep-ranges) .chip{
+  min-width:0;height:auto;min-height:37px;padding:5px 1px;font-size:12px;line-height:1.25;border-radius:10px;white-space:normal;
+}
+html[data-aurora] #modalRoot #mBody :is(.v19-day,.v19-acc,.v19-qa button){background:var(--panel)!important;color:var(--fg)!important;border:1px solid var(--rule)!important;box-shadow:none!important}
+html[data-aurora] #modalRoot #mBody .v19-ln span,html[data-aurora] #modalRoot #mBody .v19-acc span{color:var(--soft)}
+html[data-aurora] #modalRoot #mBody :is(.v19-ln.tot span,.v19-ln.tot b,.v19-acc i){color:var(--num)}
+html[data-aurora] #modalRoot #mBody .v19-ln b.ok{color:var(--gain)}
+html[data-aurora] #modalRoot #mBody :is(.v19-ln b.bad,.v19-acc b.bad){color:var(--loss)}
+html[data-aurora] #modalRoot #mBody .v19-accs{grid-template-columns:repeat(2,minmax(0,1fr))}
+html[data-aurora] #modalRoot #mBody .v19-acc b{overflow-wrap:anywhere}
+html[data-aurora] #modalRoot #mBody .v19-ln b{white-space:nowrap}
+html[data-aurora] #modalRoot #mBody #repD input{background:var(--input);color:var(--fg);min-width:0}
+@media(min-width:720px){html[data-aurora] #modalRoot #mBody :is(.v18-vf:has([data-ar],[data-sr],[data-pr]),.rep-ranges){grid-template-columns:repeat(6,minmax(0,1fr))}
+html[data-aurora] #modalRoot #mBody .v19-accs{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+}
+html[data-aurora] #modalRoot #mBody #v21RepX button.btn{color:var(--fg)!important;background:var(--panel)!important;border:1px solid var(--rule)!important;box-shadow:none!important;text-shadow:none!important;font-size:12px;line-height:1.35}
+html[data-aurora] #modalRoot #mBody #v21RepX button.btn:is(:focus-visible,:hover){border-color:var(--num)!important}
 </style>
 </head>
 <body>
@@ -3486,12 +3787,17 @@ let S = defaultState();
 let CLIENT_MODE = false;   // true when opened via an e-invoice link (#inv=…)
 
 function load() {
+  let raw = null;
   try {
-    const raw = localStorage.getItem(LS_KEY);
+    raw = localStorage.getItem(LS_KEY);
     if (raw) S = Object.assign(defaultState(), JSON.parse(raw));
   } catch (e) {
     console.error('Could not read saved data', e);
     S = defaultState();
+    if (raw) {   // keep the damaged data; save() stays off until the user decides
+      window.v25Broken = raw;
+      try { const k = LS_KEY + '_broken_' + Date.now(); localStorage.setItem(k, raw); window.v25BrokenKey = k; } catch (e2) { /* storage full: held in memory */ }
+    }
   }
   // Defensive normalisation in case of older/partial data
   if (!Array.isArray(S.held)) S.held = [];
@@ -3515,10 +3821,12 @@ function load() {
 
 function save() {
   if (CLIENT_MODE) return;   // never touch the shop's data from a customer link
+  if (window.v25Broken && !window.v25BrokenOk) { window.v25SaveOk = false; if (typeof v25BrokenNag === 'function') v25BrokenNag(); return; }   // damaged data not yet handled
   try {
     localStorage.setItem(LS_KEY, JSON.stringify(S));
   } catch (e) {
     console.error(e);
+    window.v25SaveOk = false;
     toast('⚠ Could not save — storage full or blocked');
   }
 }
@@ -3532,7 +3840,9 @@ const round2 = n => Math.round((Number(n) + Number.EPSILON) * 100) / 100;
 
 /** Parse any user-typed number safely ("1,200" → 1200, "" → 0). */
 function num(v) {
-  const n = parseFloat(String(v == null ? '' : v).replace(/,/g, ''));
+  let t = String(v == null ? '' : v);
+  if (/[\u0660-\u0669\u06F0-\u06F9]/.test(t)) t = t.replace(/[\u06F0-\u06F9]/g, d => d.charCodeAt(0) - 0x06F0).replace(/[\u0660-\u0669]/g, d => d.charCodeAt(0) - 0x0660);   // Urdu / Arabic digits
+  const n = parseFloat(t.replace(/,/g, ''));
   return isFinite(n) ? n : 0;
 }
 
@@ -3871,6 +4181,7 @@ function addFromCalc() {
   const qty = q ? round2(num(q)) : 1;
   if (rate <= 0) return toast('Rate must be greater than 0');
   if (qty <= 0) return toast('Quantity must be greater than 0');
+  if (rate > V25_RATE_MAX || qty > V25_QTY_MAX) return toast('Number too large — check it');
 
   const noteEl = $('noteInput');
   const type = S.current.mode === 'SCRAP' ? 'SCRAP' : 'SALE';
@@ -3879,7 +4190,8 @@ function addFromCalc() {
   const name = (known ? known.name : noteEl.value.trim()) || (type === 'SCRAP' ? 'Scrap item ' : 'Item ') + count;
   const item = ptStamp({ id: uid(), name, rate, qty, type });
   S.current.items.push(item);
-  upsertProduct(name, rate, type);      // remember in the product catalog
+  if (v25MayLearn(item)) upsertProduct(name, rate, type);      // remember in the product catalog (not price-list / purchase rates)
+  else if (known) known.uses = (known.uses || 0) + 1;
   noteEl.value = '';
   $('suggestBox').classList.add('hidden');
   calc.expr = '';
@@ -4045,6 +4357,8 @@ function completeBill() {
       if (discSuffix(it)) { r.base = it.name; if (num(it.dpct) > 0) r.dpct = num(it.dpct); else r.damt = num(it.damt); }
       if (it.base != null) r.list = it.base;              // normal rate before a price list
       if (it.owner) r.owner = it.owner;                    // partner who owns this line
+      if (it.pid) r.pid = it.pid; else if (!isScrap(it)) { const pp = getProduct(it.name); if (pp) r.pid = productId(pp); else if (typeof v18Infer === 'function') { const m = v18Infer(it.name); if (m && m.p) { r.pid = productId(m.p); if (m.o && m.o.k) r.ok = m.o.k; } } }
+      if (it.ok && !r.ok) r.ok = it.ok;   // stable product link (rename-safe returns)
       const cost = isScrap(it) ? 0 : itemCost(it);
       if (cost) r.cost = cost;                             // for profit in Reports (never printed)
       return r;
@@ -4104,6 +4418,7 @@ function reopenBill(rec) {
     'Re-open & Edit', () => {
       const idx = S.history.indexOf(rec);
       if (idx < 0) return toast('Bill not found');
+      const v25o = v25OrigSnap(rec, c, idx);   // kept so the original can be put back if the edit is cancelled
       S.history.splice(idx, 1);
       restoreBillStock(rec);   // its sold quantities go back to stock until it is finalized again
       if (c) {
@@ -4117,14 +4432,15 @@ function reopenBill(rec) {
         mode: 'SALES',
         customerId: c ? c.id : null,
         items: rec.items.map(it => Object.assign({ id: uid(), name: it.base || it.name, rate: it.rate, qty: it.qty, type: it.type === 'SCRAP' ? 'SCRAP' : 'SALE' },
-          it.dpct ? { dpct: it.dpct } : {}, it.damt ? { damt: it.damt } : {}, it.list != null ? { base: it.list } : {}, it.cost ? { cost: it.cost } : {}, it.owner ? { owner: it.owner } : {})),
+          it.dpct ? { dpct: it.dpct } : {}, it.damt ? { damt: it.damt } : {}, it.list != null ? { base: it.list } : {}, it.cost ? { cost: it.cost } : {}, it.owner ? { owner: it.owner } : {}, it.unit ? { unit: it.unit } : {}, it.pid ? { pid: it.pid } : {}, it.ok ? { ok: it.ok } : {})),
         charges: rec.charges || 0,
         discount: rec.discount || 0,
         discountPct: rec.discountPct || undefined,
         paid: c ? round2(num(rec.tendered)) : null,   // the payment screen starts with what was paid before
         payMethod: rec.method, payNote: rec.payNote,
         createdAt: rec.createdAt || rec.date,
-        reopened: true
+        reopened: true,
+        v25orig: v25o
       };
       calc.expr = '';
       save(); render();
@@ -5041,6 +5357,7 @@ $('importFile').addEventListener('change', e => {
     try {
       const data = JSON.parse(reader.result);
       if (!data || !Array.isArray(data.customers) || !Array.isArray(data.history)) throw new Error('bad file');
+      { const e25 = v25CheckBackup(data); if (e25) { toast('⚠ ' + e25 + ' — nothing was changed'); return; } }
       confirmDialog('Restore backup?',
         `This replaces current data with <b>${data.customers.length}</b> customers and <b>${data.history.length}</b> bills from the file.`,
         'Restore', () => {
@@ -5105,7 +5422,7 @@ $('itemsList').addEventListener('input', e => {
   const it = S.current.items.find(x => x.id === card.dataset.id);
   if (!it) return;
   if (f === 'name') it.name = e.target.value;
-  else it[f] = f === 'qty' && it.unit ? round3(num(e.target.value)) : round2(num(e.target.value));
+  else { const v = v25Field(e.target, f); if (v === null) return; it[f] = f === 'qty' && it.unit ? round3(v) : round2(v); }
   card.querySelector('.it-total').textContent = fmt(signedTotal(it));
   save(); renderHeader(); renderHeld();
 });
@@ -5116,8 +5433,8 @@ $('itemsList').addEventListener('focusout', e => {
   if (!card || !f) return;
   const it = S.current.items.find(x => x.id === card.dataset.id);
   if (!it) return;
-  if (f === 'rate' || f === 'qty') e.target.value = f === 'qty' && it.unit ? round3(num(it[f])) : round2(num(it[f]));
-  if (f === 'name' || f === 'rate') { upsertProduct(it.name, it.rate, it.type, false); save(); }
+  if (f === 'rate' || f === 'qty') { if (e.target.classList.contains('v25-bad')) { e.target.classList.remove('v25-bad'); e.target.title = ''; toast('⚠ Wrong number — kept ' + (f === 'qty' && it.unit ? round3(num(it[f])) : round2(num(it[f])))); } e.target.value = f === 'qty' && it.unit ? round3(num(it[f])) : round2(num(it[f])); }
+  if (f === 'name' || f === 'rate') { if (v25MayLearn(it, e.target, f)) upsertProduct(it.name, it.rate, it.type, false); save(); }
 });
 // Choosing a saved product name on a card fills in its catalog rate
 $('itemsList').addEventListener('change', e => {
@@ -5958,7 +6275,7 @@ const getVendor = id => { const c = getCustomer(id); return isVendor(c) ? c : nu
 const vendorProducts = id => S.products.filter(p => p.vendorId === id);
 const productId = p => p.id || (p.id = uid());          // stable id, survives renames
 const productById = id => S.products.find(p => p.id === id) || null;
-const fmtQty = n => String(round2(num(n)));
+const fmtQty = n => String(round3(num(n)));
 
 function stockLabel(p) {
   if (!isTracked(p)) return '';
@@ -5992,8 +6309,8 @@ function applyBillStock(items) {
     if (it.type === 'SCRAP') return;
     const p = getProduct(it.base || it.name);   // name without a "(Disc 10%)" note
     if (!isTracked(p)) return;
-    const q = round2(num(it.qty));
-    p.stock = round2(p.stock - q);
+    const q = round3(num(it.qty));
+    p.stock = round3(p.stock - q);
     moved.push([productId(p), q]);
   });
   return moved.length ? moved : undefined;
@@ -6003,7 +6320,7 @@ function applyBillStock(items) {
 function restoreBillStock(rec) {
   (Array.isArray(rec.stock) ? rec.stock : []).forEach(([id, q]) => {
     const p = productById(id);
-    if (isTracked(p)) p.stock = round2(p.stock + num(q));
+    if (isTracked(p)) p.stock = round3(p.stock + num(q));
   });
 }
 
@@ -6700,7 +7017,7 @@ function escposBarcode(code) {
     data.push(0x7b, 0x43);                                                          // {C pairs
     for (; i < code.length; i += 2) data.push(+code.substr(i, 2));
   } else {
-    data = [0x7b, 0x42]; for (const ch of escposAscii(code)) data.push(ch.charCodeAt(0));
+    data = [0x7b, 0x42]; for (const ch of escposAscii(code)) data.push(v25EscByte(ch));
   }
   const vals = code128Values(code);
   return { m: 73, data, modules: vals ? vals.length * 11 + 13 : 160 };
@@ -7384,7 +7701,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.5';
+const APP_VERSION = '2.5.0';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -8000,6 +8317,7 @@ async function driveRestoreFile(f) {
     toast('Downloading backup…');
     const data = await (await drvFetch(`${DRIVE.api}/files/${f.id}?alt=media`)).json();
     if (!data || !Array.isArray(data.customers) || !Array.isArray(data.history)) throw new Error('This file is not a SwiftBill backup');
+    { const e25 = v25CheckBackup(data); if (e25) throw new Error(e25); }
     localStorage.setItem(LS_KEY, JSON.stringify(data));
     load(); save(); render();
     toast(`✅ Restored: ${data.customers.length} customers/vendors, ${data.history.length} bills`);
@@ -8099,6 +8417,7 @@ function cloudBadge() {
 function cloudApply(text) {
   const data = JSON.parse(text);
   if (!data || !Array.isArray(data.customers) || !Array.isArray(data.history)) throw new Error('Not SwiftBill data');
+  { const e25 = v25CheckBackup(data); if (e25) throw new Error(e25); }
   localStorage.setItem(LS_KEY, JSON.stringify(data));
   load(); cloudSaveRaw(); render();
   return data;
@@ -8405,6 +8724,7 @@ function applyTheme() {
 }
 
 function themeSettingsHTML() {
+  return '';   // 2.5: the colour list is gone — Settings → Bill screen → Aurora ✨ 🎨 (saved look stays as it is)
   const lk = curLook();
   return `<div class="sec-title">APP DESIGN</div>
     <div class="look-grid" id="sLook">
@@ -9156,12 +9476,13 @@ function openPayDialog() {
       setTimeout(() => { amtEl.focus(); amtEl.select(); }, 80);
       $('pyCancel').onclick = () => { closeModal(); save(); renderHeader(); };
       $('pySave').onclick = () => {
-        if (amtEl.value.trim() !== '' && isNaN(parseFloat(amtEl.value.replace(/,/g, '')))) return toast('Enter a valid amount');
+        if (amtEl.value.trim() !== '' && isNaN(v25Num(amtEl.value))) return toast('Enter a valid amount');
+        if (v25Num(amtEl.value) < 0) return toast('Amount cannot be negative');
         b.paid = round2(Math.abs(num(amtEl.value)));
         b.payMethod = b.paid > 0 ? method : undefined;
         b.payNote = b.paid > 0 ? cleanName($('pyNote').value).slice(0, 80) : '';
         closeModal();
-        completeBill();
+        v25PayOk(b, completeBill);
       };
     }
   });
@@ -10741,7 +11062,8 @@ function bzFinalize() {
         const d = round2(num(dv));
         const charges = round2(num(cIn.value));
         let err = '';
-        if (d < 0 || charges < 0) err = 'Amounts cannot be negative';
+        if (d < 0 || charges < 0 || v25Num(pIn.value) < 0) err = 'Amounts cannot be negative';
+        else if (pIn.value.trim() !== '' && isNaN(v25Num(pIn.value))) err = 'Enter a valid amount';
         else if (dPct && d > 100) err = 'Percent must be 0–100';
         else if (!dPct && d > sale + charges) err = 'Discount is more than the sale amount';
         if (!err) {
@@ -10811,7 +11133,7 @@ function bzFinalize() {
         keepNote();
         b.payMethod = method;
         closeModal();
-        completeBill();
+        v25PayOk(b, completeBill);
       };
       apply();
     }
@@ -13800,7 +14122,7 @@ function invoicePayload(rec) {
     d: rec.date,                              // invoice date
     g: Date.now(),                            // link generated at (expiry base)
     e: rec.edited ? 1 : 0,
-    i: rec.items.map(it => [it.name, it.rate, it.qty, it.type === 'SCRAP' ? 1 : 0]),
+    i: rec.items.map(it => { const a = [it.name, it.rate, it.qty, it.type === 'SCRAP' ? 1 : 0]; if (it.total != null && Math.abs(round2(num(it.total)) - round2(num(it.rate) * num(it.qty))) > 0.004) a.push(round2(num(it.total))); return a; }),
     ch: rec.charges || 0, di: rec.discount || 0,
     ne: rec.net, ca: rec.cash, tn: rec.tendered, cg: rec.change || 0, du: rec.due,
     pb: rec.prevBalance, nb: rec.newBalance, st: rec.status
@@ -13810,8 +14132,8 @@ function invoicePayload(rec) {
 /** Turn a decoded payload back into the record shape invoiceHTML() expects. */
 function payloadToRecord(p) {
   const items = (p.i || []).map(a => {
-    const rate = round2(num(a[1])), qty = round2(num(a[2]));
-    return { name: String(a[0]), rate, qty, type: a[3] ? 'SCRAP' : 'SALE', total: round2(rate * qty) };
+    const rate = round2(num(a[1])), qty = round3(num(a[2]));
+    return { name: String(a[0]), rate, qty, type: a[3] ? 'SCRAP' : 'SALE', total: a[4] != null ? round2(num(a[4])) : round2(rate * qty) };
   });
   const sum = t => round2(items.filter(i => i.type === t).reduce((s, i) => s + i.total, 0));
   return {
@@ -14787,8 +15109,8 @@ function receiptEscPos(rec, opts) {
   const W = (opts && opts.cols) || ESCPOS_COLS;   // 48 characters (Font A, 80 mm); 58 mm rolls: 32
   const bytes = [];
   const raw = (...b) => bytes.push(...b);
-  const text = s => { for (const ch of escposAscii(s)) bytes.push(ch.charCodeAt(0)); };
-  const line = (s = '') => { text(s); raw(0x0a); };
+  const text = s => { for (const ch of escposAscii(s)) bytes.push(v25EscByte(ch)); };
+  const line = (s = '') => { if (v25EscLine(bytes, s, W)) return; text(s); raw(0x0a); };   // Urdu line → picture
   const align = a => raw(ESC, 0x61, a);              // 0 left, 1 centre, 2 right
   const bold = on => raw(ESC, 0x45, on ? 1 : 0);
   const size = (w, h) => raw(GS, 0x21, ((w - 1) << 4) | (h - 1));
@@ -14921,7 +15243,7 @@ function escposDoc(opts) {
   const d = {
     W, bytes,
     raw: (...b) => bytes.push(...b),
-    line: (t = '') => { for (const ch of escposAscii(t)) bytes.push(ch.charCodeAt(0)); bytes.push(0x0a); },
+    line: (t = '') => { if (v25EscLine(bytes, t, W)) return; for (const ch of escposAscii(t)) bytes.push(v25EscByte(ch)); bytes.push(0x0a); },
     align: a => bytes.push(ESC, 0x61, a),
     bold: on => bytes.push(ESC, 0x45, on ? 1 : 0),
     size: (w, h) => bytes.push(GS, 0x21, ((w - 1) << 4) | (h - 1)),
@@ -15031,7 +15353,7 @@ function depositEscPos(c, e, opts) {
 /** Short job to confirm the IP, port and ESC/POS support with real paper. */
 function escposTestJob(host, port) {
   const ESC = 0x1b, GS = 0x1d, bytes = [ESC, 0x40, ESC, 0x74, 0, ESC, 0x61, 1, ESC, 0x45, 1, GS, 0x21, 0x11];
-  const line = t => { for (const ch of escposAscii(t)) bytes.push(ch.charCodeAt(0)); bytes.push(0x0a); };
+  const line = t => { if (v25EscLine(bytes, t, ESCPOS_COLS)) return; for (const ch of escposAscii(t)) bytes.push(v25EscByte(ch)); bytes.push(0x0a); };
   line(S.shopName || 'SWIFTBILL POS');
   bytes.push(GS, 0x21, 0, ESC, 0x45, 0);
   line('Direct Wi-Fi print test');
@@ -18523,7 +18845,7 @@ receiptText = function (rec) {
 };
 /** ESC/POS slip: bill barcode (for returns), QR to the app and the powered-by line, before the paper is fed and cut. */
 function v19EscFoot(rec, wide) {
-  const out = [], ESC = 0x1b, GS = 0x1d, txt = s => { for (const ch of escposAscii(s)) out.push(ch.charCodeAt(0)); out.push(0x0a); };
+  const out = [], ESC = 0x1b, GS = 0x1d, txt = s => { if (v25EscLine(out, s, wide === false ? 32 : ESCPOS_COLS)) return; for (const ch of escposAscii(s)) out.push(v25EscByte(ch)); out.push(0x0a); };
   out.push(ESC, 0x61, 1);
   if (rec && rec.no != null && S.retBc !== false) {
     const code = 'B' + rec.no, bc = escposBarcode(code);
@@ -18660,8 +18982,9 @@ function v19ReturnStart(back) {
 function v19ReturnBill(rec, back) {
   const done = v19Returned(rec.no);
   const rows = (rec.items || []).filter(it => it.type !== 'SCRAP').map(it => {
-    const name = it.base || it.name, sold = round2(num(it.qty)), each = sold ? round2(num(it.total) / sold) : round2(num(it.rate));
-    return { name, sold, each, left: Math.max(0, round2(sold - (done.get(name) || 0))), q: 0 };
+    const name = it.base || it.name, sold = round2(num(it.qty)), each = round2((sold ? num(it.total) / sold : num(it.rate)) * v25DiscF(rec));
+    const used = Math.min(sold, done.get(name) || 0); done.set(name, round2((done.get(name) || 0) - used));   // two lines with one name: each return counted once
+    return { name, sold, each, left: Math.max(0, round2(sold - used)), q: 0, pid: it.pid, ok: it.ok };
   });
   const cust = getCustomer(rec.customerId);
   let mode = 'cash', restock = true, why = 'Damaged';
@@ -18700,7 +19023,7 @@ function v19ReturnBill(rec, back) {
           const b = S.current;
           b.customerId = cust ? cust.id : null;
           b.mode = 'SCRAP';
-          pick.forEach(r => b.items.push({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }));
+          pick.forEach(r => b.items.push(Object.assign({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }, r.pid ? { pid: r.pid } : {}, r.ok ? { ok: r.ok } : {})));
           b.payNote = `Return of bill #${rec.no} · ${why}`;
           b.paid = mode === 'khata' ? 0 : mode === 'cash' ? total() : null;   // cash: the full refund is paid out now
           save(); closeModal(); render();
@@ -18721,16 +19044,16 @@ applyBillStock = function (items) {
   items.forEach(it => {
     const rm = it.type === 'SCRAP' ? V19_RET.exec(it.base || it.name || '') : null;
     if (!rm || rm[2]) return;                      // not a return line, or kept out of stock
-    const nm = v19BaseName(it.base || it.name), q = round2(num(it.qty)), m = v18Infer(nm);
+    const nm = v19BaseName(it.base || it.name), q = round2(num(it.qty)), m = v18Infer(nm) || v25InferById(it);
     if (m && m.o.label) {
       const { p, o } = m;
       if (p.vt === 'units') { if (!isTracked(p)) return; const pcs = round2(q * o.q); p.stock = round2(p.stock + pcs); moved.push([productId(p), -pcs]); }
       else { const had = v18StockOf(p, o.k); if (had == null) return; v18SetStock(p, o.k, had + q); v18Recount(p); moved.push([productId(p), -q, o.k]); }
       return;
     }
-    const p = getProduct(nm);
+    const p = getProduct(nm) || (it.pid ? productById(it.pid) : null);   // renamed after the sale
     if (!isTracked(p)) return;
-    p.stock = round2(p.stock + q);
+    p.stock = round3(p.stock + q);
     moved.push([productId(p), -q]);
   });
   return moved.length ? moved : undefined;
@@ -19855,8 +20178,9 @@ function v21CustomerTerms(id) {
 function v21ReturnBill(rec, back) {
   const done = v19Returned(rec.no);
   const rows = (rec.items || []).filter(it => it.type !== 'SCRAP' && !V21_DED_LINE.test(it.name || '')).map(it => {
-    const name = it.base || it.name, sold = round2(num(it.qty)), each = sold ? round2(num(it.total) / sold) : round2(num(it.rate));
-    return { name, sold, each, left: Math.max(0, round2(sold - (done.get(name) || 0))), q: 0 };
+    const name = it.base || it.name, sold = round2(num(it.qty)), each = round2((sold ? num(it.total) / sold : num(it.rate)) * v25DiscF(rec));
+    const used = Math.min(sold, done.get(name) || 0); done.set(name, round2((done.get(name) || 0) - used));   // two lines with one name: each return counted once
+    return { name, sold, each, left: Math.max(0, round2(sold - used)), q: 0, pid: it.pid, ok: it.ok };
   });
   const cust = getCustomer(rec.customerId), terms = v21Ded(cust) || {};
   let mode = 'khata', why = V21_REASONS[0], restock = why.stock;
@@ -19903,7 +20227,7 @@ function v21ReturnBill(rec, back) {
         const b = S.current, cut = ded(), refund = round2(total() - cut);
         b.customerId = cust.id;
         b.mode = 'SCRAP';
-        pick.forEach(r => b.items.push({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }));
+        pick.forEach(r => b.items.push(Object.assign({ id: uid(), name: `${r.name} (return #${rec.no}${restock ? '' : ' · not to stock'})`, rate: r.each, qty: r.q, type: 'SCRAP' }, r.pid ? { pid: r.pid } : {}, r.ok ? { ok: r.ok } : {})));
         if (cut > 0) b.items.push({ id: uid(), name: `Return deduction ${pct()}% · ${why.short} (bill #${rec.no})`, rate: cut, qty: 1, type: 'SALE' });
         b.payNote = `Return of bill #${rec.no} · ${why.short}`;
         b.paid = mode === 'khata' ? 0 : mode === 'cash' ? refund : null;
@@ -20244,16 +20568,16 @@ function v21LotCurrent(p) {
 
 /* ---------------------------------------------------------------- sales and returns move through the lots */
 function v21LotTake(p, pcs, amt, no) {
-  let need = round2(pcs);
+  let need = round3(pcs);
   const per = pcs > 0 ? amt / pcs : 0;
   const lots = v21LotsOf(p).filter(l => num(l.left) > 0).sort((a, b) => a.date - b.date);
   for (const l of lots) {
     if (need <= 0) break;
     const q = Math.min(need, num(l.left));
     const a = round2(per * q);
-    l.left = round2(num(l.left) - q); l.back = round2(num(l.back) + a);
-    (l.sales = l.sales || []).push({ no, q: round2(q), amt: a, d: Date.now() });
-    need = round2(need - q);
+    l.left = round3(num(l.left) - q); l.back = round2(num(l.back) + a);
+    (l.sales = l.sales || []).push({ no, q: round3(q), amt: a, d: Date.now() });
+    need = round3(need - q);
   }
 }
 function v21LotGiveBack(p, pcs, amt, no) {
@@ -20278,17 +20602,17 @@ function v21LotsForBill(items, no) {
   items.forEach(it => {
     const ret = it.type === 'SCRAP' ? V19_RET.exec(it.base || it.name || '') : null;
     if (it.type === 'SCRAP' && (!ret || ret[2])) return;           // customer's scrap, or damaged (not to stock)
-    const x = v21LineProduct(it.base || it.name);
+    const x = v21LineProduct(it.base || it.name) || (it.pid && productById(it.pid) ? { p: productById(it.pid), q: 1 } : null);
     if (!x || !v21LotOk(x.p) || !v21LotsOf(x.p).length) return;
-    const pcs = round2(num(it.qty) * x.q), amt = round2(num(it.total != null ? it.total : num(it.rate) * num(it.qty)));
-    if (ret) v21LotGiveBack(x.p, pcs, amt, no); else v21LotTake(x.p, pcs, amt, no);
+    const pcs = round3(num(it.qty) * x.q), amt = round2(num(it.total != null ? it.total : num(it.rate) * num(it.qty)));
+    if (ret) v25LotGiveBack(x.p, pcs, amt, no, +ret[1]); else v21LotTake(x.p, pcs, amt, no);
   });
 }
 function v21LotsUndoBill(no) {
   (S.lots || []).forEach(l => {
     const mine = (l.sales || []).filter(s => s.no === no);
     if (!mine.length) return;
-    mine.forEach(s => { l.left = round2(Math.min(num(l.qty), Math.max(0, num(l.left) + num(s.q)))); l.back = round2(num(l.back) - num(s.amt)); });
+    mine.forEach(s => { l.left = round3(Math.min(num(l.qty), Math.max(0, num(l.left) + num(s.q)))); l.back = round2(num(l.back) - num(s.amt)); });
     l.sales = l.sales.filter(s => s.no !== no);
   });
 }
@@ -20880,7 +21204,7 @@ function v21ShelfBoot() {
       toast('Wrong PIN'); const i = $('v21PcPinIn'); if (i) { i.value = ''; i.focus(); } return;
     }
     if (e.target.closest('#v21PcPinOk')) {
-      const ok = String(($('v21PcPinIn') || {}).value || '') === String((S.pcMode || {}).pin || '');
+      const ok = v22PinOk((S.pcMode || {}).pin, ($('v21PcPinIn') || {}).value);   // plain (main tablet) or locked (staff phone)
       if (ok) return v21PCLeave();
       toast('Wrong PIN'); const i = $('v21PcPinIn'); if (i) { i.value = ''; i.focus(); } return;
     }
@@ -21461,16 +21785,16 @@ function v22ProdOf(name) {
 function v22Bought(c, days) {
   const from = Date.now() - days * DAY, map = new Map();
   S.history.filter(r => r.customerId === c.id && r.date >= from).sort((a, b) => b.date - a.date).forEach(r => {
-    const done = v19Returned(r.no);
+    const done = new Map(v19Returned(r.no));
     (r.items || []).forEach(it => {
       if (it.type === 'SCRAP' || V21_DED_LINE.test(it.name || '')) return;
       const name = it.base || it.name, qty = round2(num(it.qty));
       if (!name || qty <= 0) return;
-      const each = round2(v22LineTotal(it) / qty);
+      const each = round2(v22LineTotal(it) / qty * v25DiscF(r));
       const e = map.get(name) || { name, bought: 0, returned: 0, buys: [] };
-      const back = Math.min(qty, done.get(name) || 0);
+      const back = Math.min(qty, done.get(name) || 0); done.set(name, round2((done.get(name) || 0) - back));
       e.bought = round2(e.bought + qty); e.returned = round2(e.returned + back);
-      e.buys.push({ no: r.no, date: r.date, qty, back, each });
+      e.buys.push({ no: r.no, date: r.date, qty, back, each, pid: it.pid, ok: it.ok });
       map.set(name, e);
     });
   });
@@ -21605,7 +21929,7 @@ function v22ReturnGoods(cid, back) {
             const q = Math.min(room, need);
             if (q <= 0) return;
             need = round2(need - q); bu.back = round2(bu.back + q); firstNo = firstNo || bu.no;
-            b.items.push({ id: uid(), name: `${r.name} (return #${bu.no}${restock ? '' : ' · not to stock'})`, rate: r.price, qty: q, type: 'SCRAP' });
+            b.items.push(Object.assign({ id: uid(), name: `${r.name} (return #${bu.no}${restock ? '' : ' · not to stock'})`, rate: r.price, qty: q, type: 'SCRAP' }, bu.pid ? { pid: bu.pid } : {}, bu.ok ? { ok: bu.ok } : {}));
           });
           if (need > 0) {
             const no = buys.length ? buys[0].no : 0;
@@ -22153,6 +22477,8 @@ async function v22LoadOrderToken(token, direct) {
       S.obillOpened = S.obillOpened || {}; S.obillOpened[okey] = Date.now();
       const ks = Object.keys(S.obillOpened); if (ks.length > 200) ks.sort((a, b) => S.obillOpened[a] - S.obillOpened[b]).slice(0, ks.length - 200).forEach(k => delete S.obillOpened[k]);
       if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
+      // a bill with no items can still carry a customer, discount, scrap mode or payment: start the order on a clean bill (same number)
+      if (!S.current.items.length) { const no = S.current.no, nx = S.nextBillNo; S.current = newBill(); S.nextBillNo = nx; S.current.no = no; calc.expr = ''; }
       if (c) pickCustomer(c.id);
       let changed = 0;
       lines.forEach(l => {
@@ -22171,8 +22497,7 @@ async function v22LoadOrderToken(token, direct) {
       });
       const note = `WhatsApp order · ${O.c}` + (O.wp ? ` · ${O.wp}${O.wd ? ' · Deliver: ' + (O.wa || '') : ''}` : '');
       S.current.payNote = note.length > 80 ? note.slice(0, 79) + '…' : note;   // the note box holds 80 letters; the full address is in Walk-in numbers
-      const billed = round2(S.current.items.reduce((t, it) => t + (it.type === 'SCRAP' ? -1 : 1) * num(it.qty) * num(it.rate), 0));
-      if (O.wp && typeof v24SaveWalkin === 'function') v24SaveWalkin({ ph: O.wp, n: O.wn, offers: !!O.wo, addr: O.wd ? O.wa : '', order: true, spent: billed });
+      if (O.wp && typeof v24SaveWalkin === 'function') { v24SaveWalkin({ ph: O.wp, n: O.wn, offers: !!O.wo, addr: O.wd ? O.wa : '' }); S.current.v25wi = { ph: O.wp, k: okey }; }   // order + spent counted when the bill is saved
       save(); render();
       toast((changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize') + (miss.length ? ` · ${miss.length} item(s) not found, skipped` : '') + (bad.length ? ` · ${bad.length} line(s) with a wrong quantity skipped` : ''));
   };
@@ -22248,6 +22573,9 @@ function v22StaffPayload() {
     if (Object.keys(plf).length) x.plf = plf;
     ['cost', 'vendorId', 'uses', 'minStock', 'demo', 'lots', 'expiry', 'owner', 'ptRate', 'notes'].forEach(k => { delete x[k]; });
     if (!(S.pcMode && S.pcMode.stock === false) && isTracked(p)) x.stock = p.stock > 0 ? 1 : 0; else delete x.stock;
+    const showSt = !(S.pcMode && S.pcMode.stock === false);
+    if (Array.isArray(x.sizes)) x.sizes.forEach(z => { delete z.c; delete z.a; if (showSt && z.s != null) z.s = num(z.s) > 0 ? 1 : 0; else delete z.s; });   // no size cost / exact stock on staff phones
+    if (x.mstock) { if (showSt) Object.keys(x.mstock).forEach(k => { x.mstock[k] = num(x.mstock[k]) > 0 ? 1 : 0; }); else delete x.mstock; }
     return x;
   });
   const customers = S.customers.filter(c => !isVendor(c) && c.card).map(c => {
@@ -22260,7 +22588,7 @@ function v22StaffPayload() {
     swiftbillStaff: 1, at: Date.now(), shopName: S.shopName, shopPhones: S.shopPhones || [],
     products, priceLists: lists.map(l => ({ id: l.id, name: l.name, pct: l.pct, basis: l.basis })),
     categories: S.categories || [], customers,
-    pcMode: Object.assign({}, S.pcMode || {}, { on: false }), ownerPin: S.ownerPin ? (String(S.ownerPin).startsWith('h:') ? S.ownerPin : v22Hash(S.ownerPin)) : ''
+    pcMode: Object.assign({}, S.pcMode || {}, { on: false }, S.pcMode && S.pcMode.pin ? { pin: String(S.pcMode.pin).startsWith('h:') ? S.pcMode.pin : v22Hash(S.pcMode.pin) } : {}), ownerPin: S.ownerPin ? (String(S.ownerPin).startsWith('h:') ? S.ownerPin : v22Hash(S.ownerPin)) : ''
   };
 }
 function v22StaffFileOpen(back) {
@@ -22312,7 +22640,7 @@ function v22StaffPick() {
   inp.click();
 }
 function v22StaffApply(P) {
-  const has = !v22Staff() && (S.history.length || S.customers.some(c => !c.demo));
+  const has = !v22Staff() && v25HasShopData();   // bills, customers, products, held bills, workers, orders … ask first
   const go = () => {
     const keep = defaultState();
     Object.assign(keep, {
@@ -22320,12 +22648,13 @@ function v22StaffApply(P) {
       categories: P.categories || [], customers: P.customers || [], pcMode: P.pcMode || {}, ownerPin: P.ownerPin || '',
       staff: { on: true, at: P.at, loadedAt: Date.now() }
     });
+    if (v22Staff()) { keep.history = S.history || []; keep.nextBillNo = S.nextBillNo; }   // new file on a staff phone keeps its own slips
     if (!keep.ownerPin) delete keep.ownerPin;
     S = keep; save();
     toast('✓ Staff phone ready');
     setTimeout(() => location.reload(), 600);
   };
-  if (has) return confirmDialog('Make this a staff phone?', `<b>Everything else on this phone is removed</b> (${S.history.length} bills, ${S.customers.length} customers / vendors). Only prices and the calculator stay. Download a backup first if you need this data.`, 'Yes, staff phone', go, 'danger');
+  if (has) return confirmDialog('Make this a staff phone?', `<b>Everything else on this phone is removed</b> (${S.history.length} bills, ${S.customers.length} customers / vendors, ${S.products.length} products, ${(S.held || []).filter(b => billHasContent(b)).length + (S.current.items.length ? 1 : 0)} open / held bills${(S.workers || []).length ? ', ' + S.workers.length + ' workers' : ''}). Only prices and the calculator stay. Download a backup first if you need this data.`, 'Yes, staff phone', go, 'danger');
   go();
 }
 
@@ -24028,6 +24357,1071 @@ function v24Boot() {
     return r;
   };
 }
+/* =====================================================================
+   2.4 (test) — safety fixes, phase 1
+   18 catalog rate only learnt when really typed on a normal bill
+   25 order link starts on a clean bill
+   01/02/03/17 strict numbers on bill lines and payments
+   05 damaged saved data is kept, never overwritten
+   16 confirm before a big overpay becomes advance
+   ===================================================================== */
+const V25_RATE_MAX = 10000000, V25_QTY_MAX = 100000, V25_LINE_MAX = 100000000;
+
+/** Urdu / Arabic digits → 0-9 */
+const v25Digits = s => String(s == null ? '' : s)
+  .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+  .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+  .replace(/\u066B/g, '.').replace(/\u066C/g, ',');
+
+/** Strict number: "1,200" → 1200, "12abc" / "1e6" / "1.2.3" → NaN */
+function v25Num(s) {
+  const t = v25Digits(s).replace(/[,\s]/g, '');
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(t)) return NaN;
+  return parseFloat(t);
+}
+
+/** Bill line field (rate / qty): returns the number, or null when it must be refused */
+function v25Field(el, f) {
+  const raw = el.value.trim();
+  if (/^(-?\.?|)$/.test(raw)) { el.classList.remove('v25-bad'); el.title = ''; return null; }   // still typing (empty, '-', '.'): keep the old number
+  const v = v25Num(raw), max = f === 'qty' ? V25_QTY_MAX : V25_RATE_MAX;
+  if (isNaN(v) || v < 0 || v > max) {
+    el.classList.add('v25-bad');
+    el.title = isNaN(v) ? 'Not a number' : v < 0 ? 'Cannot be negative' : 'Too large';
+    return null;
+  }
+  el.classList.remove('v25-bad'); el.title = '';
+  return v;
+}
+
+/** Should this line's rate go into the product catalog? */
+function v25MayLearn(it, el, f) {
+  if (el && f === 'rate') { const typed = el.dataset.v25t === '1'; delete el.dataset.v25t; if (!typed) return false; }
+  const b = S.current;
+  if (!b || !it) return false;
+  if (b.priceListId) return false;                                 // wholesale / price-list rate, not the retail rate
+  if (typeof isVendor === 'function' && isVendor(getCustomer(b.customerId))) return false;   // purchase cost
+  if (it.qdp) return false;                                        // quantity-discount rate
+  if (it.base != null && !getProduct(it.name)) return false;       // colour / size / pack line
+  return true;
+}
+
+/** Lines that must not be saved */
+function v25BadLines(b) {
+  return (b.items || []).filter(it => {
+    const q = Number(it.qty), r = Number(it.rate);
+    return !isFinite(q) || !isFinite(r) || q <= 0 || q > V25_QTY_MAX || r < 0 || r > V25_RATE_MAX || Math.abs(q * r) > V25_LINE_MAX;
+  });
+}
+
+/** Named customer paid more than bill + old balance → ask before keeping it as advance */
+function v25PayOk(b, go) {
+  try {
+    const t = calcTotals(b);
+    if (t.cust && !t.payOut) {
+      const limit = round2(Math.abs(t.net) + Math.max(0, num(t.prev)));
+      const extra = round2(t.cashAbs - limit);
+      if (extra > 0.005) {
+        return confirmDialog('Extra money received?',
+          `Received <b>${fmt(t.cashAbs)}</b> but bill + old balance is <b>${fmt(limit)}</b>.<br><b>${fmt(extra)}</b> will be kept as advance for ${esc(t.cust.name)}.`,
+          'Yes, keep as advance', go);
+      }
+    }
+  } catch (e) { console.error(e); }
+  go();
+}
+
+/* ---------------------------------------------------------------- 05: damaged data screen */
+function v25BrokenScreen() {
+  const raw = window.v25Broken;
+  if (!raw) return;
+  const copied = !!window.v25BrokenKey;
+  const dl = () => {
+    try {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([raw], { type: 'text/plain' }));
+      a.download = 'swiftbill-damaged-data-' + new Date().toISOString().slice(0, 10) + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      window.v25BrokenDl = true;
+    } catch (e) { toast('Could not download'); }
+  };
+  openModal({
+    title: '⚠ Saved data could not be read',
+    body: `<div class="confirm-msg">The saved bills and products on this device are damaged, so the app did <b>not</b> open them and did <b>not</b> overwrite them.<br><br>
+      ${copied ? 'A safe copy of the old data is kept on this device.' : '<b>The old data is only held in memory now.</b> Download it before starting fresh.'}<br><br>
+      You can restore a backup from Settings after starting fresh.</div>`,
+    footer: `<button class="btn grow" id="v25Dl">⬇ Download old data</button><button class="btn grow danger" id="v25Fresh">Start fresh</button>`,
+    onMount: () => {
+      $('v25Dl').onclick = dl;
+      $('v25Fresh').onclick = () => {
+        if (!copied && !window.v25BrokenDl && !confirm('The old data was not downloaded and will be lost. Start fresh anyway?')) return;
+        window.v25BrokenOk = true;
+        closeModal(); save(); render();
+        toast('Started fresh');
+      };
+    }
+  });
+}
+
+let v25NagAt = 0;
+function v25BrokenNag() {
+  const now = Date.now();
+  if (now - v25NagAt < 4000) return;
+  v25NagAt = now;
+  toast('⚠ Not saved — choose “Download old data” or “Start fresh” first');
+  if (!document.getElementById('v25Fresh')) setTimeout(v25BrokenScreen, 50);
+}
+
+function v25Boot() {
+  if (CLIENT_MODE) return;
+  // 03: Urdu / Arabic digits typed in number boxes become 0-9 before anything reads them
+  document.addEventListener('input', e => {
+    const el = e.target;
+    if (!el || el.tagName !== 'INPUT' || !/^(decimal|numeric)$/.test(el.getAttribute('inputmode') || '')) return;
+    const v = el.value, n = v25Digits(v);
+    if (n !== v) { const p = el.selectionStart; el.value = n; try { el.setSelectionRange(p, p); } catch (x) { /* number box */ } }
+  }, true);
+  // 18: remember which rate boxes were really typed in
+  const list = $('itemsList');
+  if (list) list.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.f === 'rate') e.target.dataset.v25t = '1'; }, true);
+  // quantity 0 / empty when leaving the box → the number it had before
+  const lineOf = el => { const card = el.closest && el.closest('[data-id]'); return card ? S.current.items.find(x => x.id === card.dataset.id) : null; };
+  if (list) list.addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; const it = f && lineOf(e.target); if (it && (f === 'qty' || f === 'rate')) e.target.dataset.v25prev = String(it[f]); }, true);
+  if (list) list.addEventListener('focusout', e => {
+    const el = e.target, f = el.dataset && el.dataset.f; if (f !== 'qty') return;
+    const it = lineOf(el), prev = num(el.dataset.v25prev);
+    if (!it || prev <= 0 || num(it.qty) > 0) return;
+    it.qty = prev;
+    if (!el.classList.contains('v25-bad')) toast('⚠ Quantity must be more than 0 — kept ' + prev);
+  }, true);
+  // 01/02: no bill is saved with a wrong line
+  const cb0 = completeBill;
+  completeBill = function () {
+    const bad = v25BadLines(S.current);
+    if (bad.length) {
+      toast(`⚠ Check ${bad.map(it => it.name || 'item').slice(0, 2).join(', ')}: quantity must be more than 0 and numbers not too large`);
+      render();
+      return;
+    }
+    return cb0.apply(this, arguments);
+  };
+  if (window.v25Broken) setTimeout(v25BrokenScreen, 300);
+  try { v25Boot2(); } catch (e) { console.error('2.4 phase 2', e); }
+  try { v25Boot3(); } catch (e) { console.error('2.4 phase 3', e); }
+}
+
+/* =====================================================================
+   2.4 phase 2
+   04 bill not saved → nothing changes, clear message
+   07 weights keep 3 decimals in stock (1 kg − 125 g = 0.875)
+   11 price-check exit PIN locked in the staff file
+   15 staff file asks before removing any shop data; staff slips kept
+   19 re-opened bill can be put back exactly as it was
+   20/21/22/24 returns: one count per line, bill discount shared, back to the lots it came from, rename-safe
+   26 walk-in order counted when the bill is saved
+   31 re-open keeps kg / unit
+   37 same bill can't be saved twice
+   ===================================================================== */
+/** Share of the bill discount each sold line carries (refund basis) */
+function v25DiscF(rec) {
+  const d = num(rec && rec.discount), s = num(rec && rec.saleAmt);
+  return d > 0 && s > 0 ? Math.max(0, (s - d) / s) : 1;
+}
+const v25HasShopData = () => !!((S.history || []).length || (S.customers || []).some(c => !c.demo) || (S.products || []).some(p => !p.demo) ||
+  (S.held || []).some(b => billHasContent(b)) || (S.current && (S.current.items || []).length) || (S.workers || []).length ||
+  (S.orders || []).length || (S.vendorBills || []).length || (S.lots || []).length);
+
+/** What a re-open removes, so it can be put back */
+function v25OrigSnap(rec, c, idx) {
+  const cp = x => JSON.parse(JSON.stringify(x));
+  return {
+    rec: cp(rec), hi: idx,
+    ledger: c ? cp((c.ledger || []).filter(e => e.billNo === rec.no)) : [],
+    lots: (S.lots || []).map(l => ({ id: l.id, s: cp((l.sales || []).filter(x => x.no === rec.no)) })).filter(x => x.s.length)
+  };
+}
+function v25PutBack(b) {
+  const o = b && b.v25orig;
+  if (!o || !o.rec) return false;
+  const rec = JSON.parse(JSON.stringify(o.rec));
+  if (S.history.some(h => h.no === rec.no)) return false;
+  const st = Array.isArray(rec.stock) ? rec.stock : [];
+  st.forEach(([id, q]) => { const p = productById(id); if (isTracked(p)) p.stock = round3(p.stock - num(q)); });
+  st.forEach(([id, q, k]) => {
+    if (!k || typeof v18StockOf !== 'function') return;
+    const p = productById(id); if (!p) return;
+    const had = v18StockOf(p, k); if (had == null) return;
+    v18SetStock(p, k, had - num(q)); v18Recount(p);
+  });
+  (o.lots || []).forEach(x => {
+    const l = (S.lots || []).find(y => y.id === x.id); if (!l) return;
+    x.s.forEach(e => { l.left = round3(Math.max(0, num(l.left) - num(e.q))); l.back = round2(num(l.back) + num(e.amt)); (l.sales = l.sales || []).push(e); });
+  });
+  const c = getCustomer(rec.customerId);
+  if (c && (o.ledger || []).length) { c.ledger = (c.ledger || []).filter(e => e.billNo !== rec.no).concat(o.ledger); recalcCustomer(c); }
+  S.history.splice(Math.min(num(o.hi), S.history.length), 0, rec);
+  return true;
+}
+
+/** Return goes back to the lots that bill took from (newest first), then as before */
+function v25LotGiveBack(p, pcs, amt, no, orig) {
+  let need = round3(pcs);
+  const per = pcs > 0 ? amt / pcs : 0;
+  if (orig) {
+    const mine = (l, f) => (l.sales || []).filter(f).reduce((t, e) => t + Math.abs(num(e.q)), 0);
+    const lots = v21LotsOf(p).filter(l => (l.sales || []).some(e => e.no === orig && num(e.q) > 0)).sort((a, b) => b.date - a.date);
+    for (const l of lots) {
+      if (need <= 0) break;
+      const took = mine(l, e => e.no === orig && num(e.q) > 0), back = mine(l, e => e.from === orig && num(e.q) < 0);
+      const q = Math.min(need, round3(took - back), round3(num(l.qty) - num(l.left)));
+      if (q <= 0) continue;
+      const a = round2(per * q);
+      l.left = round3(num(l.left) + q); l.back = round2(num(l.back) - a);
+      (l.sales = l.sales || []).push({ no, q: -q, amt: -a, d: Date.now(), from: orig });
+      need = round3(need - q);
+    }
+  }
+  if (need > 0) v21LotGiveBack(p, need, round2(per * need), no);
+}
+
+function v25NotSaved(no) {
+  openModal({
+    title: '⚠ Bill NOT saved',
+    body: `<div class="confirm-msg">The phone's storage is full or blocked, so <b>Bill #${no}</b> was <b>not</b> saved. Nothing changed: the bill is still open on screen.<br><br>
+      Free some space (Settings → Backup, then remove old photos), or download a backup, then press Finalize again.</div>`,
+    footer: `<button class="btn grow primary" id="v25NsOk">OK</button>`,
+    onMount: () => { $('v25NsOk').onclick = closeModal; }
+  });
+}
+
+function v25Boot2() {
+  if (CLIENT_MODE) return;
+  const cb1 = completeBill;
+  completeBill = function () {
+    const b = S.current;
+    // 37: never two saved bills with one number
+    const dup = S.history.find(h => h.no === b.no);
+    if (dup) {
+      if (Date.now() - num(dup.date) < 15000) { toast(`Bill #${b.no} is already saved`); render(); return; }
+      const nn = Math.max(S.history.reduce((m, h) => Math.max(m, num(h.no)), 0) + 1, num(S.nextBillNo));
+      toast(`Bill number #${b.no} was already used — saved as #${nn}`);
+      b.no = nn; S.nextBillNo = nn + 1;
+    }
+    const no = b.no, wi = b.v25wi;
+    let snap = null;
+    try { snap = JSON.stringify(S); } catch (e) { snap = null; }
+    window.v25SaveOk = true;
+    const r = cb1.apply(this, arguments);
+    if (window.v25SaveOk === false && snap) {           // 04: storage refused → undo everything
+      try { closeModal(); } catch (e) { /* none open */ }
+      S = JSON.parse(snap);
+      render();
+      setTimeout(() => v25NotSaved(no), 50);
+      return r;
+    }
+    if (wi && wi.ph && S.history.some(h => h.no === no)) {   // 26: count the walk-in order once, on the saved bill
+      S.v25wiDone = S.v25wiDone || {};
+      if (!S.v25wiDone[wi.k]) {
+        S.v25wiDone[wi.k] = Date.now();
+        const ks = Object.keys(S.v25wiDone); if (ks.length > 300) ks.sort((a, c) => S.v25wiDone[a] - S.v25wiDone[c]).slice(0, ks.length - 300).forEach(k => delete S.v25wiDone[k]);
+        const rec = S.history.find(h => h.no === no);
+        if (typeof v24SaveWalkin === 'function') v24SaveWalkin({ ph: wi.ph, order: true, spent: round2(num(rec.net)) });
+      }
+    }
+    return r;
+  };
+  // 19: cancelling an edit puts the saved bill back
+  const dh0 = dropHeld;
+  dropHeld = function (no) {
+    const b = S.held.find(x => x.no === no);
+    if (!b || !b.reopened || !b.v25orig) return dh0.apply(this, arguments);
+    confirmDialog('Cancel editing this bill?',
+      `Bill <b>#${no}</b> is a saved bill that was re-opened for editing.<br>It goes back <b>exactly as it was saved</b> (Khata and stock). The changes are dropped.`,
+      'Put original back', () => {
+        if (!v25PutBack(b)) return toast('Could not put the original back');
+        S.held = S.held.filter(x => x !== b); save(); render(); toast(`Bill #${no} is back as it was saved`);
+      }, 'indigo');
+  };
+  if (typeof v22ClearBill === 'function') {
+    const cl0 = v22ClearBill;
+    v22ClearBill = function () {
+      const b = S.current;
+      if (!b.reopened || !b.v25orig) return cl0.apply(this, arguments);
+      confirmDialog('Cancel editing?',
+        `Bill <b>#${b.no}</b> goes back <b>exactly as it was saved</b> (Khata and stock). The changes are dropped.`,
+        'Put original back', () => {
+          if (!v25PutBack(b)) return toast('Could not put the original back');
+          const no = b.no; S.current = newBill(); calc.expr = ''; save(); render(); toast(`Bill #${no} is back as it was saved`);
+        }, 'indigo');
+    };
+  }
+}
+
+/* =====================================================================
+   2.4 phase 3
+   33 Urdu on thermal printers: lines with Urdu print as a picture (was ????)
+   08 selling more than stock: Allow (as before) / Warn / Block — Settings
+   23 expired items: warn before saving (Warn / Allow / Block)
+   29 unusual rate (5× above / below normal): warning
+   30 payment screen Back / ✕ leaves the bill as it was
+   36 ✕ item / Clear bill: Undo for 6 seconds (unsaved bills only)
+   38 phone number check on customers
+   14 backup restore checks the whole file first
+   32 Urdu digits read everywhere
+   ===================================================================== */
+const V25_AR = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+const v25UrduPrint = () => !(S && S.v25UrduPrint === false);
+
+// 33: keep Urdu letters in thermal text (each letter = one column) so a line can be drawn as a picture
+const v25EscA0 = escposAscii;
+escposAscii = function (s) {
+  const str = String(s == null ? '' : s);
+  if (!v25UrduPrint() || !V25_AR.test(str)) return v25EscA0(str);
+  return str.replace(/[\u200C-\u200F]/g, '').split(/([\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]+)/).map((part, i) => (i % 2 ? part : v25EscA0(part))).join('');
+};
+const v25EscByte = ch => { const c = ch.charCodeAt(0); return c > 255 ? 63 : c; };   // never a broken byte
+/** Draw one thermal line that has Urdu in it: GS v 0 raster, same columns as text */
+function v25EscRaster(t, W) {
+  if (typeof document === 'undefined') return null;
+  const chars = [...t].slice(0, W), cw = 12, H = 32;
+  const wpx = Math.max(8, Math.ceil(chars.length * cw / 8) * 8);
+  const cv = document.createElement('canvas'); cv.width = wpx; cv.height = H;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, wpx, H); g.fillStyle = '#000'; g.textBaseline = 'middle';
+  const isAr = ch => V25_AR.test(ch);
+  let i = 0;
+  while (i < chars.length) {
+    const ar = isAr(chars[i]);
+    let j = i + 1;
+    while (j < chars.length && (isAr(chars[j]) === ar || (ar && chars[j] === ' ' && j + 1 < chars.length && isAr(chars[j + 1])))) j++;
+    if (ar) {
+      const run = chars.slice(i, j).join(''), x1 = j * cw, bw = (j - i) * cw;
+      g.font = '26px "Noto Naskh Arabic","Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Segoe UI",Tahoma,sans-serif';
+      g.direction = 'rtl'; g.textAlign = 'right';
+      const mw = g.measureText(run).width || 1;
+      g.save(); g.translate(x1, H / 2); if (mw > bw) g.scale(bw / mw, 1); g.fillText(run, 0, 2); g.restore();
+    } else {
+      g.direction = 'ltr'; g.textAlign = 'center'; g.font = 'bold 20px "Courier New",monospace';
+      for (let k = i; k < j; k++) if (chars[k] !== ' ') g.fillText(chars[k], k * cw + cw / 2, H / 2 + 1);
+    }
+    i = j;
+  }
+  const d = g.getImageData(0, 0, wpx, H).data, bpr = wpx / 8;
+  const out = [0x1d, 0x76, 0x30, 0, bpr & 255, bpr >> 8, H & 255, H >> 8];
+  for (let y = 0; y < H; y++) for (let bx = 0; bx < bpr; bx++) {
+    let v = 0;
+    for (let b = 0; b < 8; b++) { const p = (y * wpx + bx * 8 + b) * 4; if (d[p] < 140) v |= 0x80 >> b; }
+    out.push(v);
+  }
+  return out;
+}
+/** true = this line was printed as a picture */
+function v25EscLine(bytes, s, W) {
+  if (!v25UrduPrint()) return false;
+  const t = escposAscii(s);
+  if (!V25_AR.test(t)) return false;
+  try { const r = v25EscRaster(t, W || ESCPOS_COLS); if (!r) return false; for (const x of r) bytes.push(x); return true; }
+  catch (e) { console.error(e); return false; }
+}
+
+// 24 (sizes / colours): find the option by its saved id when the name changed
+function v25InferById(it) {
+  if (!it || !it.pid || !it.ok || typeof v18Opts !== 'function') return null;
+  const p = productById(it.pid); if (!p) return null;
+  const o = v18Opts(p).find(x => x.k === it.ok);
+  return o && o.label ? { p, o } : null;
+}
+
+// 14: a backup must be whole before it replaces anything
+function v25CheckBackup(d) {
+  if (!d || typeof d !== 'object' || Array.isArray(d)) return 'This is not a SwiftBill backup';
+  const arr = ['customers', 'history', 'held', 'products', 'categories', 'priceLists', 'orders', 'vendorBills', 'scrapAdds', 'scrapReturns', 'lots', 'workers'];
+  for (const k of arr) if (d[k] != null && !Array.isArray(d[k])) return `Backup is damaged (${k})`;
+  const isObj = x => x && typeof x === 'object' && !Array.isArray(x);
+  const billOk = b => isObj(b) && Array.isArray(b.items) && b.items.every(isObj);
+  if ((d.held || []).some(b => !billOk(b))) return 'Backup is damaged (held bills)';
+  if (d.current != null && !billOk(d.current)) return 'Backup is damaged (open bill)';
+  if ((d.history || []).some(r => !isObj(r) || (r.items != null && !(Array.isArray(r.items) && r.items.every(isObj))))) return 'Backup is damaged (bills)';
+  if ((d.customers || []).some(c => !isObj(c) || (c.ledger != null && !Array.isArray(c.ledger)))) return 'Backup is damaged (customers)';
+  if ((d.products || []).some(p => !isObj(p))) return 'Backup is damaged (products)';
+  return '';
+}
+
+// 38
+function v25PhoneOk(ph) {
+  const d = normalizePhone(ph);
+  if (!d) return false;
+  if (d.startsWith('92')) return d.length === 12;
+  return d.length >= 8 && d.length <= 15;
+}
+
+/* ---------------------------------------------------------------- 08 / 23 / 29 checks before payment */
+function v25LineProduct(it) {
+  const nm = typeof it.base === 'string' ? it.base : it.name;   // on an open bill, base is the list rate
+  const p = getProduct(nm);
+  if (p) return { p, o: null, q: 1 };
+  const m = (typeof v18Infer === 'function' && v18Infer(nm)) || v25InferById(it);
+  if (m) return { p: m.p, o: m.o, q: m.p.vt === 'units' ? (num(m.o.q) || 1) : 1 };
+  return it.pid && productById(it.pid) ? { p: productById(it.pid), o: null, q: 1 } : null;
+}
+function v25Checks(b) {
+  const out = { over: [], exp: [], odd: [] };
+  if (!b || (typeof isVendor === 'function' && isVendor(getCustomer(b.customerId))) || (typeof v18DocOn === 'function' && v18DocOn(b))) return out;
+  const need = new Map();
+  (b.items || []).forEach(it => {
+    if (isScrap(it) || it.type === 'SCRAP') return;
+    const x = v25LineProduct(it); if (!x) return;
+    const { p, o } = x;
+    if (typeof expDays === 'function') { const d = expDays(p); if (d != null && d < 0 && !out.exp.includes(p.name)) out.exp.push(p.name); }
+    if (S.v25Odd !== false && !it.qdp) {
+      let ref = it.base != null && typeof it.base !== 'string' ? num(it.base) : num(o ? o.rate : p.rate);
+      const pl = typeof plById === 'function' ? plById(b.priceListId) : null;
+      if (pl && typeof v21Rate === 'function') { try { ref = num(v21Rate(ref, pl, p, o || undefined)); } catch (e) { /* keep list rate */ } }   // compare with this bill's price list
+      const r = num(it.rate);
+      if (ref > 0 && r > 0 && (r > ref * 5 || r < ref / 5)) out.odd.push(`${it.name}: ${fmt(r)} (normal ${fmt(ref)})`);
+    }
+    // stock bucket: a size / colour has its own count, packs come out of pieces
+    let key, have;
+    if (o && o.label && p.vt !== 'units' && typeof v18StockOf === 'function') { have = v18StockOf(p, o.k); key = productId(p) + '|' + o.k; }
+    else { have = isTracked(p) ? p.stock : null; key = productId(p); }
+    if (have == null) return;
+    const e = need.get(key) || { name: o && o.label && p.vt !== 'units' ? `${p.name} · ${o.label}` : p.name, have: num(have), q: 0 };
+    e.q = round3(e.q + num(it.qty) * (p.vt === 'units' && o ? (num(o.q) || 1) : 1));
+    need.set(key, e);
+  });
+  need.forEach(e => { if (e.q > e.have + 0.0005) out.over.push(`${e.name}: selling ${fmtQty(e.q)}, in stock ${fmtQty(e.have)}`); });
+  return out;
+}
+const v25Pol = k => (S[k] || (k === 'v25Over' ? 'allow' : 'warn'));
+const v25Sig = b => JSON.stringify((b.items || []).map(it => [it.name, it.qty, it.rate]));
+/** Runs the checks; go() when fine or confirmed. Returns false when blocked. */
+function v25PreCheck(go) {
+  const b = S.current, sig = v25Sig(b);
+  if (b.v25ok === sig) return go();
+  const c = v25Checks(b), over = v25Pol('v25Over'), exp = v25Pol('v25Exp');
+  if (c.over.length && over === 'block') return toast('⛔ Not enough stock: ' + c.over[0]);
+  if (c.exp.length && exp === 'block') return toast('⛔ Expired: ' + c.exp.join(', '));
+  const lines = [];
+  if (c.over.length && over === 'warn') lines.push('<b>More than stock</b><br>' + c.over.slice(0, 5).map(esc).join('<br>'));
+  if (c.exp.length && exp === 'warn') lines.push('<b>Expired</b><br>' + c.exp.slice(0, 5).map(esc).join('<br>'));
+  if (c.odd.length) lines.push('<b>Unusual rate</b><br>' + c.odd.slice(0, 5).map(esc).join('<br>'));
+  if (!lines.length) return go();
+  confirmDialog('Check before saving', lines.join('<br><br>'), 'Continue', () => { b.v25ok = sig; go(); }, 'indigo');
+}
+function v25Safety(back) {
+  const seg = (k, opts) => `<div class="seg" data-k="${k}">${opts.map(([v, l]) => `<button type="button" data-v="${v}" class="${String(v25Get(k)) === String(v) ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  openModal({
+    title: '🛡 Safety checks',
+    back,
+    body: `<div class="field"><label>SELLING MORE THAN STOCK</label>${seg('v25Over', [['allow', 'Allow'], ['warn', 'Warn'], ['block', 'Block']])}<div class="hint">Only items whose stock is counted.</div></div>
+      <div class="field"><label>EXPIRED ITEMS</label>${seg('v25Exp', [['warn', 'Warn'], ['allow', 'Allow'], ['block', 'Block']])}</div>
+      <div class="field"><label>UNUSUAL RATE (5× ABOVE / BELOW NORMAL)</label>${seg('v25Odd', [['on', 'Warn'], ['off', 'Off']])}</div>
+      <div class="field"><label>URDU ON THERMAL PRINTER</label>${seg('v25UrduPrint', [['on', 'Print as picture'], ['off', 'Off (old)']])}<div class="hint">Lines with Urdu print as a picture instead of ????. English lines print as before.</div></div>`,
+    onMount: () => {
+      $('mBody').addEventListener('click', e => {
+        const bt = e.target.closest('[data-v]'), sg = bt && bt.closest('[data-k]'); if (!sg) return;
+        const k = sg.dataset.k, v = bt.dataset.v;
+        if (k === 'v25Odd' || k === 'v25UrduPrint') S[k] = v === 'on'; else S[k] = v;
+        sg.querySelectorAll('[data-v]').forEach(x => x.classList.toggle('on', x === bt));
+        save(); toast('Saved');
+      });
+    }
+  });
+}
+function v25Get(k) {
+  if (k === 'v25Odd' || k === 'v25UrduPrint') return S[k] === false ? 'off' : 'on';
+  return v25Pol(k);
+}
+
+/* ---------------------------------------------------------------- 36: undo a removal on an unsaved bill */
+function v25Undo(text, fn) {
+  let bar = $('v25Ud');
+  if (!bar) { bar = document.createElement('div'); bar.id = 'v25Ud'; document.body.appendChild(bar); }
+  bar.innerHTML = `<span>${esc(text)}</span><button type="button">↶ Undo</button>`;
+  bar.className = 'on';
+  clearTimeout(v25Undo.t);
+  v25Undo.t = setTimeout(() => { bar.className = ''; }, 6000);
+  bar.querySelector('button').onclick = () => { bar.className = ''; clearTimeout(v25Undo.t); fn(); };
+}
+
+/* ---------------------------------------------------------------- 30: payment screen edits a copy */
+const V25_PAYF = ['paid', 'payMethod', 'payNote', 'discount', 'discountPct', 'charges'];
+function v25PayWrap(fn) {
+  return function () {
+    const b = S.current;
+    let k = window.v25PaySnap;
+    if (!k || k.b !== b) { k = { b, v: {} }; V25_PAYF.forEach(f => { k.v[f] = b[f]; }); window.v25PaySnap = k; }
+    const r = fn.apply(this, arguments);
+    if ($('overlay')) {
+      const prev = modalOnClose;
+      modalOnClose = () => {
+        try { if (prev) prev(); } finally {
+          const committed = performance.now() - (k.at || -1e9) < 80;
+          if (window.v25PaySnap === k) window.v25PaySnap = null;
+          if (!committed && S.current === b) {
+            V25_PAYF.forEach(f => { if (k.v[f] === undefined) delete b[f]; else b[f] = k.v[f]; });
+            save(); render();
+          }
+        }
+      };
+    }
+    return r;
+  };
+}
+
+function v25Boot3() {
+  if (CLIENT_MODE) return;
+  // 08 / 23 / 29 before the payment screens
+  const fb0 = finalizeBill;
+  finalizeBill = function () { const a = arguments, t = this; return v25PreCheck(() => fb0.apply(t, a)); };
+  const op0 = openPayDialog;
+  const op1 = v25PayWrap(op0);
+  openPayDialog = function () { const a = arguments, t = this; return v25PreCheck(() => op1.apply(t, a)); };
+  if (typeof bzFinalize === 'function') bzFinalize = v25PayWrap(bzFinalize);
+  // commit buttons: the screen closing right after them is a save, not a cancel
+  $('modalRoot').addEventListener('click', e => { if (e.target.closest && e.target.closest('#fzGo,#pySave,#fzKhata') && window.v25PaySnap) window.v25PaySnap.at = performance.now(); }, true);
+  // block policy also guards direct saves
+  const cb2 = completeBill;
+  completeBill = function () {
+    const c = v25Checks(S.current);
+    if (c.over.length && v25Pol('v25Over') === 'block') { toast('⛔ Not enough stock: ' + c.over[0]); return; }
+    if (c.exp.length && v25Pol('v25Exp') === 'block') { toast('⛔ Expired: ' + c.exp.join(', ')); return; }
+    return cb2.apply(this, arguments);
+  };
+  // 29 / 23 hints while making the bill
+  const list = $('itemsList');
+  if (list) list.addEventListener('focusout', e => {
+    if (!e.target.dataset || e.target.dataset.f !== 'rate' || S.v25Odd === false) return;
+    const card = e.target.closest('[data-id]'); const it = card && S.current.items.find(x => x.id === card.dataset.id);
+    const c = it && v25Checks({ items: [it], customerId: S.current.customerId, priceListId: S.current.priceListId });
+    if (c && c.odd.length) { e.target.classList.add('v25-warn'); toast('⚠ Unusual rate — ' + c.odd[0]); } else e.target.classList.remove('v25-warn');
+  });
+  const ad0 = addProductToBill;
+  addProductToBill = function (p) {
+    const r = ad0.apply(this, arguments);
+    try { if (p && typeof expDays === 'function' && expDays(p) != null && expDays(p) < 0 && S.current.mode !== 'SCRAP') toast(`⚠ ${p.name} is expired (${p.expiry})`); } catch (e) { /* hint only */ }
+    return r;
+  };
+  // 36 undo
+  if (list) list.addEventListener('click', e => {
+    const btn = e.target.closest('[data-act="del"]'), card = e.target.closest('[data-id]');
+    if (!btn || !card) return;
+    const b = S.current, idx = b.items.findIndex(x => x.id === card.dataset.id);
+    if (idx < 0) return;
+    const copy = JSON.parse(JSON.stringify(b.items[idx]));
+    setTimeout(() => {
+      if (b.items.some(x => x.id === copy.id)) return;
+      v25Undo(`Removed ${copy.name}`, () => {
+        if (S.current !== b || S.history.some(h => h.no === b.no && !b.reopened) || b.items.some(x => x.id === copy.id)) return toast('Bill already changed — nothing to undo');
+        b.items.splice(Math.min(idx, b.items.length), 0, copy); save(); render();
+      });
+    }, 0);
+  }, true);
+  if (typeof v22ClearBill === 'function') {
+    const cl1 = v22ClearBill;
+    v22ClearBill = function () {
+      const b = S.current, keep = JSON.parse(JSON.stringify({ items: b.items, discount: b.discount, charges: b.charges, discountPct: b.discountPct, paid: b.paid }));
+      const r = cl1.apply(this, arguments);
+      const y = $('cYes');
+      if (y && !b.reopened) y.addEventListener('click', () => setTimeout(() => {
+        if (b.items.length || !keep.items.length) return;
+        v25Undo('Bill cleared', () => {
+          if (S.current !== b || b.items.length) return toast('Bill already changed — nothing to undo');
+          Object.assign(b, keep); if (keep.discountPct == null) delete b.discountPct; save(); render();
+        });
+      }, 0));
+      return r;
+    };
+  }
+  // 38 phone check on the customer form
+  document.addEventListener('click', e => {
+    if (!e.target.closest || !e.target.closest('#fSave')) return;
+    const ph = ($('fPhone') || {}).value || '';
+    if (ph.trim() && !v25PhoneOk(ph)) setTimeout(() => toast('⚠ Phone number looks wrong — check it (e.g. 0300-1234567)'), 400);
+  }, true);
+  // settings button
+  const m1 = openMenu;
+  openMenu = function () {
+    const r = m1.apply(this, arguments);
+    try {
+      const set = $('v22Set');
+      if (set && !$('v25SafeB')) {
+        set.insertAdjacentHTML('beforeend', '<button type="button" class="btn" id="v25SafeB">🛡 Safety checks</button>');
+        $('v25SafeB').onclick = () => v25Safety(openMenu);
+      }
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/* =====================================================================
+   2.5 · EXCEL / CSV EXPORT + IMPORT · AURORA DESIGN
+   · Settings → 📤 Excel / CSV: one Excel file (items, variants, price lists,
+     customers, vendors, khata, bills, bill lines, purchase orders, opening
+     balances) or the same as CSV files in a zip — any other software can read it.
+   · Import items and customers / vendors (opening balance) from Excel or CSV,
+     with a preview first. Nothing is changed until you press Import.
+   · Settings → Bill screen: New compact | Aurora ✨ (5 colours). Only the look
+     changes; Aurora is off until chosen.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------- zip (stored) */
+const V26_CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function v26Crc(b) { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = V26_CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function v26Zip(files) {   // files: [[name, string|Uint8Array]]
+  const enc = new TextEncoder(), parts = [], cen = [];
+  let off = 0;
+  const d = new Date(), dt = ((d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1)) & 0xFFFF, dd = (((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate()) & 0xFFFF;
+  files.forEach(([name, data]) => {
+    const nm = enc.encode(name), body = typeof data === 'string' ? enc.encode(data) : data, crc = v26Crc(body);
+    const h = new DataView(new ArrayBuffer(30));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(8, 0, true);
+    h.setUint16(10, dt, true); h.setUint16(12, dd, true); h.setUint32(14, crc, true); h.setUint32(18, body.length, true); h.setUint32(22, body.length, true);
+    h.setUint16(26, nm.length, true); h.setUint16(28, 0, true);
+    parts.push(new Uint8Array(h.buffer), nm, body);
+    const c = new DataView(new ArrayBuffer(46));
+    c.setUint32(0, 0x02014b50, true); c.setUint16(4, 20, true); c.setUint16(6, 20, true); c.setUint16(8, 0x0800, true); c.setUint16(10, 0, true);
+    c.setUint16(12, dt, true); c.setUint16(14, dd, true); c.setUint32(16, crc, true); c.setUint32(20, body.length, true); c.setUint32(24, body.length, true);
+    c.setUint16(28, nm.length, true); c.setUint32(42, off, true);
+    cen.push(new Uint8Array(c.buffer), nm);
+    off += 30 + nm.length + body.length;
+  });
+  const csize = cen.reduce((s, x) => s + x.length, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, csize, true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], { type: 'application/zip' });
+}
+async function v26Unzip(buf) {   // → Map(name → Uint8Array)
+  const u = new Uint8Array(buf), dv = new DataView(buf), out = new Map(), dec = new TextDecoder();
+  let e = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error('Not a zip / xlsx file');
+  let p = dv.getUint32(e + 16, true);
+  const n = dv.getUint16(e + 10, true);
+  for (let k = 0; k < n; k++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = dec.decode(u.subarray(p + 46, p + 46 + nl));
+    const ds = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true);
+    const raw = u.subarray(ds, ds + csz);
+    if (method === 0) out.set(name, raw);
+    else if (method === 8) {
+      if (typeof DecompressionStream === 'undefined') throw new Error('This phone cannot open Excel files — save the sheet as CSV and import that');
+      const st = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      out.set(name, new Uint8Array(await new Response(st).arrayBuffer()));
+    }
+    p += 46 + nl + xl + cl;
+  }
+  return out;
+}
+
+/* ---------------------------------------------------------------- xlsx writer */
+const v26X = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+const v26Col = i => { let s = ''; i++; while (i > 0) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+function v26Sheet(rows) {
+  const w = (rows[0] || []).map((h, c) => Math.min(48, Math.max(8, ...rows.slice(0, 300).map(r => String(r[c] == null ? '' : r[c]).length + 2))));
+  const body = rows.map((r, ri) => `<row r="${ri + 1}">${r.map((v, ci) => {
+    const ref = v26Col(ci) + (ri + 1), st = ri === 0 ? ' s="1"' : '';
+    if (v == null || v === '') return '';
+    if (typeof v === 'number' && isFinite(v)) return `<c r="${ref}"${st}><v>${v}</v></c>`;
+    return `<c r="${ref}" t="inlineStr"${st}><is><t xml:space="preserve">${v26X(v)}</t></is></c>`;
+  }).join('')}</row>`).join('');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" customWidth="1"/>`).join('')}</cols><sheetData>${body}</sheetData></worksheet>`;
+}
+function v26Xlsx(sheets) {   // [[name, rows]]
+  const names = sheets.map(([n]) => n.replace(/[\\/?*[\]:]/g, ' ').slice(0, 31));
+  const files = [
+    ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${names.map((n, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`],
+    ['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+    ['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${names.map((n, i) => `<sheet name="${v26X(n)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('')}</sheets></workbook>`],
+    ['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${names.map((n, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('')}<Relationship Id="rId${names.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+    ['xl/styles.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFE3EEF9"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]
+  ];
+  sheets.forEach(([, rows], i) => files.push([`xl/worksheets/sheet${i + 1}.xml`, v26Sheet(rows)]));
+  return new Blob([v26Zip(files)], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+const v26Csv = rows => '\uFEFF' + rows.map(r => r.map(v => { const s = v == null ? '' : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(',')).join('\r\n') + '\r\n';
+
+/* ---------------------------------------------------------------- what goes in the file */
+const v26D = t => { if (!t) return ''; const d = new Date(t); if (isNaN(d)) return ''; const p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+const v26N = v => { const n = Number(v); return isFinite(n) ? Math.round(n * 1000) / 1000 : ''; };
+function v26Data() {
+  const cust = S.customers || [], byId = id => cust.find(c => c.id === id), vname = id => (byId(id) || {}).name || '';
+  const lists = S.priceLists || [];
+  const items = [['Item code', 'Item name', 'Category', 'Barcode', 'Unit', 'Sale rate', 'Cost rate', 'Stock', 'Min stock', 'Vendor', 'Expiry', 'Batch', 'Type', 'Has sizes / packs']];
+  const vars = [['Item code', 'Item name', 'Variant', 'Sale rate', 'Cost rate', 'Stock', 'Pieces in pack']];
+  (S.products || []).forEach(p => {
+    const id = productId(p), vt = typeof vtOf === 'function' ? vtOf(p) : '';
+    items.push([id, p.name, p.category || '', p.barcode || '', p.baseUnit || p.unit || '', v26N(p.rate), num(p.cost) ? v26N(p.cost) : '', isTracked(p) ? v26N(p.stock) : '', p.minStock != null && isTracked(p) ? v26N(p.minStock) : '', vname(p.vendorId), p.expiry || '', p.batch || '', p.type === 'SCRAP' ? 'Scrap' : 'Sale', vt ? (VT_NAMES[vt] || vt) : '']);
+    if (vt && typeof v18Opts === 'function') v18Opts(p).filter(o => o.label).forEach(o => vars.push([id, p.name, o.label, v26N(o.rate), num(o.cost) ? v26N(o.cost) : '', o.stock == null ? '' : v26N(o.stock), num(o.q) > 1 ? v26N(o.q) : '']));
+  });
+  const plRows = [['Item name'].concat(lists.map(l => l.name))];
+  if (lists.length) (S.products || []).forEach(p => plRows.push([p.name].concat(lists.map(l => { try { return v26N(typeof v21PriceFor === 'function' ? v21PriceFor(p, l.id) : plRate(p.rate, l)); } catch (e) { return ''; } }))));
+  const listInfo = [['Price list', 'Based on', 'Percent']].concat(lists.map(l => [l.name, l.basis === 'cost' ? 'Cost + %' : 'Retail ± %', v26N(l.pct)]));
+  const people = cust.filter(c => !isVendor(c)), vendors = cust.filter(isVendor);
+  const custRows = [['Customer code', 'Name', 'Phone', 'Card', 'Price list', 'Balance', 'Receivable (they owe)', 'Advance (we owe)', 'Since']].concat(people.map(c => {
+    const b = num(c.balance), pl = lists.find(l => l.id === c.priceListId);
+    return [c.id, c.name, c.phone || '', c.card || '', pl ? pl.name : '', v26N(b), b > 0 ? v26N(b) : 0, b < 0 ? v26N(-b) : 0, v26D(c.createdAt)];
+  }));
+  const vendRows = [['Vendor code', 'Name', 'Phone', 'Card', 'Balance', 'Payable (we owe)', 'Advance (they owe)', 'Since']].concat(vendors.map(c => {
+    const b = num(c.balance);
+    return [c.id, c.name, c.phone || '', c.vcard || '', v26N(b), b < 0 ? v26N(-b) : 0, b > 0 ? v26N(b) : 0, v26D(c.createdAt)];
+  }));
+  const led = [['Date', 'Party', 'Party type', 'Entry', 'Bill no', 'Receipt no', 'Bill amount', 'Paid', 'Change in balance', 'Balance after', 'Method', 'Note']];
+  cust.forEach(c => (c.ledger || []).slice().sort((a, b) => num(a.date) - num(b.date)).forEach(e => led.push([v26D(e.date), c.name, isVendor(c) ? 'Vendor' : 'Customer', e.type || '', e.billNo == null ? '' : e.billNo, e.receiptNo == null ? '' : e.receiptNo, v26N(e.total), v26N(e.paid), v26N(e.delta), v26N(e.balance), e.method || '', e.note || e.remark || ''])));
+  const bills = [['Bill no', 'Date', 'Customer', 'Status', 'Sale amount', 'Scrap / return', 'Discount', 'Charges', 'Net', 'Paid', 'Due', 'Method', 'Price list', 'Edited', 'Note']];
+  const lines = [['Bill no', 'Date', 'Customer', 'Item', 'Qty', 'Unit', 'Rate', 'Line total', 'Line type']];
+  (S.history || []).slice().sort((a, b) => num(a.no) - num(b.no)).forEach(r => {
+    bills.push([r.no, v26D(r.date), r.customerName || 'Walking Customer', r.status || '', v26N(r.saleAmt), v26N(r.scrapAmt), v26N(r.discount), v26N(r.charges), v26N(r.net), v26N(r.cash), v26N(r.due), r.method || '', r.priceList || '', r.edited ? 'Yes' : '', r.payNote || '']);
+    (r.items || []).forEach(it => lines.push([r.no, v26D(r.date), r.customerName || 'Walking Customer', it.base && it.unit ? it.base : it.name, v26N(it.qty), it.unit || '', v26N(it.rate), v26N(it.total != null ? it.total : num(it.rate) * num(it.qty)), it.type === 'SCRAP' ? 'Scrap / return' : 'Sale']));
+  });
+  const po = [['Order no', 'Date', 'Vendor', 'Status', 'Item', 'Qty']];
+  (S.orders || []).forEach(o => (o.items || []).forEach(it => po.push([o.no || '', v26D(o.createdAt), o.vendorName || vname(o.vendorId), o.status || '', it.name || '', v26N(it.qty)])));
+  const open = [['Name', 'Type', 'Phone', 'Opening balance', 'Meaning']].concat(cust.map(c => {
+    const b = num(c.balance), v = isVendor(c);
+    return [c.name, v ? 'Vendor' : 'Customer', c.phone || '', v ? v26N(-b) : v26N(b), v ? (b < 0 ? 'We owe them' : b > 0 ? 'They owe us (advance)' : 'Clear') : (b > 0 ? 'They owe us' : b < 0 ? 'We owe them (advance)' : 'Clear')];
+  }));
+  const info = [['SwiftBill data export', ''], ['Shop', S.shopName || ''], ['Made on', v26D(Date.now())], ['App version', typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''],
+    ['', ''], ['Sheet', 'What it has'], ['Items', 'Every product: name, barcode, category, rates, stock, vendor, expiry'], ['Item variants', 'Sizes, colours and packs of products'],
+    ['Price lists / Item price list rates', 'Wholesale and other rate lists, and each item\'s rate in them'], ['Customers / Vendors', 'Contacts with their balance today'],
+    ['Opening balances', 'One line per customer / vendor: the simplest sheet to start another software with'], ['Khata', 'Every khata entry (bills, payments, purchases) with the running balance'],
+    ['Bills / Bill lines', 'Every saved bill and every line on it'], ['Purchase orders', 'Orders sent to vendors'],
+    ['', ''], ['Balances', 'Customers: positive = they owe you. Vendors (Opening balances sheet): positive = you owe them.']];
+  return [['Read me', info], ['Items', items], ['Item variants', vars], ['Price lists', listInfo], ['Item price list rates', plRows], ['Customers', custRows], ['Vendors', vendRows],
+    ['Opening balances', open], ['Khata', led], ['Bills', bills], ['Bill lines', lines], ['Purchase orders', po]];
+}
+const v26Stamp = () => new Date().toISOString().slice(0, 10);
+const v26Safe = s => String(s || 'shop').replace(/[^A-Za-z0-9\u0600-\u06FF _-]/g, '').trim().replace(/\s+/g, '-').slice(0, 30) || 'shop';
+async function v26Save(blob, name) {
+  try {
+    const file = new File([blob], name, { type: blob.type });
+    if (navigator.canShare && navigator.canShare({ files: [file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)) { await navigator.share({ files: [file], text: name }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('Saved: ' + name);
+}
+function v26ExportXlsx() { v26Save(v26Xlsx(v26Data()), `SwiftBill-${v26Safe(S.shopName)}-${v26Stamp()}.xlsx`); }
+function v26ExportCsv() {
+  const files = v26Data().map(([n, rows], i) => [`${String(i + 1).padStart(2, '0')}-${n.replace(/[^A-Za-z0-9]+/g, '-')}.csv`, v26Csv(rows)]);
+  v26Save(v26Zip(files), `SwiftBill-${v26Safe(S.shopName)}-${v26Stamp()}-csv.zip`);
+}
+function v26Template() {
+  v26Save(v26Xlsx([
+    ['Items', [['Item name', 'Barcode', 'Category', 'Sale rate', 'Cost rate', 'Stock', 'Min stock', 'Unit', 'Expiry'], ['Surf Excel 1kg', '8961000123456', 'Grocery', 520, 450, 24, 5, 'Piece', '2027-06-30']]],
+    ['Parties', [['Name', 'Type', 'Phone', 'Opening balance'], ['Ahmed Raza', 'Customer', '0300-1234567', 2500], ['Ali Traders', 'Vendor', '0321-7654321', 15000]]],
+    ['How to fill', [['Sheet', 'Notes'], ['Items', 'Only Item name is needed. Same barcode or same name = the item is updated, otherwise added.'], ['Parties', 'Type: Customer or Vendor. Customer balance: amount they owe you. Vendor balance: amount you owe them.'], ['Dates', 'Expiry as 2027-06-30']]]
+  ]), 'SwiftBill-import-template.xlsx');
+}
+
+/* ---------------------------------------------------------------- reading a file */
+function v26ParseCsv(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const first = text.split(/\r?\n/)[0] || '', delim = [',', ';', '\t'].sort((a, b) => first.split(b).length - first.split(a).length)[0];
+  const rows = []; let row = [], cur = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; continue; }
+    if (ch === '"') q = true;
+    else if (ch === delim) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ''));
+}
+async function v26ReadXlsx(buf) {   // → [[sheetName, rows]]
+  const z = await v26Unzip(buf), dec = new TextDecoder(), P = new DOMParser();
+  const xml = n => { const f = z.get(n); return f ? P.parseFromString(dec.decode(f), 'application/xml') : null; };
+  const wb = xml('xl/workbook.xml'); if (!wb) throw new Error('Not an Excel file');
+  const rels = xml('xl/_rels/workbook.xml.rels'), map = {};
+  if (rels) [...rels.getElementsByTagName('Relationship')].forEach(r => { map[r.getAttribute('Id')] = r.getAttribute('Target'); });
+  const ss = xml('xl/sharedStrings.xml'), shared = ss ? [...ss.getElementsByTagName('si')].map(si => [...si.getElementsByTagName('t')].map(t => t.textContent).join('')) : [];
+  const colNum = ref => { const m = /^([A-Z]+)/.exec(ref || ''); if (!m) return -1; let n = 0; for (const ch of m[1]) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  return [...wb.getElementsByTagName('sheet')].map(sh => {
+    const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id');
+    let target = map[rid] || ''; target = target.replace(/^\//, ''); if (!target.startsWith('xl/')) target = 'xl/' + target;
+    const doc = xml(target), rows = [];
+    if (doc) [...doc.getElementsByTagName('row')].forEach(r => {
+      const out = [];
+      [...r.getElementsByTagName('c')].forEach((c, k) => {
+        const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], ci = colNum(c.getAttribute('r'));
+        let val = '';
+        if (t === 's') val = shared[+((v || {}).textContent)] || '';
+        else if (t === 'inlineStr') val = [...c.getElementsByTagName('t')].map(x => x.textContent).join('');
+        else val = v ? v.textContent : '';
+        out[ci < 0 ? k : ci] = val;
+      });
+      rows.push(Array.from(out, x => (x == null ? '' : x)));
+    });
+    return [sh.getAttribute('name') || 'Sheet', rows.filter(rr => rr.some(c => String(c).trim() !== ''))];
+  });
+}
+async function v26ReadFile(file) {
+  const name = (file.name || '').toLowerCase(), buf = await file.arrayBuffer();
+  if (/\.(xlsx|xlsm)$/.test(name)) return v26ReadXlsx(buf);
+  if (/\.xls$/.test(name)) throw new Error('Old .xls files are not supported — in Excel choose Save As → .xlsx or CSV');
+  return [[file.name || 'CSV', v26ParseCsv(new TextDecoder().decode(buf))]];
+}
+const v26Norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ').trim();
+const V26_ITEM = { name: ['item name', 'name', 'item', 'product', 'product name', 'description', 'title'], barcode: ['barcode', 'bar code', 'code', 'sku', 'ean', 'upc', 'item code'],
+  category: ['category', 'group', 'department', 'type'], rate: ['sale rate', 'sale price', 'selling price', 'price', 'rate', 'retail', 'retail price', 'mrp', 'sp'],
+  cost: ['cost rate', 'cost', 'cost price', 'purchase price', 'purchase rate', 'buying price', 'cp'], stock: ['stock', 'qty', 'quantity', 'opening stock', 'on hand', 'balance qty'],
+  min: ['min stock', 'minimum', 'reorder', 'reorder level', 'min'], unit: ['unit', 'uom', 'base unit'], expiry: ['expiry', 'expiry date', 'exp', 'expire'] };
+const V26_PARTY = { name: ['name', 'party', 'party name', 'customer', 'customer name', 'vendor', 'vendor name', 'supplier', 'account', 'account name'], type: ['type', 'party type', 'kind', 'group'],
+  phone: ['phone', 'mobile', 'contact', 'cell', 'whatsapp', 'phone no', 'mobile no'], bal: ['opening balance', 'balance', 'amount', 'opening', 'closing balance'],
+  rec: ['receivable', 'receivable they owe', 'debit', 'dr'], pay: ['payable', 'payable we owe', 'credit', 'cr'] };
+function v26Cols(head, spec) {   // header row → { field: column }
+  const h = head.map(v26Norm), out = {};
+  Object.entries(spec).forEach(([k, names]) => { for (const n of names) { const i = h.indexOf(n); if (i >= 0 && !Object.values(out).includes(i)) { out[k] = i; break; } } });
+  return out;
+}
+const v26Val = (r, i) => (i == null ? '' : String(r[i] == null ? '' : r[i]).trim());
+const v26Num = (r, i) => { const s = v26Val(r, i); if (s === '') return null; const n = typeof v25Num === 'function' ? v25Num(s) : parseFloat(s.replace(/,/g, '')); return isFinite(n) ? n : null; };
+function v26Date(s) {
+  s = String(s || '').trim(); if (!s) return '';
+  if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+  if (/^\d{4,5}(\.\d+)?$/.test(s)) { const d = new Date(Math.round((+s - 25569) * 864e5)); if (!isNaN(d)) return d.toISOString().slice(0, 10); }   // Excel serial date
+  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})$/.exec(s); if (m) { const y = m[3].length === 2 ? '20' + m[3] : m[3]; return `${y}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`; }
+  return '';
+}
+
+/** Items plan: what will be added / updated */
+function v26PlanItems(rows) {
+  if (rows.length < 2) return { err: 'The sheet has no rows under the header' };
+  const c = v26Cols(rows[0], V26_ITEM);
+  if (c.name == null) return { err: 'No "Item name" column found' };
+  const add = [], upd = [], skip = [];
+  const seen = new Set();
+  rows.slice(1).forEach((r, i) => {
+    const name = cleanName(v26Val(r, c.name)).slice(0, 80);
+    if (name.length < 2) { skip.push(`Row ${i + 2}: no name`); return; }
+    const bc = v26Val(r, c.barcode).replace(/\s+/g, '');
+    const key = (bc || name).toLowerCase(); if (seen.has(key)) { skip.push(`Row ${i + 2}: ${name} repeated`); return; } seen.add(key);
+    const x = { name, barcode: bc, category: cleanName(v26Val(r, c.category)).slice(0, 40), rate: v26Num(r, c.rate), cost: v26Num(r, c.cost), stock: v26Num(r, c.stock), min: v26Num(r, c.min), unit: cleanName(v26Val(r, c.unit)).slice(0, 20), expiry: v26Date(v26Val(r, c.expiry)) };
+    if ((x.rate != null && (x.rate < 0 || x.rate > 1e7)) || (x.cost != null && (x.cost < 0 || x.cost > 1e7)) || (x.stock != null && Math.abs(x.stock) > 1e7)) { skip.push(`Row ${i + 2}: ${name} has a wrong number`); return; }
+    const p = (bc && S.products.find(q => q.barcode === bc)) || getProduct(name);
+    (p ? upd : add).push(Object.assign(x, { p }));
+  });
+  return { add, upd, skip, cols: c };
+}
+function v26ApplyItems(plan, withStock) {
+  const cats = new Set(S.categories || []);
+  plan.add.forEach(x => {
+    const p = { id: uid(), key: x.name.toLowerCase(), name: x.name, rate: x.rate != null ? round2(x.rate) : 0, type: 'SALE', uses: 0, updatedAt: Date.now() };
+    if (x.category) { p.category = x.category; cats.add(x.category); }
+    if (x.barcode) p.barcode = x.barcode;
+    if (x.cost != null) p.cost = round2(x.cost);
+    if (x.stock != null) { p.stock = round3(x.stock); p.minStock = x.min != null ? round3(x.min) : 0; }
+    if (x.unit) p.baseUnit = x.unit;
+    if (x.expiry) p.expiry = x.expiry;
+    S.products.push(p);
+  });
+  plan.upd.forEach(x => {
+    const p = x.p;
+    if (x.rate != null) p.rate = round2(x.rate);
+    if (x.cost != null) p.cost = round2(x.cost);
+    if (x.barcode && !p.barcode) p.barcode = x.barcode;
+    if (x.category) { p.category = x.category; cats.add(x.category); }
+    if (x.expiry) p.expiry = x.expiry;
+    if (withStock && x.stock != null) { p.stock = round3(x.stock); if (x.min != null) p.minStock = round3(x.min); else if (!isFinite(num(p.minStock))) p.minStock = 0; }
+    p.updatedAt = Date.now();
+  });
+  S.categories = [...cats];
+  if (typeof refreshProductDatalist === 'function') refreshProductDatalist();
+}
+function v26PlanParties(rows, sheetName) {
+  if (rows.length < 2) return { err: 'The sheet has no rows under the header' };
+  const c = v26Cols(rows[0], V26_PARTY);
+  if (c.name == null) return { err: 'No "Name" column found' };
+  const defVendor = /vendor|supplier/i.test(sheetName || '');
+  const add = [], skip = [];
+  const seen = new Set();
+  rows.slice(1).forEach((r, i) => {
+    const name = cleanName(v26Val(r, c.name)).slice(0, 60);
+    if (name.length < 2) { skip.push(`Row ${i + 2}: no name`); return; }
+    const t = v26Norm(v26Val(r, c.type)), vendor = /vendor|supplier|creditor|payable/.test(t) || (!t && defVendor);
+    const k = (vendor ? 'v|' : 'c|') + name.toLowerCase(); if (seen.has(k)) { skip.push(`Row ${i + 2}: ${name} repeated`); return; } seen.add(k);
+    if (S.customers.some(x => sameText(x.name, name) && !!isVendor(x) === vendor)) { skip.push(`${name}: already in your ${vendor ? 'vendors' : 'customers'} (not changed)`); return; }
+    let bal = v26Num(r, c.bal);
+    if (bal == null && (c.rec != null || c.pay != null)) { const a = v26Num(r, c.rec) || 0, b = v26Num(r, c.pay) || 0; bal = vendor ? b - a : a - b; }
+    if (bal != null && Math.abs(bal) > 1e9) { skip.push(`Row ${i + 2}: ${name} has a wrong amount`); return; }
+    add.push({ name, vendor, phone: v26Val(r, c.phone).slice(0, 30), bal: round2(bal || 0) });
+  });
+  return { add, skip, cols: c };
+}
+function v26ApplyParties(plan) {
+  plan.add.forEach(x => {
+    const delta = x.vendor ? -x.bal : x.bal;   // vendor: amount we owe → negative balance (app's sign)
+    const nc = { id: uid(), name: x.name, phone: x.phone, balance: delta, ledger: [], createdAt: Date.now() };
+    if (x.vendor) nc.kind = 'VENDOR';
+    if (delta !== 0) nc.ledger.push({ id: uid(), date: Date.now(), type: 'OPENING', billNo: null, total: 0, paid: 0, delta, balance: delta, note: 'Opening balance (import)' });
+    S.customers.push(nc);
+  });
+}
+
+/* ---------------------------------------------------------------- screens */
+function v26Open(back) {
+  const n = (S.products || []).length, c = (S.customers || []).length, b = (S.history || []).length;
+  openModal({
+    title: '📤 Excel / CSV',
+    back,
+    body: `<div class="v22-box"><b>Export — take your data anywhere</b><div class="hint" style="margin-top:4px">${n} items · ${c} customers / vendors · ${b} bills. One Excel file with sheets for items, variants, price lists, customers, vendors, opening balances, khata, bills and bill lines. Works in Excel, Google Sheets and most billing / accounting software.</div></div>
+      <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn primary" id="v26X">📗 Excel file (.xlsx)</button><button type="button" class="btn" id="v26C">📄 CSV files (.zip)</button></div>
+      <div class="hint">The file has all your business data — keep it safe and share it only with people you trust.</div>
+      <div class="v22-box" style="margin-top:12px"><b>Import — bring data in from another software</b><div class="hint" style="margin-top:4px">Items, or customers / vendors with their opening balance, from an Excel (.xlsx) or CSV file. You see a preview first; nothing changes until you press Import.</div></div>
+      <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn" id="v26Ii">📥 Import items</button><button type="button" class="btn" id="v26Ip">📥 Import customers / vendors</button></div>
+      <button type="button" class="btn full" id="v26T" style="margin-top:8px">⬇ Empty template to fill</button>`,
+    onMount: () => {
+      const me = () => v26Open(back);
+      $('v26X').onclick = () => { try { v26ExportXlsx(); } catch (e) { console.error(e); toast('Could not make the file'); } };
+      $('v26C').onclick = () => { try { v26ExportCsv(); } catch (e) { console.error(e); toast('Could not make the file'); } };
+      $('v26T').onclick = v26Template;
+      $('v26Ii').onclick = () => v26Pick('items', me);
+      $('v26Ip').onclick = () => v26Pick('parties', me);
+    }
+  });
+}
+function v26Pick(kind, back) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      const sheets = await v26ReadFile(f);
+      const want = kind === 'items' ? /item|product|stock/i : /part|customer|vendor|supplier|account|opening/i;
+      const s = sheets.find(([nm]) => want.test(nm)) || sheets.find(([, r]) => r.length > 1) || sheets[0];
+      if (!s) throw new Error('The file is empty');
+      v26Preview(kind, s[0], s[1], back);
+    } catch (e) { console.error(e); toast('⚠ ' + (e.message || 'Could not read the file')); }
+  };
+  inp.click();
+}
+function v26Preview(kind, sheet, rows, back) {
+  const plan = kind === 'items' ? v26PlanItems(rows) : v26PlanParties(rows, sheet);
+  if (plan.err) return toast('⚠ ' + plan.err);
+  const li = a => a.slice(0, 6).map(x => `<div class="row-s">• ${esc(x)}</div>`).join('') + (a.length > 6 ? `<div class="row-s">… and ${a.length - 6} more</div>` : '');
+  const addL = kind === 'items' ? plan.add.map(x => `${x.name}${x.rate != null ? ' · ' + fmt(x.rate) : ''}`) : plan.add.map(x => `${x.name} · ${x.vendor ? 'Vendor' : 'Customer'}${x.bal ? ' · ' + fmt(x.bal) : ''}`);
+  const updL = kind === 'items' ? plan.upd.map(x => `${x.p.name}${x.rate != null && round2(x.rate) !== round2(num(x.p.rate)) ? ` · ${fmt(x.p.rate)} → ${fmt(x.rate)}` : ''}`) : [];
+  let withStock = false;
+  openModal({
+    title: kind === 'items' ? '📥 Import items' : '📥 Import customers / vendors',
+    back,
+    body: `<div class="hint">Sheet: <b>${esc(sheet)}</b> · ${rows.length - 1} rows</div>
+      <div class="v22-box" style="margin-top:8px"><b>➕ New: ${plan.add.length}</b>${li(addL)}</div>
+      ${kind === 'items' ? `<div class="v22-box" style="margin-top:8px"><b>✎ Already in your items (rates / cost / category updated): ${plan.upd.length}</b>${li(updL)}</div>
+        ${plan.cols.stock != null && plan.upd.length ? '<label class="sw-row" style="margin-top:6px"><input type="checkbox" id="v26St" /> <span>Also set the stock of these existing items from the file</span></label>' : ''}` : ''}
+      ${plan.skip.length ? `<div class="v22-box" style="margin-top:8px"><b>Skipped: ${plan.skip.length}</b>${li(plan.skip)}</div>` : ''}
+      <div class="hint" style="margin-top:8px">Tip: take a backup first (Settings → Download backup). Bills and khata history are not changed.</div>`,
+    footer: `<button class="btn grow" id="v26No">Cancel</button><button class="btn grow primary" id="v26Go" ${plan.add.length || (plan.upd || []).length ? '' : 'disabled'}>Import</button>`,
+    onMount: () => {
+      if ($('v26St')) $('v26St').onchange = e => { withStock = e.target.checked; };
+      $('v26No').onclick = back || closeModal;
+      $('v26Go').onclick = () => {
+        if (kind === 'items') v26ApplyItems(plan, withStock); else v26ApplyParties(plan);
+        save(); render(); closeModal();
+        toast(kind === 'items' ? `✓ ${plan.add.length} added · ${plan.upd.length} updated` : `✓ ${plan.add.length} customers / vendors added`);
+      };
+    }
+  });
+}
+
+/* ---------------------------------------------------------------- Aurora design */
+const V26_AUR = [['Polar Ice', ['#04293d', '#006575', '#008f98', '#145aa4', '#dbf8f6']], ['Violet Orbit', ['#181345', '#5130bf', '#804cef', '#4d28b4', '#eee9ff']],
+  ['Solar Coral', ['#42182b', '#a23636', '#de5835', '#ae3429', '#ffebe3']], ['Emerald', ['#033c40', '#006b67', '#00987f', '#056358', '#def8f0']], ['Daylight', ['#1f395b', '#15558e', '#16639e', '#1b507d', '#e3eef9']]];
+const V26_VARS = ['--g-dark', '--g1', '--g2', '--g3', '--g-soft'];
+const v26AurOn = () => !CLIENT_MODE && S && S.aurora != null && V26_AUR[S.aurora] && typeof v21cOn === 'function' && v21cOn();
+const V26_ORBIT = '<svg viewBox="0 0 112 38" aria-hidden="true" class="orbitArt"><defs><linearGradient id="orb" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".26" stop-color="var(--ray)"/><stop offset=".6" stop-color="var(--flare)"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="var(--ray)"/></linearGradient></defs>' +
+  [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M 0 ${28 - i * 2} Q 32 ${-15 + i * 5} 56 19 T 111 ${6 + i * 3}" fill="none" stroke="url(#orb)" stroke-width="1.25" opacity="${(0.25 + i * 0.1).toFixed(2)}"/>`).join('') + '</svg>';
+function v26AurApply() {
+  const de = document.documentElement, on = v26AurOn();
+  if (on) {
+    de.dataset.aurora = '1'; de.dataset.glass = String(S.aurora);
+    V26_AUR[S.aurora][1].forEach((c, i) => de.style.setProperty(V26_VARS[i], c, 'important'));
+    const sum = document.querySelector('#v21Top .v21-sum');
+    if (sum && !sum.querySelector('.orbitArt')) sum.insertAdjacentHTML('beforeend', V26_ORBIT);
+  } else if (de.dataset.aurora) {
+    delete de.dataset.aurora; delete de.dataset.glass;
+    V26_VARS.forEach(k => de.style.removeProperty(k));
+    document.querySelectorAll('.orbitArt').forEach(x => x.remove());
+  }
+}
+// readable text on panels the design turns dark (only while Aurora is on)
+let v26CF = 0;
+function v26Panels() {
+  if (!document.documentElement.dataset.aurora) return;
+  cancelAnimationFrame(v26CF);
+  v26CF = requestAnimationFrame(() => {
+    const root = $('mBody'); if (!root) return;
+    root.querySelectorAll('[data-readable]').forEach(x => x.removeAttribute('data-readable'));
+    const rgb = v => v.startsWith('rgb') && v.match(/[\d.]+/g) ? v.match(/[\d.]+/g).map(Number) : null;
+    const luma = a => a.slice(0, 3).reduce((s, c, i) => s + [0.2126, 0.7152, 0.0722][i] * (c < 11 ? c / 3294.6 : ((c / 255 + 0.055) / 1.055) ** 2.4), 0);
+    const ctr = (a, b) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), cache = new Map(), edits = [];
+    const behind = x => {
+      if (!x || x === root.parentElement) return null;
+      if (cache.has(x)) return cache.get(x);
+      const st = getComputedStyle(x), a = rgb(st.backgroundColor); let bg = null;
+      if (st.backgroundImage === 'none' && a) { if (a.length === 3 || a[3] > 0.97) bg = a; else { const u = behind(x.parentElement); if (u) bg = u.slice(0, 3).map((v, i) => v * (1 - a[3]) + a[i] * a[3]); } }
+      cache.set(x, bg); return bg;
+    };
+    for (const x of root.querySelectorAll('*')) {
+      if (x.closest('.rep-t,.v18-pl,.v18-warn') || !(x instanceof HTMLElement) || !x.offsetWidth || (!x.matches('input,select,textarea') && ![...x.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))) continue;
+      const bg = behind(x), fg = rgb(getComputedStyle(x).color); if (!bg || !fg) continue;
+      const y = luma(bg); if (ctr(y, luma(fg)) < 4.5) edits.push([x, y > 0.179 ? 'ink' : 'paper']);
+    }
+    edits.forEach(([x, v]) => { x.dataset.readable = v; });
+  });
+}
+function v26Boot() {
+  if (CLIENT_MODE) return;
+  // "Previous design" is gone: those shops move to New compact (look only)
+  if (S.v21Classic === true) { S.v21Classic = false; save(); try { if (typeof v21cApply === 'function') v21cApply(); render(); } catch (e) { console.error(e); } }
+  const at0 = applyTheme;
+  applyTheme = function () { const r = at0.apply(this, arguments); try { v26AurApply(); } catch (e) { console.error(e); } return r; };
+  if (typeof v21Sync === 'function') { const vs0 = v21Sync; v21Sync = function () { const r = vs0.apply(this, arguments); try { v26AurApply(); } catch (e) { /* look only */ } return r; }; }
+  v26AurApply();
+  new MutationObserver(v26Panels).observe($('modalRoot'), { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  // Settings: 📤 Excel / CSV
+  const m1 = openMenu;
+  openMenu = function () {
+    const r = m1.apply(this, arguments);
+    try {
+      const set = $('v22Set');
+      if (set && !$('v26XB')) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.id = 'v26XB'; b.textContent = '📤 Excel / CSV export · import';
+        const safe = $('v25SafeB'); if (safe) safe.before(b); else set.appendChild(b);
+        b.onclick = () => v26Open(openMenu);
+      }
+      v26DesignRow();
+    } catch (e) { console.error(e); }
+    return r;
+  };
+}
+/** Settings → Bill screen: New compact | Aurora ✨ and its 🎨 colours */
+function v26DesignRow() {
+  const box = $('v21Design'); if (!box || box.dataset.v26) return;
+  box.dataset.v26 = '1';
+  const seg = box.querySelector('.v21-seg');
+  seg.innerHTML = `<button type="button" data-v26d="new" class="${S.aurora == null ? 'on' : ''}">New compact</button><button type="button" data-v26d="aur" class="${S.aurora != null ? 'on' : ''}">Aurora ✨</button><button type="button" data-v26d="pal" class="v26-pal" aria-label="Colours" ${S.aurora == null ? 'hidden' : ''}>🎨</button>`;
+  seg.insertAdjacentHTML('afterend', `<div class="v26-tones" id="v26Tones" hidden>${V26_AUR.map(([n, c], i) => `<button type="button" data-v26t="${i}" class="${S.aurora === i ? 'on' : ''}" style="--a:${c[1]};--b:${c[2]}"><i></i>${n}</button>`).join('')}</div>`);
+  const hint = box.querySelector('.hint'); if (hint) hint.textContent = 'New compact: slim top bar and a ☰ side menu. Aurora: the same screen with the new colours — tap 🎨 to pick one. Only the look changes.';
+  box.onclick = e => {
+    const d = e.target.closest('[data-v26d]'), t = e.target.closest('[data-v26t]');
+    if (t) {
+      S.aurora = +t.dataset.v26t; S.auroraTone = S.aurora; save(); applyTheme(); render();
+      box.querySelectorAll('[data-v26t]').forEach(x => x.classList.toggle('on', x === t));
+      return toast('Aurora · ' + V26_AUR[S.aurora][0]);
+    }
+    if (!d) return;
+    if (d.dataset.v26d === 'pal') { $('v26Tones').hidden = !$('v26Tones').hidden; return; }
+    S.v21Classic = false;
+    S.aurora = d.dataset.v26d === 'aur' ? (S.auroraTone != null && V26_AUR[S.auroraTone] ? S.auroraTone : 4) : null;
+    save(); if (typeof v21cApply === 'function') v21cApply(); applyTheme(); render();
+    box.querySelectorAll('[data-v26d="new"],[data-v26d="aur"]').forEach(x => x.classList.toggle('on', x === d));
+    box.querySelector('[data-v26d="pal"]').hidden = S.aurora == null;
+    $('v26Tones').hidden = S.aurora == null;
+    box.querySelectorAll('[data-v26t]').forEach(x => x.classList.toggle('on', +x.dataset.v26t === S.aurora));
+    toast(S.aurora == null ? 'New compact' : 'Aurora · ' + V26_AUR[S.aurora][0]);
+  };
+}
 /* ---------------------------------------------------------------- 2.1 settings entries + boot */
 function v22SettingsBoot() {
   const m0 = openMenu;
@@ -24073,6 +25467,8 @@ function v22Boot() {
   try { v22PartnersBoot(); } catch (e) { console.error('2.1 partners', e); }
   try { if (!v22Staff()) v23Boot(); } catch (e) { console.error('2.2', e); }
   try { if (!v22Staff() && typeof v24Boot === 'function') v24Boot(); } catch (e) { console.error('2.3', e); }
+  try { if (typeof v25Boot === 'function') v25Boot(); } catch (e) { console.error('2.4', e); }
+  try { if (typeof v26Boot === 'function') v26Boot(); } catch (e) { console.error('2.5', e); }
   try { v22StaffBoot(); } catch (e) { console.error('2.1 staff phone', e); }
 }
 function v21Boot() {
