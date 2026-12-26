@@ -2825,6 +2825,11 @@ body:not(.v23-big) #v23Np:not(.sheet) .v23-nr button { width: 28px; }
 .v24-pos-s{font-size:26px;font-weight:800;letter-spacing:.12em;color:#14653a}.v24-pos-t{font-size:64px;font-weight:900;line-height:1.05}.v24-pos-u{font-size:40px;font-weight:700;direction:rtl}
 .v24-pos-q{padding:22px;border:8px solid #14653a;border-radius:32px}.v24-pos-q svg{width:440px;height:440px;display:block}
 .v24-pos-n{font-size:22px;line-height:1.6;color:#33415c}.v24-pos-c{background:#e9f7ef;color:#14653a;font-weight:800;border-radius:18px;padding:14px 22px;font-size:22px}
+#v24Ob{position:fixed;left:10px;right:10px;top:74px;z-index:900;max-width:620px;margin:0 auto;background:#e9f7ef;border:2px solid #14653a;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 28px rgba(15,27,61,.22);color:#0f1b3d}
+.v24-ob-h{display:flex;gap:8px;align-items:center}.v24-ob-h span{font-size:22px}.v24-ob-h div{flex:1;display:flex;flex-direction:column}.v24-ob-h b{color:#14653a;font-size:15px}.v24-ob-h small{font-size:12px;color:#4a5578}
+.v24-ob-h button{border:0;background:none;font-size:16px;color:#4a5578;width:34px;height:34px}
+.v24-ob-l{font-size:13px;line-height:1.4}.v24-ob-f{display:flex;align-items:center;gap:8px}.v24-ob-f b{flex:1;font-size:17px;color:#14653a}
+.v24-ob-f button{height:42px;padding:0 18px;border:0;border-radius:12px;background:#14653a;color:#fff;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -7372,7 +7377,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.1';
+const APP_VERSION = '2.3.2';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -22120,16 +22125,15 @@ function v24OpenPicker(P, it, preK, add, onDone, host) {
 }
 
 /* ---------------------------------------------------------------- shop side: order → bill */
-async function v22LoadOrderToken(token) {
+async function v22LoadOrderToken(token, direct) {
   let O;
   try { O = await decodeInvoice(token); if (!O || !Array.isArray(O.l)) throw new Error('format'); }
   catch (e) { return toast('This order code is damaged — ask the customer to send it again'); }
   const c = getCustomer(O.k) || (O.wp || O.sh ? null : S.customers.find(x => !isVendor(x) && sameText(x.name, O.c)));
   const lines = O.l.map(([key, qty, ct, rate, ok]) => ({ p: S.products.find(p => p.key === key), key, qty: num(qty), ct: !!ct, rate: num(rate), ok: ok || '' }));
   const miss = lines.filter(l => !l.p);
-  confirmDialog(`Order from ${esc(O.c)}`,
-    `${lines.length} line${lines.length === 1 ? '' : 's'} · made ${esc(fmtDate(O.d))}${O.wp ? `<br>📞 ${esc(O.wp)}${O.wd ? ' · 🚚 Deliver: ' + esc(O.wa || '') : ' · 🏬 In the shop'}` : ''}${c ? '' : (O.wp ? '<br>Walk-in customer — the number is saved in Walk-in numbers.' : '<br><b>Customer not found — the bill opens for a walking customer.</b>')}${miss.length ? `<br>${miss.length} item(s) not found and skipped.` : ''}<br>The bill opens with today's rates — check it, then Finalize.`,
-    'Open the bill', () => {
+  if (typeof v24SeenAdd === 'function') v24SeenAdd(token);
+  const go = () => {
       if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
       if (c) pickCustomer(c.id);
       let changed = 0;
@@ -22150,8 +22154,12 @@ async function v22LoadOrderToken(token) {
       S.current.payNote = `WhatsApp order · ${O.c}` + (O.wp ? ` · ${O.wp}${O.wd ? ' · Deliver: ' + (O.wa || '') : ''}` : '');
       if (O.wp && typeof v24SaveWalkin === 'function') v24SaveWalkin({ ph: O.wp, n: O.wn, offers: !!O.wo, addr: O.wd ? O.wa : '', order: true, spent: round2(lines.reduce((t, l) => t + l.qty * l.rate, 0)) });
       save(); render();
-      toast(changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize');
-    }, 'indigo');
+      toast((changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize') + (miss.length ? ` · ${miss.length} item(s) not found, skipped` : ''));
+  };
+  if (direct) return go();
+  confirmDialog(`Order from ${esc(O.c)}`,
+    `${lines.length} line${lines.length === 1 ? '' : 's'} · made ${esc(fmtDate(O.d))}${O.wp ? `<br>📞 ${esc(O.wp)}${O.wd ? ' · 🚚 Deliver: ' + esc(O.wa || '') : ' · 🏬 In the shop'}` : ''}${c ? '' : (O.wp ? '<br>Walk-in customer — the number is saved in Walk-in numbers.' : '<br><b>Customer not found — the bill opens for a walking customer.</b>')}${miss.length ? `<br>${miss.length} item(s) not found and skipped.` : ''}<br>The bill opens with today's rates — check it, then Finalize.`,
+    'Open the bill', go, 'indigo');
 }
 function v22PasteOrder() {
   openModal({
@@ -23576,8 +23584,8 @@ function v24ShopScreen(back) {
   openModal({
     title: '📲 Shop QR & catalog',
     back,
-    body: !v24Ready() ? `<div class="v22-box"><b>Connect your own GitHub first</b><div class="hint" style="margin-top:6px">The shop QR shows <b>your</b> items and rates. They are kept in a small file on <b>your own free GitHub</b>. Until it is connected on this device, there is no QR, poster or catalog here.</div>
-        <div class="hint">1. Make a free account at github.com · 2. Make a <b>public</b> repository (any name, e.g. shop-rates) · 3. Make a key for it (Contents: Read and write) · 4. Tap 🔑 below and paste it.</div>
+    body: !v24Ready() ? `<div class="v22-box"><b>Connect your own GitHub first</b><div class="hint" style="margin-top:6px">The shop QR shows your items and rates. They are kept in a small file on your own free GitHub. Until it is connected on this device, there is no QR, poster or catalog here.</div>
+        <div class="hint">1. Make a free account at github.com · 2. Make a PUBLIC repository (any name, e.g. shop-rates) · 3. Make a key for it (Contents: Read and write) · 4. Tap 🔑 below and paste it.</div>
         <button type="button" class="btn primary full" id="v24Key" style="margin-top:8px">🔑 Connect GitHub</button></div>
       <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn" id="v24Wn">📇 Walk-in numbers · ${(S.walkins || []).length}</button></div>` : `${url ? `<div class="v24-qr"><div class="v24-qr-i">${v24QR(url, 3)}</div><div><b>Your shop QR</b><small>Same QR forever. Print it once. Customers scan it with the phone camera.</small>
         <div class="v24-qr-b"><button type="button" class="btn" id="v24Pos">🖨 Poster</button><button type="button" class="btn" id="v24Big">🖥 Show</button></div></div></div>` : '<div class="v22-note">Set the <b>Public invoice page URL</b> in Settings first.</div>'}
@@ -23879,9 +23887,52 @@ function v24ShopSend(P, lines, code, T) {
   };
 }
 
+
+/* ---------------------------------------------------------------- copied WhatsApp order → one tap */
+const v24SeenKey = t => String(t || '').split('.').pop();
+function v24SeenAdd(t) {
+  const k = v24SeenKey(t); if (!k) return;
+  S.obillSeen = (S.obillSeen || []).filter(x => x !== k).concat(k).slice(-40); save();
+}
+let v24ClipAt = 0;
+async function v24ClipCheck() {
+  if (CLIENT_MODE || document.hidden || Date.now() - v24ClipAt < 1500) return;
+  if (!navigator.clipboard || !navigator.clipboard.readText || (typeof v22Staff === 'function' && v22Staff())) return;
+  v24ClipAt = Date.now();
+  let txt = '';
+  try { txt = await navigator.clipboard.readText(); } catch (e) { return; }
+  const m = /#obill=([jz][A-Za-z0-9_-]+\.[0-9a-z]+)/.exec(txt || '');
+  if (!m || (S.obillSeen || []).includes(v24SeenKey(m[1])) || ($('v24Ob') && $('v24Ob').dataset.t === m[1])) return;
+  let O; try { O = await decodeInvoice(m[1]); if (!O || !Array.isArray(O.l)) return; } catch (e) { return; }
+  const name = (key, ok, ct) => {
+    const p = S.products.find(x => x.key === key); if (!p) return key;
+    if (ok) { const o = v18Opts(p).find(x => x.k === ok); return o ? v18LineName(p, o) : p.name; }
+    if (ct) { const o = v22CartonOpt(p); return o ? `${p.name} · ${o.unit}` : p.name; }
+    return p.name;
+  };
+  const total = round2(O.l.reduce((t, l) => t + num(l[1]) * num(l[3]), 0));
+  let box = $('v24Ob'); if (!box) { box = document.createElement('div'); box.id = 'v24Ob'; document.body.appendChild(box); }
+  box.dataset.t = m[1];
+  box.innerHTML = `<div class="v24-ob-h"><span>📥</span><div><b>WhatsApp order found</b><small>${esc(O.c || '')}${O.wp ? ' · ' + esc(O.wp) : ''}${O.wp ? (O.wd ? ' · 🚚 deliver' : ' · 🏬 in the shop') : ''}</small></div><button type="button" data-ob="x" aria-label="Close">✕</button></div>
+    <div class="v24-ob-l">${O.l.slice(0, 6).map(l => `${esc(name(l[0], l[4], l[2]))} × ${fmtQty(num(l[1]))}`).join(' · ')}${O.l.length > 6 ? ` · +${O.l.length - 6} more` : ''}</div>
+    <div class="v24-ob-f"><b>${fmt(total)} · ${O.l.length} item${O.l.length === 1 ? '' : 's'}</b><button type="button" data-ob="go">Make the bill</button></div>`;
+  box.onclick = e => {
+    const b = e.target.closest('[data-ob]'); if (!b) return;
+    v24SeenAdd(m[1]); box.remove();
+    if (b.dataset.ob === 'go') v22LoadOrderToken(m[1], true);
+  };
+}
+function v24ClipBoot() {
+  if (CLIENT_MODE) return;
+  window.addEventListener('focus', () => setTimeout(v24ClipCheck, 300));
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(v24ClipCheck, 300); });
+  setTimeout(v24ClipCheck, 1800);
+}
+
 /* ---------------------------------------------------------------- wiring */
 function v24Boot() {
   if (CLIENT_MODE) return;
+  v24ClipBoot();
   if (typeof v21DrawDrawer === 'function') {
     const dd0 = v21DrawDrawer;
     v21DrawDrawer = function () {
