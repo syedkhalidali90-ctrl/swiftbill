@@ -24133,7 +24133,7 @@ function v25Num(s) {
 /** Bill line field (rate / qty): returns the number, or null when it must be refused */
 function v25Field(el, f) {
   const raw = el.value.trim();
-  if (raw === '') { el.classList.remove('v25-bad'); return 0; }
+  if (/^(-?\.?|)$/.test(raw)) { el.classList.remove('v25-bad'); el.title = ''; return null; }   // still typing (empty, '-', '.'): keep the old number
   const v = v25Num(raw), max = f === 'qty' ? V25_QTY_MAX : V25_RATE_MAX;
   if (isNaN(v) || v < 0 || v > max) {
     el.classList.add('v25-bad');
@@ -24234,6 +24234,16 @@ function v25Boot() {
   // 18: remember which rate boxes were really typed in
   const list = $('itemsList');
   if (list) list.addEventListener('input', e => { if (e.target.dataset && e.target.dataset.f === 'rate') e.target.dataset.v25t = '1'; }, true);
+  // quantity 0 / empty when leaving the box → the number it had before
+  const lineOf = el => { const card = el.closest && el.closest('[data-id]'); return card ? S.current.items.find(x => x.id === card.dataset.id) : null; };
+  if (list) list.addEventListener('focusin', e => { const f = e.target.dataset && e.target.dataset.f; const it = f && lineOf(e.target); if (it && (f === 'qty' || f === 'rate')) e.target.dataset.v25prev = String(it[f]); }, true);
+  if (list) list.addEventListener('focusout', e => {
+    const el = e.target, f = el.dataset && el.dataset.f; if (f !== 'qty') return;
+    const it = lineOf(el), prev = num(el.dataset.v25prev);
+    if (!it || prev <= 0 || num(it.qty) > 0) return;
+    it.qty = prev;
+    if (!el.classList.contains('v25-bad')) toast('⚠ Quantity must be more than 0 — kept ' + prev);
+  }, true);
   // 01/02: no bill is saved with a wrong line
   const cb0 = completeBill;
   completeBill = function () {
