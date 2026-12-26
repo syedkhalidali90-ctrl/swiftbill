@@ -2834,6 +2834,9 @@ body.v24-ns #licRoot{display:none!important}
 .v24-ns-shop{max-width:420px;margin:18px auto 0;padding:0 16px;text-align:center;font-family:Roboto,Arial,sans-serif;color:#33415c;font-size:14px;line-height:1.5}
 .v24-ns-shop button{border:1.5px solid #cfd7e6;background:#fff;color:#22398a;font-weight:700;border-radius:12px;height:44px;padding:0 16px;font-size:14px}
 .v24-ns-shop div{margin-top:10px}
+#v24Pz{position:fixed;inset:0;z-index:100000;background:rgba(15,27,61,.72);display:flex;align-items:center;justify-content:center;padding:20px;font-family:Roboto,Arial,sans-serif}
+#v24Pz>div{background:#fff;border-radius:20px;padding:22px;max-width:420px;text-align:center;color:#0f1b3d}#v24Pz b{font-size:18px}#v24Pz p{color:#4a5578;font-size:14px;line-height:1.5}
+#v24Pz button{height:46px;padding:0 18px;border:0;border-radius:12px;background:#22398a;color:#fff;font-weight:800;font-size:15px}
 </style>
 </head>
 <body>
@@ -7381,7 +7384,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.4';
+const APP_VERSION = '2.3.5';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -21900,7 +21903,7 @@ function v24CatalogRows(plId, opt) {
     .filter(p => (p.type || 'SALE') !== 'SCRAP' && (num(p.rate) > 0 || !!v24VarSpec(p, '', false)))
     .filter(p => !opt.cats || opt.cats.has(catOf(p)))
     .filter(p => !(opt.hideOut && isTracked(p) && p.stock <= 0))
-    .filter(p => typeof v22RLOwnerOk !== 'function' || v22RLOwnerOk(p, opt.owner))
+    .filter(p => typeof v22RLOwnerOk !== 'function' || v22RLOwnerOk(p, opt.owner == null ? '' : opt.owner))
     .sort((a, b) => (ci(catOf(a)) - ci(catOf(b))) || a.name.localeCompare(b.name))
     .map(p => {
       const vs = v24VarSpec(p, plId, opt.scan);
@@ -22031,9 +22034,12 @@ function v22Catalog(P, cv) {
     const list = P.it.filter(it => (cat === -1 || (cat === -2 ? it[2] < 0 : it[2] === cat)) && (!find || it[1].toLowerCase().includes(find)));
     $('v22CatL').innerHTML = list.map(it => it[8] ? varRow(it) : `<div class="v22-ci"><div class="v22-ci-m"><b>${esc(it[1])}</b><small>${money(it[3])}${it[4] ? ` · ${esc(it[6] || 'carton')} ×${it[5]} ${money(it[4])}` : ''}</small></div>
       <div class="v22-ci-q">${it[4] ? '<span class="v22-ci-u">Piece</span>' : ''}${step(it[0], 'p', q.get(it[0]) || 0)}${it[4] ? `<span class="v22-ci-u">${esc(it[6] || 'Carton')}</span>${step(it[0], 'c', qc.get(it[0]) || 0)}` : ''}</div></div>`).join('') || '<div style="padding:20px;text-align:center;color:#667">No items</div>';
+    paintT();
+  };
+  function paintT() {
     const T = tot();
     $('v22CatT').innerHTML = `<div><b>${money(T.t)}</b><small>${T.k} item${T.k === 1 ? '' : 's'}</small></div><span>Send order on WhatsApp ›</span>`;
-  };
+  }
   const S24 = { q, qc, vq, VS, draw, byKey, vopt };
   P._s = S24;
   const canScan = P.it.some(it => it[7] || (it[8] && it[8].o.some(o => o[5])));
@@ -22055,7 +22061,8 @@ function v22Catalog(P, cv) {
     const b = e.target.closest('[data-k]'); if (!b) return;
     const map = b.dataset.m === 'c' ? qc : q, k = b.dataset.k, n = Math.max(0, (map.get(k) || 0) + num(b.dataset.d));
     if (n) map.set(k, n); else map.delete(k);
-    draw();
+    const shown = b.parentNode && b.parentNode.querySelector('b');      // only this counter and the total change: fast with thousands of items
+    if (shown) { shown.textContent = n; paintT(); } else draw();
   });
   $('v22CatT').onclick = async () => {
     const T = tot();
@@ -22085,7 +22092,7 @@ function v24OpenPicker(P, it, preK, add, onDone, host) {
   const colours = spec.t === 'm' ? (spec.c || []) : [];
   const sizesOf = c => os.filter(o => !colours.length || o[1] === c);
   const manySizes = new Set(os.map(o => o[2])).size > 1;
-  const out = o => o[4] != null && o[4] <= 0;
+  const out = o => o[4] != null && o[4] !== -1 && o[4] <= 0;     // -1 = in stock (count not shown)
   const blocked = o => out(o) && !!P.ho;
   let sel = (preK && os.find(o => o[0] === preK)) || os.find(o => !blocked(o)) || os[0];
   let colour = sel[1];
@@ -22094,12 +22101,12 @@ function v24OpenPicker(P, it, preK, add, onDone, host) {
   let box = host;
   if (!box) { box = document.createElement('div'); box.id = 'v24Vp'; document.body.appendChild(box); }
   const close = () => { if (!host) box.remove(); };
-  const left = o => (o[4] == null ? '' : o[4] <= 0 ? '<i class="out">none</i>' : `<i>${fmtQty(o[4])} left</i>`);
+  const left = o => (o[4] == null || o[4] === -1 ? '' : o[4] <= 0 ? '<i class="out">none</i>' : `<i>${fmtQty(o[4])} left</i>`);
   const paint = () => {
     const list = sizesOf(colour);
     box.innerHTML = `<div class="v24-vp-s">
       <div class="v24-vp-h"><b>${esc(it[1])}</b><button type="button" data-x="1" aria-label="Close">✕</button></div>
-      ${colours.length > 1 ? `<div class="v24-vp-l">COLOUR</div><div class="v24-sws">${colours.map(c => { const any = os.some(o => o[1] === c[0] && !blocked(o)); const st = os.filter(o => o[1] === c[0] && o[4] != null).reduce((a, o) => a + Math.max(0, o[4]), 0); const known = os.some(o => o[1] === c[0] && o[4] != null);
+      ${colours.length > 1 ? `<div class="v24-vp-l">COLOUR</div><div class="v24-sws">${colours.map(c => { const any = os.some(o => o[1] === c[0] && !blocked(o)); const st = os.filter(o => o[1] === c[0] && o[4] != null).reduce((a, o) => a + Math.max(0, o[4]), 0); const known = os.some(o => o[1] === c[0] && o[4] != null) && !os.some(o => o[1] === c[0] && o[4] === -1);
         return `<button type="button" class="v24-sw${c[0] === colour ? ' on' : ''}${any ? '' : ' none'}" data-c="${esc(c[0])}"><span style="background:${esc(c[1])}"></span>${esc(c[0])}${!manySizes && known ? `<i${st <= 0 ? ' class="out"' : ''}>${st > 0 ? fmtQty(st) + ' left' : 'none'}</i>` : ''}</button>`; }).join('')}</div>` : ''}
       ${manySizes || !colours.length ? `<div class="v24-vp-l">${colours.length > 1 ? 'SIZE' : 'WHICH SIZE?'} · YOUR PRICE</div><div class="v24-szs">${list.map(o => `<button type="button" class="v24-sz${o[0] === sel[0] ? ' on' : ''}${out(o) ? ' none' : ''}" data-o="${esc(o[0])}"${blocked(o) ? ' disabled' : ''}><b>${esc(o[2] || o[1])}</b><small>${money(o[3])}</small>${left(o)}</button>`).join('')}</div>` : ''}
       <div class="v24-vp-r"><div class="v22-st"><button type="button" data-n="-1">−</button><b>${n}</b><button type="button" data-n="1">+</button></div>
@@ -22134,10 +22141,17 @@ async function v22LoadOrderToken(token, direct) {
   try { O = await decodeInvoice(token); if (!O || !Array.isArray(O.l)) throw new Error('format'); }
   catch (e) { return toast('This order code is damaged — ask the customer to send it again'); }
   const c = getCustomer(O.k) || (O.wp || O.sh ? null : S.customers.find(x => !isVendor(x) && sameText(x.name, O.c)));
-  const lines = O.l.map(([key, qty, ct, rate, ok]) => ({ p: S.products.find(p => p.key === key), key, qty: num(qty), ct: !!ct, rate: num(rate), ok: ok || '' }));
+  const all = O.l.map(([key, qty, ct, rate, ok]) => ({ p: S.products.find(p => p.key === key), key, qty: round2(num(qty)), ct: !!ct, rate: num(rate), ok: ok || '' }));
+  const bad = all.filter(l => !(l.qty > 0) || l.qty > 99999);          // 0, minus or absurd quantities: never put on a bill
+  const lines = all.filter(l => !bad.includes(l));
+  if (!lines.length) return toast('This order has no valid items — ask the customer to send it again');
+  const okey = String(token).split('.').pop();
+  const opened = (S.obillOpened || {})[okey];
   const miss = lines.filter(l => !l.p);
   if (typeof v24SeenAdd === 'function') v24SeenAdd(token);
   const go = () => {
+      S.obillOpened = S.obillOpened || {}; S.obillOpened[okey] = Date.now();
+      const ks = Object.keys(S.obillOpened); if (ks.length > 200) ks.sort((a, b) => S.obillOpened[a] - S.obillOpened[b]).slice(0, ks.length - 200).forEach(k => delete S.obillOpened[k]);
       if (S.current.items.length) { holdCurrent(); toast('The open bill was put on hold'); }
       if (c) pickCustomer(c.id);
       let changed = 0;
@@ -22155,15 +22169,19 @@ async function v22LoadOrderToken(token, direct) {
         const line = S.current.items.filter(it => it.type === 'SALE' && sameText(it.name, l.p.name)).pop();
         if (line) { line.qty = round2(num(line.qty) + l.qty - 1); if (Math.abs(num(line.rate) - l.rate) > 0.005) changed++; }
       });
-      S.current.payNote = `WhatsApp order · ${O.c}` + (O.wp ? ` · ${O.wp}${O.wd ? ' · Deliver: ' + (O.wa || '') : ''}` : '');
-      if (O.wp && typeof v24SaveWalkin === 'function') v24SaveWalkin({ ph: O.wp, n: O.wn, offers: !!O.wo, addr: O.wd ? O.wa : '', order: true, spent: round2(lines.reduce((t, l) => t + l.qty * l.rate, 0)) });
+      const note = `WhatsApp order · ${O.c}` + (O.wp ? ` · ${O.wp}${O.wd ? ' · Deliver: ' + (O.wa || '') : ''}` : '');
+      S.current.payNote = note.length > 80 ? note.slice(0, 79) + '…' : note;   // the note box holds 80 letters; the full address is in Walk-in numbers
+      const billed = round2(S.current.items.reduce((t, it) => t + (it.type === 'SCRAP' ? -1 : 1) * num(it.qty) * num(it.rate), 0));
+      if (O.wp && typeof v24SaveWalkin === 'function') v24SaveWalkin({ ph: O.wp, n: O.wn, offers: !!O.wo, addr: O.wd ? O.wa : '', order: true, spent: billed });
       save(); render();
-      toast((changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize') + (miss.length ? ` · ${miss.length} item(s) not found, skipped` : ''));
+      toast((changed ? `✓ Order loaded · ${changed} rate(s) changed since the link — check them` : '✓ Order loaded — check and Finalize') + (miss.length ? ` · ${miss.length} item(s) not found, skipped` : '') + (bad.length ? ` · ${bad.length} line(s) with a wrong quantity skipped` : ''));
   };
-  if (direct) return go();
-  confirmDialog(`Order from ${esc(O.c)}`,
-    `${lines.length} line${lines.length === 1 ? '' : 's'} · made ${esc(fmtDate(O.d))}${O.wp ? `<br>📞 ${esc(O.wp)}${O.wd ? ' · 🚚 Deliver: ' + esc(O.wa || '') : ' · 🏬 In the shop'}` : ''}${c ? '' : (O.wp ? '<br>Walk-in customer — the number is saved in Walk-in numbers.' : '<br><b>Customer not found — the bill opens for a walking customer.</b>')}${miss.length ? `<br>${miss.length} item(s) not found and skipped.` : ''}<br>The bill opens with today's rates — check it, then Finalize.`,
-    'Open the bill', go, 'indigo');
+  const warnOpened = opened ? `<br><b style="color:#b45309">⚠ This order was already opened on ${esc(fmtDate(opened))}.</b> Open it again only if that bill was not saved.` : '';
+  const warnBad = bad.length ? `<br><b style="color:#b45309">${bad.length} line(s) with a wrong quantity (0, minus or too big) will be skipped.</b>` : '';
+  if (direct && !opened) return go();
+  confirmDialog(`Order from ${O.c || ''}`,
+    `${lines.length} line${lines.length === 1 ? '' : 's'} · made ${esc(fmtDate(O.d))}${O.wp ? `<br>📞 ${esc(O.wp)}${O.wd ? ' · 🚚 Deliver: ' + esc(O.wa || '') : ' · 🏬 In the shop'}` : ''}${c ? '' : (O.wp ? '<br>Walk-in customer — the number is saved in Walk-in numbers.' : '<br><b>Customer not found — the bill opens for a walking customer.</b>')}${miss.length ? `<br>${miss.length} item(s) not found and skipped.` : ''}${warnBad}${warnOpened}<br>The bill opens with today's rates — check it, then Finalize.`,
+    opened ? 'Open again' : 'Open the bill', go, 'indigo');
 }
 function v22PasteOrder() {
   openModal({
@@ -23476,7 +23494,7 @@ function v23LayoutPick() {
 const V24_FILE = 'shop.json';
 const V24_TOK = 'sb_ghtok';
 const v24Cfg = () => Object.assign({ card: true, hideOut: true, ask: true }, S.shopCat || {});
-const v24Stamp = () => checksum(JSON.stringify(S.products.map(p => [p.key, p.name, num(p.rate), num(p.cost), p.plf || 0, p.sizes || 0, p.colors || 0, p.packs || 0, p.barcode || '', p.vbc || 0, catOf(p)])) + JSON.stringify(S.priceLists || []) + JSON.stringify(S.customers.filter(c => c.card && c.pcPin).map(c => [c.id, c.card, c.pcPin, c.priceListId || ''])));
+const v24Stamp = () => checksum(JSON.stringify(S.products.map(p => [p.key, p.name, num(p.rate), num(p.cost), p.plf || 0, p.sizes || 0, p.colors || 0, p.packs || 0, p.barcode || '', p.vbc || 0, catOf(p), isTracked(p) ? (p.stock > 0 ? 1 : 0) : '', p.mstock ? Object.keys(p.mstock).filter(k => p.mstock[k] > 0).join() : ''])) + JSON.stringify(S.priceLists || []) + JSON.stringify(S.customers.filter(c => c.card && c.pcPin).map(c => [c.id, c.card, c.pcPin, c.priceListId || ''])));
 /** This shop's own GitHub place is connected on this device (key + repository). */
 const v24Ready = () => !!(S.ghRepo && v24Tok());
 /** QR / link of THIS shop's catalog. Same site as the repository → #shop; otherwise #shop=owner/repo (rates read from that repository). */
@@ -23513,13 +23531,16 @@ async function v24Dec(key, box) {
 }
 
 /* ---------------------------------------------------------------- owner: the rates file */
+/** Online rates need a PIN of 6+ digits (a 4-digit PIN can be guessed by a computer from the public file). A PIN kept only as a code (h:) is accepted. */
+const v24PinLong = pin => { const s = String(pin || ''); return s.startsWith('h:') || /^\d{6,8}$/.test(s); };
 async function v24BuildShop() {
   const cfg = v24Cfg();
   const opt = { cats: null, carton: true, scan: true, hideOut: cfg.hideOut };
   const R = v24CatalogRows('', opt);
   const F = { v: 2, s: S.shopName || 'SWIFTBILL POS', w: normalizePhone(S.shopWhatsApp || waPhone() || ''), d: Date.now(), cats: R.cats, it: R.items, ho: cfg.hideOut ? 1 : 0, ask: cfg.ask ? 1 : 0, pls: {}, cards: {} };
+  F.it.forEach(r => { if (r[8]) r[8].o.forEach(o => { if (o[4] != null) o[4] = o[4] > 0 ? -1 : 0; }); });   // public file: only in stock (-1) / out (0), never the count
   if (!cfg.card) return F;
-  const custs = S.customers.filter(c => !isVendor(c) && c.card && c.pcPin);
+  const custs = S.customers.filter(c => !isVendor(c) && c.card && v24PinLong(c.pcPin));
   const keys = {};
   for (const pl of (S.priceLists || [])) {
     if (!custs.some(c => c.priceListId === pl.id)) continue;
@@ -23584,7 +23605,8 @@ function v24ShopScreen(back) {
   const url = v24ShopURL(), cfg = v24Cfg();
   const changed = S.shopCatAt && S.shopCatStamp !== v24Stamp();
   const sw = (id, on, t, sub) => `<label class="sw-row"><input type="checkbox" id="${id}" ${on ? 'checked' : ''} /> <span>${t}${sub ? `<small class="muted" style="display:block;font-size:12px">${sub}</small>` : ''}</span></label>`;
-  const cards = S.customers.filter(c => !isVendor(c) && c.card && c.pcPin).length;
+  const cards = S.customers.filter(c => !isVendor(c) && c.card && v24PinLong(c.pcPin)).length;
+  const shortPin = S.customers.filter(c => !isVendor(c) && c.card && c.pcPin && !v24PinLong(c.pcPin)).length;
   openModal({
     title: '📲 Shop QR & catalog',
     back,
@@ -23594,11 +23616,11 @@ function v24ShopScreen(back) {
       <div class="v22-pg" style="margin-top:8px"><button type="button" class="btn" id="v24Wn">📇 Walk-in numbers · ${(S.walkins || []).length}</button></div>` : `${url ? `<div class="v24-qr"><div class="v24-qr-i">${v24QR(url, 3)}</div><div><b>Your shop QR</b><small>Same QR forever. Print it once. Customers scan it with the phone camera.</small>
         <div class="v24-qr-b"><button type="button" class="btn" id="v24Pos">🖨 Poster</button><button type="button" class="btn" id="v24Big">🖥 Show</button></div></div></div>` : '<div class="v22-note">Set the <b>Public invoice page URL</b> in Settings first.</div>'}
       <div class="sec-title">RATES ONLINE</div>
-      <div class="v22-box"><div class="row-s">${S.shopCatAt ? `Last update: ${esc(fmtDate(S.shopCatAt))} · ${num(S.shopCatN).toLocaleString('en-US')} items` : 'Not online yet'}${changed ? ' · <b style="color:#b45309">rates changed since</b>' : ''}</div>
+      <div class="v22-box"><div class="row-s">${S.shopCatAt ? `Last update: ${esc(fmtDate(S.shopCatAt))} · ${num(S.shopCatN).toLocaleString('en-US')} items` : 'Not online yet'}${changed ? ' · <b style="color:#b45309">rates or stock changed since</b>' : ''}</div>
         <button type="button" class="btn primary full" id="v24Pub" style="margin-top:8px">🔄 Update rates online</button>
         <div class="hint">Everyone who opens the QR or link sees the new rates within a few minutes. No new link to send.</div></div>
       <div class="sec-title">WHAT THE CATALOG DOES</div>
-      ${sw('v24Card', cfg.card, 'Card + PIN opens own rates', `${cards} customer${cards === 1 ? '' : 's'} with a card and PIN. Other price lists stay locked.`)}
+      ${sw('v24Card', cfg.card, 'Card + PIN opens own rates', `${cards} customer${cards === 1 ? '' : 's'} with a card and a 6-digit PIN. Other price lists stay locked.${shortPin ? ` ${shortPin} with a 4–5 digit PIN are left out — give them a 6-digit PIN (customer → Card).` : ''}`)}
       ${sw('v24Hide', cfg.hideOut, 'Hide out-of-stock items', 'Items that ran out are hidden; sizes / colours that ran out are greyed and cannot be chosen.')}
       ${sw('v24Ask', cfg.ask, 'Ask name + WhatsApp number on order', 'Numbers are saved in Walk-in numbers.')}
       <div class="hint">After changing these, press Update rates online.</div>
@@ -23642,7 +23664,7 @@ function v24KeyScreen(back) {
       <div class="field"><label>Your site (owner / repository)</label><input id="v24Repo" type="text" autocomplete="off" value="${esc(v24GhRepo())}" placeholder="your-name/shop-rates" /></div>
       <div class="field"><label>Key from GitHub</label><input id="v24Tk" type="password" autocomplete="off" value="${esc(tok)}" placeholder="github_pat_…" /></div>
       <div id="v24KeyR" class="hint"></div>
-      <div class="v22-box"><b>How to get the key (once)</b><div class="hint">Use your <b>own</b> GitHub account and a <b>public</b> repository. GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Only this repository · Contents: Read and write. Copy the key and paste it here.</div></div>`,
+      <div class="v22-box"><b>How to get the key (once)</b><div class="hint">Use your own GitHub account and a PUBLIC repository. GitHub → Settings → Developer settings → Fine-grained tokens → Generate. Only this repository · Contents: Read and write. Copy the key and paste it here.</div></div>`,
     footer: `${tok ? '<button class="btn grow" id="v24KeyDel">Remove key</button>' : ''}<button class="btn grow primary" id="v24KeyOk">Test and save</button>`,
     onMount: () => {
       if ($('v24KeyDel')) $('v24KeyDel').onclick = () => { try { localStorage.removeItem(V24_TOK); } catch (e) { /* ignore */ } toast('Key removed'); back(); };
@@ -23704,7 +23726,7 @@ function v24Walkins(back) {
     onMount: () => {
       const draw = () => {
         const L = pick();
-        $('v24WnL').innerHTML = L.length ? L.map(w => `<div class="row"><div class="row-main"><div class="row-t">${esc(w.n || 'No name')}</div><div class="row-s">${esc(fmtPh(w.ph))} · ${esc(ago(w.last || w.first))} · ${w.orders ? fmt(w.spent) + (w.orders > 1 ? ' · ' + w.orders + ' orders' : '') : 'only looked'}</div></div><span class="chip" style="${w.offers ? 'color:#14653a' : 'opacity:.6'}">${w.offers ? '✓ offers' : 'no offers'}</span></div>`).join('') : '<div class="hint" style="padding:10px 0">Nobody here yet.</div>';
+        $('v24WnL').innerHTML = L.length ? L.map(w => `<div class="row"><div class="row-main"><div class="row-t">${esc(w.n || 'No name')}</div><div class="row-s">${esc(fmtPh(w.ph))} · ${esc(ago(w.last || w.first))} · ${w.orders ? fmt(w.spent) + (w.orders > 1 ? ' · ' + w.orders + ' orders' : '') : 'only looked'}${w.addr ? ' · 🚚 ' + esc(w.addr) : ''}</div></div><span class="chip" style="${w.offers ? 'color:#14653a' : 'opacity:.6'}">${w.offers ? '✓ offers' : 'no offers'}</span></div>`).join('') : '<div class="hint" style="padding:10px 0">Nobody here yet.</div>';
         const n = all.filter(w => w.offers).length, q = S.offerQ;
         $('v24WnGo').textContent = q && q.i < q.ids.length ? `💬 Continue · ${q.i + 1} of ${q.ids.length}` : `💬 Send to ${n}, one by one`;
         $('v24WnGo').disabled = !n && !(q && q.i < q.ids.length);
@@ -23957,9 +23979,31 @@ function v24OrderNotShop(token) {
   };
 }
 
+
+/* ---------------------------------------------------------------- one SwiftBill at a time on a device */
+let v24TabId = '';
+function v24TabGuard() {
+  if (CLIENT_MODE || !('BroadcastChannel' in window)) return;
+  v24TabId = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  let ch; try { ch = new BroadcastChannel('swiftbill-tabs'); } catch (e) { return; }
+  ch.onmessage = e => { const d = e.data || {}; if (d.t === 'hello' && d.id !== v24TabId) v24Pause(); };
+  ch.postMessage({ t: 'hello', id: v24TabId });
+}
+/** A newer SwiftBill opened on this device: this one stops saving so it cannot overwrite the newer work. */
+function v24Pause() {
+  if (window.v24Paused) return;
+  window.v24Paused = true;
+  save = function () { /* paused: another SwiftBill window is open */ };
+  const d = document.createElement('div'); d.id = 'v24Pz';
+  d.innerHTML = `<div><b>SwiftBill is open in another window</b><p>This window is paused so it cannot overwrite your newer bills. Close it and use the other one.</p><button type="button" id="v24PzGo">Use this window instead</button></div>`;
+  document.body.appendChild(d);
+  $('v24PzGo').onclick = () => location.reload();
+}
+
 /* ---------------------------------------------------------------- wiring */
 function v24Boot() {
   if (CLIENT_MODE) return;
+  v24TabGuard();
   v24ClipBoot();
   if (typeof v21DrawDrawer === 'function') {
     const dd0 = v21DrawDrawer;
