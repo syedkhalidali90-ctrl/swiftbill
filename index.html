@@ -2830,6 +2830,10 @@ body:not(.v23-big) #v23Np:not(.sheet) .v23-nr button { width: 28px; }
 .v24-ob-h button{border:0;background:none;font-size:16px;color:#4a5578;width:34px;height:34px}
 .v24-ob-l{font-size:13px;line-height:1.4}.v24-ob-f{display:flex;align-items:center;gap:8px}.v24-ob-f b{flex:1;font-size:17px;color:#14653a}
 .v24-ob-f button{height:42px;padding:0 18px;border:0;border-radius:12px;background:#14653a;color:#fff;font-weight:800;font-size:15px}
+body.v24-ns #licRoot{display:none!important}
+.v24-ns-shop{max-width:420px;margin:18px auto 0;padding:0 16px;text-align:center;font-family:Roboto,Arial,sans-serif;color:#33415c;font-size:14px;line-height:1.5}
+.v24-ns-shop button{border:1.5px solid #cfd7e6;background:#fff;color:#22398a;font-weight:700;border-radius:12px;height:44px;padding:0 16px;font-size:14px}
+.v24-ns-shop div{margin-top:10px}
 </style>
 </head>
 <body>
@@ -7377,7 +7381,7 @@ function removeDemoData() {
    checks the signature with the public key below, so the stored licence cannot be faked.
    Off while LICENSE.apiUrl is empty. Never shown on customer e-invoice links.
    ===================================================================== */
-const APP_VERSION = '2.3.3';
+const APP_VERSION = '2.3.4';
 const LICENSE = {
   apiUrl: 'https://script.google.com/macros/s/AKfycbwgGd4w7OTuv11XcRCmLc-v-Nn2-JfrOStUYt4ZTx8IxHz3IbHhRgKAmwt1gbLkjCFh/exec',   // Empty = licence check off
   ownerWhatsApp: '923343518687',   // activation requests (0334-3518687)
@@ -22183,7 +22187,6 @@ function v22PasteOrder() {
 function v22OrderBoot() {
   if (CLIENT_MODE) return;
   const h = location.hash || '';
-  if (h.startsWith('#obill=') && !(S.products || []).length && typeof v24OrderNotShop === 'function') { v24OrderNotShop(); return; }
   if (h.startsWith('#obill=')) {
     const raw = h.slice(7);
     let token = raw; try { token = decodeURIComponent(raw); } catch (e) { /* keep */ }
@@ -23931,15 +23934,27 @@ function v24ClipBoot() {
 }
 
 
-/** A customer tapped the shop code in his own sent order: no shop data here → no billing screen. */
-function v24OrderNotShop() {
+/** Saved shop data on this browser / app? (a customer's phone has none) */
+function v24HasShopData() {
+  try { return (JSON.parse(localStorage.getItem(LS_KEY) || '{}').products || []).length > 0; } catch (e) { return true; }
+}
+/** The shop code was opened where there is no shop data (a customer's phone, or the shop's phone browser instead of the app). */
+function v24OrderNotShop(token) {
+  CLIENT_MODE = true;
+  const raw = token || location.hash.replace(/^#obill=/, '');
+  let tok = raw; try { tok = decodeURIComponent(raw); } catch (e) { /* keep */ }
+  const link = location.href.split('#')[0] + '#obill=' + tok;
   try { history.replaceState(null, '', location.href.split('#')[0]); } catch (e) { /* ignore */ }
   window.addEventListener('beforeinstallprompt', e => e.preventDefault());
-  const r = $('licRoot'); if (r) r.remove(); document.body.classList.remove('lic-locked');
-  document.body.classList.add('client');
+  document.body.classList.add('client', 'v24-ns');
   $('app').classList.add('hidden');
   const cv = $('clientView'); cv.classList.remove('hidden');
-  cv.innerHTML = clientMessage('✓', 'Your order was sent to the shop', 'This code is for the shop\'s billing app. You don\'t need to open it — the shop will contact you on WhatsApp.');
+  cv.innerHTML = clientMessage('✓', 'Your order was sent to the shop', 'This code is for the shop\'s billing app. You don\'t need to open it — the shop will contact you on WhatsApp.') +
+    `<div class="v24-ns-shop"><button type="button" id="v24NsCp">I'm the shop — copy this order</button><div id="v24NsT"></div></div>`;
+  $('v24NsCp').onclick = async () => {
+    try { await navigator.clipboard.writeText(link); $('v24NsT').innerHTML = '<b>✓ Copied.</b> Now open your SwiftBill app: a green bar <b>WhatsApp order found</b> appears — tap <b>Make the bill</b>. (Or ☰ → Paste WhatsApp order.)'; }
+    catch (e) { $('v24NsT').innerHTML = 'Copy did not work here. In WhatsApp, long-press the order message → Copy, then open your SwiftBill app.'; }
+  };
 }
 
 /* ---------------------------------------------------------------- wiring */
@@ -24035,6 +24050,8 @@ if (location.hash.startsWith('#ord=')) {
   v22BootCatalog();                    // customer opened a WhatsApp order link
 } else if (/^#shop\b/.test(location.hash)) {
   v24BootShop();                       // customer scanned the shop QR
+} else if (/^#obill=/.test(location.hash) && !v24HasShopData()) {
+  v24OrderNotShop();                   // shop code opened where there is no shop data (customer phone)
 } else if (location.hash.startsWith('#inv=')) {
   bootClientView();                    // customer opened a shared e-invoice link
 } else {
